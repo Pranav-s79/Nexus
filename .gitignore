@@ -1,0 +1,16 @@
+# Vivado generated
+*.cache/
+*.hw/
+*.ip_user_files/
+*.sim/
+*.runs/
+.Xil/
+*.jou
+*.log
+*.str
+*.wdb
+*.vcd
+# Python / cocotb
+__pycache__/
+sim_build/
+results.xml

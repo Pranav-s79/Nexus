@@ -1,0 +1,7 @@
+vivado/
+.Xil/
+*.jou
+*.log
+*.str
+*.wdb
+*.vcd
