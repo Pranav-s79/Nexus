@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEXUS architecture and performance</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #101819;
+      --panel: #172324;
+      --line: #395352;
+      --text: #eff7f4;
+      --muted: #b9cdca;
+      --signal: #8cedc7;
+      --control: #ffca83;
+      --planned: #b5b0f1;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--text); font: 1rem/1.55 system-ui, sans-serif; }
+    main { max-width: 70rem; margin: auto; padding: clamp(1rem, 5vw, 4rem); }
+    h1, h2, h3, p { margin: 0; }
+    h1 { max-width: 20ch; font-size: clamp(2rem, 5vw, 3.7rem); line-height: 1.03; letter-spacing: -.035em; }
+    h2 { font-size: 1.45rem; line-height: 1.25; }
+    h3 { margin-top: 1.2rem; font-size: 1.12rem; line-height: 1.3; }
+    p, table, dl { margin-top: .7rem; }
+    p, dd, td { color: var(--muted); }
+    a { color: var(--signal); text-underline-offset: .2em; }
+    section { margin-top: 2.5rem; }
+    figure { margin: 1rem 0 0; }
+    .flow { display: grid; justify-items: center; gap: .4rem; }
+    .stage, .execution > div {
+      width: min(100%, 52rem); margin: 0; padding: .65rem 1rem;
+      border: 1px solid var(--line); border-radius: .45rem; background: var(--panel); text-align: center;
+    }
+    .stage strong, .execution strong { display: block; color: var(--text); }
+    .queue { border-left: .25rem solid var(--signal); }
+    .control { border-left: .25rem solid var(--control); }
+    .arrow { color: var(--signal); font-size: 1.15rem; line-height: 1.1; }
+    .execution { width: min(100%, 52rem); display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+    .overview { display: grid; justify-items: center; gap: .5rem; padding: clamp(.6rem, 2vw, 1.3rem); border: 1px solid var(--line); border-radius: .6rem; }
+    .overview .stage { width: 100%; }
+    .overview .planned { border: 1px dashed var(--planned); }
+    .overview .implemented { border: 1px solid var(--signal); }
+    .overview .planned-signal { color: var(--planned); }
+    .overview .stage small { display: block; margin-bottom: .18rem; color: var(--planned); }
+    .overview .implemented small { color: var(--signal); }
+    .signal-label { color: var(--muted); font-size: .86rem; text-align: center; }
+    .signal-label .arrow { display: block; margin: .16rem 0; }
+    .operand-row, .paths { width: 100%; display: grid; align-items: stretch; gap: .55rem; }
+    .operand-row { grid-template-columns: 1fr auto 1.2fr; align-items: center; }
+    .operand-row .arrow { display: inline-block; }
+    .decode-signal { justify-self: end; width: 47%; }
+    .paths { grid-template-columns: 1.15fr 1fr 1fr; }
+    .path { display: flex; flex-direction: column; align-items: center; gap: .5rem; min-width: 0; }
+    .path > .stage { flex: 1; }
+    .loop { margin-top: .55rem; padding-left: .75rem; border-left: .18rem solid var(--control); }
+    .feedback, figcaption { margin-top: .75rem; color: var(--muted); }
+    .feedback strong { color: var(--control); }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: .55rem .65rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--text); font-weight: 600; }
+    code { color: var(--signal); font-size: .94em; }
+    .carry-flow { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+    .carry-flow span { padding: .35rem .65rem; border: 1px solid var(--line); border-radius: .35rem; }
+    .carry-flow .guard { color: var(--control); }
+    .slice-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .25rem; margin-top: .65rem; max-width: 37rem; }
+    .slice-strip div { padding: .35rem .25rem; border: 1px solid var(--line); border-radius: .3rem; text-align: center; font-size: .87rem; }
+    .slice-strip .pair { grid-column: span 2; border-color: var(--control); }
+    .metric-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin-top: .9rem; }
+    .metric-grid div { padding: .7rem .85rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--panel); }
+    .metric-grid strong { display: block; color: var(--signal); font-size: 1.25rem; }
+    .metric-grid p { margin: .25rem 0 0; font-size: .89rem; }
+    .readout { color: var(--text); }
+    .priority-list { padding-left: 1.65rem; }
+    .priority-list li { padding-left: .2rem; margin-top: .85rem; }
+    .priority-list li::marker { color: var(--control); font-weight: 650; }
+    .priority-list p { margin-top: .2rem; }
+    dt { margin-top: .7rem; font-weight: 650; }
+    dd { margin: .1rem 0 0; }
+    nav { margin-top: 2.5rem; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+    .page-nav { margin-top: 1.2rem; }
+    .flow { margin: auto; max-width: 52rem; }
+    .flow details { text-align: left; }
+    .flow summary { cursor: pointer; font-weight: 650; }
+    .flow summary::marker { color: var(--signal); }
+    .flow summary small { display: block; font-weight: 400; color: var(--muted); }
+    .flow details[open] summary { padding-bottom: .5rem; border-bottom: 1px solid var(--line); }
+    .flow .edge { color: var(--signal); font-weight: 650; font-size: .88rem; }
+    .flow .return { color: var(--control); font-size: .9rem; text-align: center; }
+    .flow .execution { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .flow, pre { overflow-wrap: anywhere; }
+    pre { white-space: pre-wrap; }
+    @media (max-width: 42rem) { .flow .execution { grid-template-columns: 1fr; } }
+    @media (max-width: 42rem) {
+      .paths, .operand-row { grid-template-columns: 1fr; }
+      .operand-row .arrow { transform: rotate(90deg); }
+      .decode-signal { width: 100%; }
+      .path + .path { border-top: 1px solid var(--line); padding-top: .5rem; }
+    }
+    @media (max-width: 33rem) {
+      .execution, .metric-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>NEXUS architecture and performance</h1>
+      <p>NEXUS explores whether packing independent operations from eight in-order thread contexts into two 32-bit lanes improves integer execution efficiency. V1 implements the execution backend. The surrounding RV32I processor blocks are planned.</p>
+      <nav class="page-nav" aria-label="On this page">
+        <a href="#system">Processor block diagram</a>
+        <a href="#dataflow">Inside the backend</a>
+        <a href="#carry">Carry boundaries</a>
+        <a href="#decisions">Decisions</a>
+        <a href="#timing">Timing log</a>
+        <a href="#performance">IPC and throughput</a>
+        <a href="#priorities">Optimization priorities</a>
+      </nav>
+    </header>
+
+    <section aria-labelledby="system">
+      <h2 id="system">Whole-processor block diagram</h2>
+      <p>Solid green marks the implemented backend. Dashed boxes show the planned processor around it. Arrows show logical data and control flow. Pipeline cuts, branch details, and buffering outside the backend are design decisions for integration.</p>
+      <figure>
+        <div class="overview">
+          <p class="stage planned"><strong>Thread PCs and ready-aware scheduling</strong>Each of the eight threads has a program counter (PC). Two interleaved frontend paths choose ready threads round-robin.</p>
+          <div class="signal-label">Fetch addresses <span class="arrow planned-signal" aria-hidden="true">↓</span></div>
+          <p class="stage planned"><strong>Shared dual-port instruction BRAM</strong>On-chip block RAM supplies instruction words to the two frontend paths.</p>
+          <div class="signal-label">Instruction words <span class="arrow planned-signal" aria-hidden="true">↓</span></div>
+          <p class="stage planned"><strong>Frontend decode and instruction buffering</strong>Decode RV32I instructions and track the thread that owns each instruction.</p>
+          <div class="signal-label decode-signal">Decoded operations and source register numbers <span class="arrow planned-signal" aria-hidden="true">↓</span></div>
+          <div class="operand-row">
+            <p class="stage planned"><strong>Eight thread register banks</strong>32 × 32 bits per bank, with a two-read, one-write LUTRAM target.</p>
+            <div class="signal-label">Register reads <span class="arrow planned-signal" aria-hidden="true">→</span></div>
+            <p class="stage planned"><strong>Operand collection and scoreboard</strong>Two collection channels gather operands. Dependency and credit checks govern when work can advance.</p>
+          </div>
+          <div class="paths">
+            <div class="path">
+              <div class="signal-label">Integer, compare, or shift <span class="arrow planned-signal" aria-hidden="true">↓</span></div>
+              <p class="stage implemented"><small>Implemented V1</small><strong><a href="#dataflow">NEXUS execution backend</a></strong>Accepts ready 32-bit operands and produces tagged 32-bit results.</p>
+            </div>
+            <div class="path">
+              <div class="signal-label">Memory operations <span class="arrow planned-signal" aria-hidden="true">↓</span></div>
+              <p class="stage planned"><strong>Load/store unit (LSU) ↔ data BRAM</strong>One LSU serves a shared, configurable 16 KiB data BRAM. Initial design has no caches.</p>
+            </div>
+            <div class="path">
+              <div class="signal-label">Control-flow operations <span class="arrow planned-signal" aria-hidden="true">↓</span></div>
+              <p class="stage planned"><strong>Branch and jump handling</strong>Return the resolved next PC to the owning thread. Initial design has no branch prediction.</p>
+            </div>
+          </div>
+          <div class="signal-label">Backend and memory responses <span class="arrow planned-signal" aria-hidden="true">↓</span></div>
+          <p class="stage planned"><strong>Tagged writeback and completion</strong>Route results to the owning thread. Update dependency and resource state as operations complete.</p>
+        </div>
+        <figcaption>Follow an ADD down the integer path. Loads and stores use the LSU path. Branches and jumps have next-PC feedback. The diagram shows their roles in the eventual core.</figcaption>
+      </figure>
+      <p class="loop"><strong>Feedback paths.</strong> Writeback updates the thread register banks and releases dependencies through the scoreboard. Credit and readiness information flows upstream. Branch resolution feeds the owning thread’s PC.</p>
+      <p>The target FPGA is the Basys 3 Artix-7. Board integration, including UART or SPI and runtime counter readout, follows processor integration. The repository also contains a separate switch bring-up project. <a href="../bringup/basys3-bringup/README.md">Basys 3 bring-up</a></p>
+    </section>
+
+    <section aria-labelledby="dataflow">
+      <h2 id="dataflow">Inside the V1 backend</h2>
+      <p>Two 32-bit lanes, four 8-bit slices per lane, one shared barrel shifter, and one outstanding operation per thread. The default top level has two admission ports and two retirement ports.</p>
+      <p>Expand each block for the decision and its consequences. Green labels show the earliest register edges. Amber marks control and feedback.</p>
+      <figure>
+        <div class="flow">
+          <div class="execution">
+            <details class="stage"><summary>Admission · 2 ports<small>Thread ID + tag + opcode + operands</small></summary>
+              <p>Present valid independently of ready. Transfer when both are high. Port 0 occupies the low bits and wins simultaneous requests for the same thread. The busy mask blocks duplicate work across both queues. Invalid thread IDs cannot transfer.</p>
+            </details>
+            <details class="stage"><summary>Signed width detector<small>8 / 16 / 24 / 32 bits or shift</small></summary>
+              <p>Zero hint selects automatically. Otherwise use at least the requested number of slices. Choose the smallest allowed width that sign-extends both operands exactly. For example, +128 needs 16 bits. This conservative rule avoids guessing whether an operand is unsigned.</p>
+            </details>
+          </div>
+          <span class="edge">↓ N · register accepted requests</span>
+          <details class="stage queue"><summary>Issue queue · 8 entries<small>Oldest first · compact survivors before appending new work</small></summary>
+            <p>Each entry retains both operands, opcode, length, thread, 16-bit tag and error flag. Remaining requests keep their relative age. Newly admitted work waits for the next execution opportunity. This prevents an ingress bypass path through the ALUs.</p>
+          </details>
+          <span class="arrow" aria-hidden="true">↓</span>
+          <details class="stage control" open><summary>Placement scan · oldest feasible first<small>Length → fit → lane, start and exclusive end</small></summary>
+            <p>For each request, a lane fits when its used count is at most 4 − length. Best-fit chooses the fullest fitting lane, with the lower index winning ties. The winner advances to start + length. A blocked request keeps its place as younger work passes. Zero length competes for the shifter. The scan also evaluates unused tail entries. The credit block masks those entries before grants and stall counts. This relies on queue compaction. <a href="#timing">Timing results</a></p>
+          </details>
+          <span class="return">↓ Feasible requests &nbsp; · &nbsp; ↑ Free result slots including this edge’s retirements</span>
+          <details class="stage control"><summary>Credit check → grants<small>Only the oldest feasible requests with space may execute</small></summary>
+            <p>Compare the count of earlier feasible requests with available slots. Credits can only truncate the sequence, so placement need not wait for retirement. Each grant reserves one result slot, including shifts and error responses.</p>
+          </details>
+          <span class="return">↖ Ungranted requests stay in the issue queue &nbsp; · &nbsp; ↓ Grants steer operands</span>
+          <div class="execution">
+            <details class="stage"><summary>Byte router → lanes 0 and 1<small>4 × 8 bits per lane · ADD, SUB, AND, OR, XOR</small></summary>
+              <p>Align both operands to the start slice. Each destination accepts a single source in the granted interval. Repeat the opcode across joined slices. A <a href="#carry">guard bit</a> separates adjacent operations. Full-width SLT and SLTU reuse SUB.</p>
+            </details>
+            <details class="stage"><summary>Shared barrel shifter<small>1 shift per cycle · SLL, SRL, SRA</small></summary>
+              <p>Use B[4:0] as the distance. Reverse the operand and output for SLL so one right shifter handles all three operations. SRA propagates the sign. Shifts leave the lanes free, but a second shift must wait.</p>
+            </details>
+          </div>
+          <span class="arrow" aria-hidden="true">↓</span>
+          <details class="stage"><summary>Extraction → 32-bit reconstruction<small>Lane region + boundary carry or shifter output → tagged response</small></summary>
+            <p>For narrow ADD, fill omitted bits with sign(A) XOR sign(B) XOR carry. Invert sign(B) in that expression for SUB. This preserves 127 + 1 = 128. Logic extends the retained sign. Full-width arithmetic wraps at 32 bits.</p>
+            <p>SLTU returns the inverse of subtraction carry, which indicates a borrow. For SLT with unlike signs, return A’s sign instead. Preserve thread and tag on all paths.</p>
+          </details>
+          <span class="edge">↓ N + 1 · capture completions</span>
+          <details class="stage queue"><summary>Result FIFO · 8 entries<small>Keep unretired responses, append completions in grant order</small></summary>
+            <p>Each grant has a unique destination after compaction. The oldest one or two responses form a contiguous valid prefix. A single ready signal accepts the entire visible group. Backpressure keeps the oldest results queued.</p>
+          </details>
+          <span class="edge">↓ N + 2 · retire up to two responses</span>
+          <div class="execution">
+            <details class="stage control"><summary>↖ Retirement feedback<small>Release busy bits and replenish credits</small></summary>
+              <p>On the retirement edge the same thread may admit its next request and execution may reuse the released result slot. This improves turnover at the cost of a combinational path from output ready to admission.</p>
+            </details>
+            <details class="stage control"><summary>Event counters · 64 bits<small>Admission, execution, occupancy and retirement</small></summary>
+              <p>Clear before measurement. Enable through drain, then freeze for readout. Count cycles, all retired responses, used and occupied slices, issued widths, and both queues’ pre-edge occupancy sums and peaks. Counters wrap.</p>
+              <p>Lane, credit, shifter, ingress and output stalls can overlap. Exclude shifts from width bins. A blocked request without credit counts against credits before lane or shifter availability.</p>
+            </details>
+          </div>
+        </div>
+        <figcaption>Only the labeled edges represent storage in this path. Placement, routing, execution and reconstruction share one clock interval. Stalls can extend either queue wait. <a href="#timing">See the routed path</a>.</figcaption>
+      </figure>
+      <h3>Example lane placement</h3>
+      <figure>
+        <div class="slice-strip" role="img" aria-label="Slice zero holds an 8-bit ADD. Slices one and two hold a 16-bit SUB. Slice three holds an 8-bit XOR.">
+          <div>Slice 0<br>ADD · thread 0</div>
+          <div class="pair">Slices 1–2<br>SUB · thread 1</div>
+          <div>Slice 3<br>XOR · thread 2</div>
+        </div>
+        <figcaption>Three ready requests can share one physical lane. The subtraction joins slices 1 and 2. Carry boundaries isolate the instructions. At writeback the original thread ID and tag identify each result.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="carry">
+      <h2 id="carry">Carry inside a packed lane</h2>
+      <figure>
+        <div class="carry-flow" role="img" aria-label="Carry flows from the low slice through a guard into the next slice. The carry of the low slice is recovered from the guard sum.">
+          <span>Low slice</span> <b class="arrow" aria-hidden="true">→</b>
+          <span class="guard">Guard bit</span> <b class="arrow" aria-hidden="true">→</b>
+          <span>Next slice</span> <b class="arrow" aria-hidden="true">→</b>
+          <span>Higher slices</span>
+        </div>
+        <figcaption>Each guard is one extra position in the inferred lane adder. The guard sum XOR the guard operand parity recovers the preceding arithmetic carry for result reconstruction.</figcaption>
+      </figure>
+      <div class="table-scroll">
+        <table aria-label="Guard bit operands and carry behavior">
+          <thead><tr><th scope="col">Boundary</th><th scope="col">Guard operands</th><th scope="col">Carry into next slice</th></tr></thead>
+          <tbody>
+            <tr><td>Join after an arithmetic slice</td><td><code>1 + 0</code></td><td>Pass the preceding carry</td></tr>
+            <tr><td>Start ADD or join after a logic or reserved slice</td><td><code>0 + 0</code></td><td>Clear to zero</td></tr>
+            <tr><td>Start SUB</td><td><code>1 + 1</code></td><td>Seed one for two’s-complement subtraction</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="decisions">
+      <h2 id="decisions">Architecture and RTL decisions</h2>
+      <p>V1 isolates packing efficiency from fetch and memory effects. Compare modes with the same ready requests, eight contexts, port counts, queue depths, counters and architectural results. The frozen <a href="../benchmarks/v1_manifest.json">workload manifest</a> lets later versions repeat the comparison.</p>
+      <div class="table-scroll">
+        <table aria-label="Execution policies">
+          <thead><tr><th>Mode</th><th>Placement rule</th><th>Tradeoff</th></tr></thead>
+          <tbody>
+            <tr><th>0 · Dynamic best-fit</th><td>Smallest safe width, tightest fitting lane.</td><td>Preserves larger gaps for younger work. Comparing occupancy adds logic at each age.</td></tr>
+            <tr><th>1 · Dynamic first-fit</th><td>Same widths, first lane with room.</td><td>Simpler choice can leave fragmented capacity.</td></tr>
+            <tr><th>2 · Scalar</th><td>One 32-bit ALU per lane.</td><td>Removes packing from the comparison. Two lane grants at most, plus the shared shift path.</td></tr>
+            <tr><th>3 · Fixed slots</th><td>8, 16 or 24 bits when both operands and hint permit. Otherwise reserve a whole lane.</td><td>Predictable slot sizes waste padding. A 24-bit slot leaves an unusable 8-bit tail.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <dl>
+        <dt>Keep one outstanding request per thread</dt>
+        <dd>Thread ownership spans both queues. This preserves per-thread order without a reorder buffer. Cross-thread bypass improves use of free resources, while eight contexts bound sustained turnover.</dd>
+        <dt>Make errors observable and reset deterministic</dt>
+        <dd>Opcodes 0–4 select ADD, SUB, AND, OR and XOR. Codes 5–9 select SLT, SLTU, SLL, SRL and SRA. Codes 10–15 or an oversized hint reserve a full lane and return a tagged zero with the error flag set. Synchronous active-high reset clears occupancy, busy state and counters. Empty queues define idle even if payload bits remain in storage.</dd>
+        <dt>Preserve full-width integer results</dt>
+        <dd>Use signed operand fit and the width hint to select a slice count. Fall back to 32 bits when needed. Narrow arithmetic reconstructs the first omitted bit from operand signs and the final carry.</dd>
+        <dt>Keep V1’s issue policy and edge timing</dt>
+        <dd>Best-fit prefers the tightest lane with room and breaks ties by lane index. Younger feasible requests can bypass a blocked request. Scalar, first-fit, and fixed-width modes support matched comparisons.</dd>
+        <dt>Apply credits after finding placements</dt>
+        <dd>Lane placement and shifter selection depend on older requests. Each request supplies a precomputed fit limit to that scan. A separate prefix count limits grants to available credits. The router uses each grant’s start and exclusive end to select its slices.</dd>
+        <dt>Infer a continuous carry chain in each packed lane</dt>
+        <dd>Guard bits replace the inter-slice carry muxes with carry pass, clear, or set behavior inside the adder. Guard decoding adds logic where a slice carry is read out.</dd>
+        <dt>Leave the processor boundary open for review</dt>
+        <dd>A pipeline register between scheduling and execution would require holding grants, operands, tags and credits through stalls. It could shorten the clock interval, but an added edge would raise earliest retirement to N + 3 and cap eight single-outstanding threads at 8/3 IPC. V1 retains N + 2. Branch recovery, arbitration, buffering and board interfaces remain open.</dd>
+      </dl>
+      <p><a href="../rtl/execution/nexus_backend.sv">Backend</a> · <a href="../rtl/execution/nexus_allocator.sv">Allocator</a> · <a href="../rtl/execution/partitionable_lane.sv">Packed lane</a> · <a href="../rtl/execution/alu_slice.sv">Scalar ALU</a> · <a href="../rtl/execution/nexus_ops.sv">Opcodes</a> · <a href="../models/nexus.py">Cycle model</a></p>
+    </section>
+
+    <section aria-labelledby="timing">
+      <h2 id="timing">Timing and area log</h2>
+      <p>Vivado 2026.1 · Artix-7 <code>xc7a35tcpg236-1</code> · out of context · 10 ns clock · zero external delays. All rows use two inputs, two outputs, two lanes, eight entries per queue, best-fit and enabled counter hardware. Negative worst setup slack (WNS) means the target fails. A dash indicates unavailable data.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Timing and resource history">
+        <table>
+          <thead><tr><th>Implementation</th><th>Synthesis WNS (ns)</th><th>Routed WNS (ns)</th><th>Routed LUTs</th><th>FFs</th><th>CARRY4</th></tr></thead>
+          <tbody>
+            <tr><th>Original V1</th><td>−29.013</td><td>−26.102</td><td>7,707</td><td>2,129</td><td>266</td></tr>
+            <tr><th>Separate credits + guarded adder</th><td>−20.549</td><td>−16.862</td><td>7,586</td><td>2,128</td><td>260</td></tr>
+            <tr><th>Route before credit check</th><td>−21.700</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><th>Fit limits + shared end</th><td>−20.332</td><td>−16.744</td><td>7,393</td><td>2,100</td><td>260</td></tr>
+            <tr><th>A · Deferred validity (selected)</th><td>−18.355</td><td>−15.675</td><td>7,901</td><td>2,100</td><td>260</td></tr>
+            <tr><th>B · Parallel comparison</th><td>−19.858</td><td>−16.540</td><td>8,429</td><td>2,126</td><td>260</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The earlier attempt to route operands before checking credits used 7,794 LUTs at synthesis versus 7,338 for separate credits and the guarded adder. Routing stopped before a result. The fit-limit baseline saved 314 routed LUTs and recovered 9.358 ns of slack over original V1. <a href="V1_BACKEND.md#rtl-optimization-measurements">Prior measurements</a></p>
+      <h3>Allocator trials · 13 December 2026</h3>
+      <dl>
+        <dt>A · Delay the validity check</dt>
+        <dd>The issue queue stores live entries in a contiguous prefix. Run placement on lengths alone and mask invalid entries at grant and stall accounting. Younger entries cannot change an older decision. A queue with holes would violate this assumption.</dd>
+        <dt>B · Compare lanes in parallel</dt>
+        <dd>Compute each lane’s fit and candidate end independently. A fitting lane wins if no other fitting lane ranks higher. Equal occupancy favors the lower index. Keep the age scan sequential to preserve bypass and ordering. The number of pairwise comparisons grows quadratically with lane count.</dd>
+      </dl>
+      <p>The baseline critical path ran from issue count bit 3 to result slot 1, value bit 31. Routing accounted for 20.980 ns of 26.689 ns data delay across 35 logic levels. Setup also includes clock skew and uncertainty. The worst hold slack was −0.317 ns.</p>
+      <p>At synthesis, A moved the start of the longest path to the oldest request’s length and used 7,635 LUTs. B still started at the issue count and used 8,079 LUTs. The baseline used 7,147 LUTs at the same stage. Placement and routing can change both the critical path and the final area.</p>
+      <p class="loop"><strong>Selected A for timing.</strong> It recovers 1.069 ns over the fit-limit baseline at a cost of 508 LUTs (+6.9%). The implied setup frequency rises 4.2%, so estimated mixed throughput per LUT falls about 2.5%. B costs more area and is 0.865 ns slower than A. Both routed with zero routing errors. Both still fail setup and hold.</p>
+      <figure>
+        <div class="carry-flow">
+          <span>Issue slot 1 · length bit 1</span> → <span class="guard">31 logic levels · 4.965 ns</span> + <span>Routing · 20.657 ns</span> → <span>Result slot 4 · bit 20</span>
+        </div>
+        <figcaption>A’s longest path totals 25.622 ns of data delay. B ran from issue count bit 1 to result slot 2 bit 20 in 26.535 ns across 35 levels. Both reported −0.317 ns worst hold slack. A’s hold path runs from input thread ID to the busy mask. Verify it with the integrated clock and real input delays.</figcaption>
+      </figure>
+      <p>Local Vivado outputs are under <code>fpga/build/prefix-trial</code> for A and <code>fpga/build/parallel-trial</code> for B. Generated reports are ignored by Git.</p>
+      <h3>Functional checks</h3>
+      <p>Both candidates passed lint and 40 backend tests each across ten configurations. The reset test leaves shift or subtraction payloads in storage, flushes the queue and checks that neither a stale response nor a false stall appears. The other tests cover seeded traffic, backpressure, counters and replay of four benchmark traces.</p>
+      <p>A separate one-off Verilator check compared each candidate against a greedy free-space model. For queue occupancy 0 through 8, enumerate every sequence of lengths 0 through 4 and each credit count 0 through 8. All <strong>4,394,529 cases per candidate</strong> agreed on grants, granted lane regions, lane usage and all three allocator stall flags. This covers the default best-fit geometry with contiguous valid entries.</p>
+      <details>
+        <summary>Verification and reproduction</summary>
+        <p>Run the regression from the repository root in Ubuntu 22.04 WSL. Verilator 5.040 checks each configuration with <code>-Wall</code>. cocotb 2.0.1 checks ready, visible tagged results, idle and counters against the independent Python model on each edge.</p>
+        <pre><code>source ~/.venvs/nexus/bin/activate
+BUILD_ROOT="$HOME/.cache/nexus/v1" bash sim/regression.sh
+python -m benchmarks.backend --suite &gt; nexus-v1-bench.json</code></pre>
+        <p>With seed <code>0x4E45585553</code>, all 84 cycle-model runs retired 2,048 operations each and matched both SHA-256 digests in the frozen manifest. The suite covers seven workloads, six modes and two port configurations.</p>
+        <p>Run the selected RTL from PowerShell with the repository’s <a href="../fpga/implement_backend.tcl">implementation flow</a> and <a href="../fpga/backend_clock.xdc">clock constraints</a>. Choose a fresh directory to preserve earlier reports.</p>
+        <pre><code>$flow = Resolve-Path fpga/implement_backend.tcl
+$output = New-Item -ItemType Directory fpga/build/allocator-reproduction
+Push-Location $output.FullName
+try {
+  &amp; C:/AMDDesignTools/2026.1/Vivado/bin/vivado.bat -mode batch -nojournal -log route.log -source $flow -tclargs . 0 2 route
+} finally {
+  Pop-Location
+}</code></pre>
+        <p>Inspect <code>timing_route.rpt</code> for setup and hold, <code>paths_route.rpt</code> for logic and routing, <code>utilization_route.rpt</code> for area and <code>route_status.rpt</code> for connectivity. Vivado warns that the out-of-context clock has no HD.CLK_SRC and boundary ports lack partition pin locations. Integrated clocking, I/O timing, board operation and power remain unverified.</p>
+      </details>
+    </section>
+
+    <section aria-labelledby="performance">
+      <h2 id="performance">IPC, latency, and throughput</h2>
+      <p><strong class="readout">IPC</strong> is the number of retired operations divided by elapsed cycles. <strong class="readout">Throughput</strong> is IPC × clock frequency. <strong class="readout">Latency</strong> is the time for one operation, with a two-edge minimum from admission to retirement in V1. Several operations can overlap.</p>
+      <div class="metric-grid" aria-label="Default best-fit backend on the mixed workload">
+        <div><strong>1.996 IPC</strong><p>Cycle model, 2,048 retired operations in 1,026 cycles through drain.</p></div>
+        <div><strong>≈38.9 MHz</strong><p>Setup-only estimate from the default backend’s routed timing. The implied period is 10 + 15.675 = 25.675 ns.</p></div>
+        <div><strong>≈77.7 million ops/s</strong><p>Estimated mixed-workload throughput from the model IPC and setup estimate for the same configuration.</p></div>
+      </div>
+      <p>These estimates apply to the out-of-context backend with two inputs and two outputs. That model reaches 1.996 IPC for six suite workloads. Shift pressure reaches 1.650 IPC (2,048 in 1,241 cycles), or about 64.3 million ops/s at the same estimated clock. The timing run has negative setup slack and −0.317 ns of hold slack on an input path under its zero-I/O-delay assumptions. FPGA-board and whole-processor throughput remain unmeasured.</p>
+
+      <h3>What wider ports expose in the model</h3>
+      <p>Eight input and eight output ports let the model exercise more of the packing fabric. The table uses the same 2,048 operations per workload and the same bandwidth for the scalar and best-fit models. This configuration needs its own routed clock before calculating operations per second.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Wide-port model results">
+        <table>
+          <thead><tr><th scope="col">Workload</th><th scope="col">Best-fit IPC</th><th scope="col">Scalar IPC</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Narrow 8</th><td>3.992</td><td>1.996</td></tr>
+            <tr><th scope="row">Narrow 16</th><td>3.984</td><td>1.996</td></tr>
+            <tr><th scope="row">Full 32</th><td>1.996</td><td>1.996</td></tr>
+            <tr><th scope="row">Mixed</th><td>3.030</td><td>2.138</td></tr>
+            <tr><th scope="row">Fragmentation</th><td>3.039</td><td>1.996</td></tr>
+            <tr><th scope="row">Shift pressure</th><td>1.658</td><td>1.664</td></tr>
+            <tr><th scope="row">Dependent</th><td>2.246</td><td>2.138</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Eight independent 8-bit operations can dispatch from a preloaded window in one cycle. Over a long run, eight thread slots and a two-edge minimum turnover bound this design to four operations per cycle even with wide ports.</p>
+      <p>Workload definitions, cycle counts, and reproduction commands are in the backend record. <a href="V1_BACKEND.md#cycle-model-results">V1 cycle-model results</a></p>
+    </section>
+
+    <section aria-labelledby="priorities">
+      <h2 id="priorities">What to optimize now</h2>
+      <ol class="priority-list">
+        <li><strong>Route a four-entry issue queue with eight result slots.</strong> Shortening the age scan also reduces router inputs. In a fresh 2-in/2-out model sweep, depths 8, 4 and 2 all took 1,026 cycles on six workloads. Shift pressure took 1,241, 1,256 and 1,357 cycles respectively, with 0, 456 and 662 ingress stall cycles. All result digests agreed. Depth four needs over 1.21% more clock speed to recover the shift penalty. Keep eight as default until measured.</li>
+        <li><strong>Reduce the distance between scheduling and result selection.</strong> Routing accounts for 80.6% of A’s critical path. Check placement and fanout on the selected lane, start and grant signals. If the 15.675 ns setup deficit persists, review a register after placement and remeasure both halves before committing to the latency change.</li>
+        <li><strong>Test balanced operand and writeback bandwidth.</strong> The current interface tops out at two retirements per cycle. The mixed model still takes 1,026 cycles at 4-in/2-out. At 4-in/4-out with the same four-entry queues it takes 703 cycles (2.913 IPC). Wider input and output paths need a matched place-and-route comparison because muxing, fanout, and writeback can cost clock speed and area.</li>
+        <li><strong>Measure the cost of a second shifter.</strong> The default shift workload encounters 1,203 cycles with a shifter conflict. A second modeled shifter takes it from 1,241 to 1,026 cycles. It would need its own area and timing trial before making a hardware choice.</li>
+        <li><strong>Check whether best-fit earns its hardware cost.</strong> Both allocation policies take 676 cycles on wide mixed traffic. Best-fit reduces lane-blocked cycles from 584 to 567, and first-fit finishes the dependent workload two cycles sooner. Compare matched physical builds of the current RTL before choosing based on throughput per LUT. The default best-fit build alone uses 7,901 of the target FPGA’s 20,800 LUTs, about 38.0%.</li>
+      </ol>
+      <p>Prototype results currently cover the integer backend. The eventual frontend, branch handling, register banks, and LSU will introduce their own stalls and consume FPGA resources. Those effects need measurements after integration. <a href="V1_BACKEND.md#rtl-optimization-measurements">V1 routed timing and area</a></p>
+    </section>
+
+    <nav aria-label="Architecture references">
+      <a href="ARCHITECTURE.md">Architecture record</a>
+      <a href="V1_BACKEND.md">V1 contract and verification</a>
+      <a href="../rtl/execution/nexus_backend.sv">Backend RTL</a>
+    </nav>
+  </main>
+</body>
+</html>

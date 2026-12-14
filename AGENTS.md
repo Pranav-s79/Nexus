@@ -1,0 +1,18 @@
+# NEXUS — Agent instructions
+
+Read `docs/ARCHITECTURE.md` and any existing approved design records before changing RTL. If they conflict, surface the conflict rather than silently changing the architecture.
+
+The human is learning hardware design and owns architectural decisions. Implement the current requested component, make sensible local coding choices, and explain any meaningful tradeoffs. Do not expand scope or implement later components unprompted. Keep changes small, readable and parameterizable; avoid speculative abstractions and dependencies.
+
+## Toolchain and workflow
+
+- SystemVerilog synthesizable RTL; portable inference preferred over vendor-specific primitives unless justified by measured results.
+- Verilator 5.040 and cocotb 2.0.1; existing Python venv: `~/.venvs/nexus`.
+- Vivado for synthesis, implementation, timing and Basys 3 board deployment. Do not claim measurements that were not run.
+- Inspect the existing repository first. Follow its layout and build conventions; if none exist, use `rtl/`, `tests/`, `sim/`, `models/`, `docs/`, `benchmarks/`, and `fpga/` as needed. Do not create unused infrastructure.
+- Verify the requested component with independent mathematical or architectural Python reference models, directed edge cases, reproducibly seeded randomized tests and parameter coverage where applicable. Exhaust small spaces when practical. For combinational outputs, allow settling before sampling.
+- Run lint and relevant tests; fix meaningful warnings rather than hiding them. Ensure parameter changes rebuild or use distinct simulation outputs.
+- For the initial ALU slice, cover all opcodes, both carry inputs, arithmetic overflow/underflow and no-borrow semantics, bitwise carry independence and reserved opcodes. Exercise widths 1, 4, 8, 16 and 32, including exhaustive small-width cases and at least 1,000 random vectors per supported opcode at default width.
+- Keep architectural decisions documented; only change approved decisions with human agreement. No fixed schedule.
+
+After a task, report changed files, key hardware choices, test commands and actual results, meaningful concerns and anything unverified. Be concise. Stop at the requested component for review.

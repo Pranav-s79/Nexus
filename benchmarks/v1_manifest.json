@@ -1,0 +1,35 @@
+{
+  "seed": "0x4E45585553",
+  "operations": 2048,
+  "threads": 8,
+  "workloads": {
+    "narrow8": {
+      "workload_sha256": "2b83645978f4bd27ace78511af4bcecb40e1b1b5765536c5908339898a5cb8f9",
+      "result_sha256": "fd640d0ca9a2374c06ebc45e08fab5241ebf802d5848b827d40ce4e1b123fd03"
+    },
+    "narrow16": {
+      "workload_sha256": "9d80a304c73d0206f317d517ec9ef136a40662436ca9f92afa013bc468ee82e0",
+      "result_sha256": "b99f634b44040a846ae7ad76a256c57682b4d2b4e34866ee21b8f4e7c2b8dcbf"
+    },
+    "full32": {
+      "workload_sha256": "208fd7e4477f236d22d894460bd7d2ddf4ea385d0cd7c99338fd4b57bc317b7b",
+      "result_sha256": "509c8cd56e2d946704e0e3f9cf33ce8f7cde1698f98254caeca80a583a699199"
+    },
+    "mixed": {
+      "workload_sha256": "f1be447d58bac22c7bfaa8e6ecf3b59f60bcddfae09993f60ffe3c001672bc58",
+      "result_sha256": "f355464774a10ba1ae30a5b8d9ac7442a21f1fe59ae2a58db00dab7e0a6cf3b6"
+    },
+    "fragmentation": {
+      "workload_sha256": "efe36569c0526f2020953b0da02cc9a11985e393a327ba909ffb14d648e7b23f",
+      "result_sha256": "c974052557c32198f1ba3a6104f5cd59173043581273c61dbe564038bd70a9a0"
+    },
+    "shift": {
+      "workload_sha256": "baa02a37beacc655f2f5625af2444ab13c3e1fd9a31029762f18a1a68e1f7297",
+      "result_sha256": "40f76579c189eb7d87d8d86437e414cd00121cb47702cbb607e0e67d8757ecd9"
+    },
+    "dependent": {
+      "workload_sha256": "be92c545109cfc5f7a5b0094201afe6d43c364ad7130bfbf36e6cb70be164a35",
+      "result_sha256": "955a8b8be0008408ae1c3c90264ef7d6a721c9b8dcbe2091564a93d62f0cd884"
+    }
+  }
+}
