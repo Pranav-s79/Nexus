@@ -1,4 +1,5 @@
 # Vivado generated
+/clockInfo.txt
 *.cache/
 *.hw/
 *.ip_user_files/

@@ -26,6 +26,14 @@ int main(void) {
     const uint32_t expected[]={1,0xfffffffdu,2,0xffffffffu,0xfffffffdu,1,0,0xfffffffcu,0x3fffffffu,0xffffffffu};
     for(unsigned i=0;i<10;i++) assert(alu(UINT32_MAX,2,i,&y) && y==expected[i]);
     assert(!alu(0,0,10,&y));
+    q[0]=(request){255,255,MAC,0,31,1,8,0};
+    m.acc[31]=UINT32_MAX;
+    assert(issue(&m,q,1,r,true,true,AUTO)==1 && r[0].value==65024);
+    q[0].op=CLEAR_ACC;
+    assert(issue(&m,q,1,r,true,true,AUTO)==1 && !m.acc[31]);
+    q[0]=(request){8,1,MAC,1,0,1,4,0};
+    assert(issue(&m,q,1,r,true,true,EXPLICIT)==1 && r[0].error);
+    assert(issue(&m,q,1,r,true,true,AUTO)==1 && r[0].width==8);
     for(int s=0;s<=1;s++)
         for(int a=-128*s;a<256-128*s;a++)
             for(int b=-128*s;b<256-128*s;b++)

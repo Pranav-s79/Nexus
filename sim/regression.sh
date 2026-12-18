@@ -3,6 +3,17 @@ set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 
 python -m unittest discover -s tests -v
+bash sim/reference.sh
+for target in tiles lab; do
+    make -C sim TARGET="$target" lint
+    make -C sim TARGET="$target"
+done
+for mode in 2 3 4 5 6 7; do
+    make -C sim TARGET=mac MODE="$mode" lint
+    make -C sim TARGET=mac MODE="$mode"
+done
+make -C sim TARGET=mac CONTEXTS=8 lint
+make -C sim TARGET=mac CONTEXTS=8
 verilator --lint-only -Wall --top-module alu_slice rtl/execution/alu_slice.sv
 for width in 1 4 8 16 32 65; do
     make -C sim lint WIDTH="$width"
