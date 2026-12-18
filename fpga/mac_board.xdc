@@ -1,4 +1,6 @@
 # https://github.com/Digilent/digilent-xdc/blob/master/Basys-3-Master.xdc
+set_property CONFIG_VOLTAGE 3.3 [current_design]
+set_property CFGBVS VCCO [current_design]
 set_property PACKAGE_PIN W5 [get_ports clk]
 set_property PACKAGE_PIN U18 [get_ports btnC]
 set_property PACKAGE_PIN B18 [get_ports RsRx]

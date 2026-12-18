@@ -1,5 +1,6 @@
 # Vivado generated
 /clockInfo.txt
+/tight_setup_hold_pins.txt
 *.cache/
 *.hw/
 *.ip_user_files/

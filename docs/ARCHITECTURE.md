@@ -1,5 +1,9 @@
 # NEXUS V1 — Architecture and engineering context
 
+The [revision 0.2 research specification](../specs/NEXUS_ARCHITECTURE.md)
+adds the [standalone MAC experiment](MAC.md). Start with the
+[hands-on lab](FIRST_LAB.md). The backend described below remains the V1 control.
+
 **Status:** The V1 execution backend, cycle model, and experiment flow are implemented. The [V1 backend record](V1_BACKEND.md) defines the predecoded interface, measurement contract, and validation status. This document consolidates the broader design decisions. Existing approved architecture records in the repository take precedence over conflicting or missing details here.
 
 ## Purpose
