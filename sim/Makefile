@@ -20,6 +20,11 @@ COCOTB_TOPLEVEL = partitionable_lane
 COCOTB_TEST_MODULES = test_partitionable_lane
 SIM_BUILD = $(BUILD_ROOT)/lane_$(SLICE_WIDTH)_$(SLICES)
 VERILATOR_FLAGS = -GSLICE_WIDTH=$(SLICE_WIDTH) -GSLICES=$(SLICES)
+else ifeq ($(TARGET),tiles)
+VERILOG_SOURCES = $(abspath ../rtl/execution/mac_tiles.sv)
+COCOTB_TOPLEVEL = mac_tiles
+COCOTB_TEST_MODULES = test_tiles
+SIM_BUILD = $(BUILD_ROOT)/tiles
 else ifeq ($(TARGET),backend)
 MODE ?= 0
 LANES ?= 2

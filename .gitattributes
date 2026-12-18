@@ -1,1 +1,2 @@
 sim/regression.sh text eol=lf
+sim/reference.sh text eol=lf
