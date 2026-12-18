@@ -20,6 +20,16 @@ COCOTB_TOPLEVEL = partitionable_lane
 COCOTB_TEST_MODULES = test_partitionable_lane
 SIM_BUILD = $(BUILD_ROOT)/lane_$(SLICE_WIDTH)_$(SLICES)
 VERILATOR_FLAGS = -GSLICE_WIDTH=$(SLICE_WIDTH) -GSLICES=$(SLICES)
+else ifeq ($(TARGET),mac)
+export MODE ?= 5
+export CONTEXTS ?= 32
+VERILOG_SOURCES = $(addprefix $(abspath ../rtl/execution)/,mac_tiles.sv nexus_mac.sv)
+COCOTB_TOPLEVEL = nexus_mac
+COCOTB_TEST_MODULES = test_mac
+SIM_BUILD = $(BUILD_ROOT)/mac_$(MODE)_$(CONTEXTS)
+VERILATOR_FLAGS = -GMODE=$(MODE) -GCONTEXTS=$(CONTEXTS)
+export MAC_REF := $(abspath $(SIM_BUILD))/reference.so
+CUSTOM_SIM_DEPS += $(MAC_REF)
 else ifeq ($(TARGET),tiles)
 VERILOG_SOURCES = $(abspath ../rtl/execution/mac_tiles.sv)
 COCOTB_TOPLEVEL = mac_tiles
@@ -49,7 +59,7 @@ SIM_BUILD := $(subst $(space),,$(SIM_BUILD))
 VERILATOR_FLAGS = $(foreach p,$(CONFIG_PARAMETERS),-G$(p)=$($(p)))
 CUSTOM_SIM_DEPS += $(abspath ../models/nexus.py ../benchmarks/backend.py)
 else
-$(error Unknown TARGET '$(TARGET)'. Use alu, lane, or backend)
+$(error Unknown TARGET '$(TARGET)'. Use alu, lane, backend, tiles or mac)
 endif
 
 COCOTB_RESULTS_FILE = $(SIM_BUILD)/results.xml
@@ -63,3 +73,9 @@ include $(shell cocotb-config --makefiles)/Makefile.sim
 .PHONY: lint
 lint:
 	verilator --lint-only --top-module $(COCOTB_TOPLEVEL) $(VERILATOR_FLAGS) $(VERILOG_SOURCES)
+
+ifeq ($(TARGET),mac)
+$(MAC_REF): ../models/reference.c ../models/issue.c ../models/reference.h
+	mkdir -p $(@D)
+	gcc -std=c11 -shared -fPIC -Wall -Wextra -Werror $(filter %.c,$^) -o $@
+endif
