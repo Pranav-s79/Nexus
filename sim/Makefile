@@ -20,6 +20,12 @@ COCOTB_TOPLEVEL = partitionable_lane
 COCOTB_TEST_MODULES = test_partitionable_lane
 SIM_BUILD = $(BUILD_ROOT)/lane_$(SLICE_WIDTH)_$(SLICES)
 VERILATOR_FLAGS = -GSLICE_WIDTH=$(SLICE_WIDTH) -GSLICES=$(SLICES)
+else ifeq ($(TARGET),lab)
+VERILOG_SOURCES = $(addprefix $(abspath ../rtl)/,execution/mac_tiles.sv execution/nexus_mac.sv board/uart_frame.sv board/mac_lab.sv)
+COCOTB_TOPLEVEL = mac_lab
+COCOTB_TEST_MODULES = test_lab
+SIM_BUILD = $(BUILD_ROOT)/lab
+VERILATOR_FLAGS = -GDIV=8
 else ifeq ($(TARGET),mac)
 export MODE ?= 5
 export CONTEXTS ?= 32
@@ -59,7 +65,7 @@ SIM_BUILD := $(subst $(space),,$(SIM_BUILD))
 VERILATOR_FLAGS = $(foreach p,$(CONFIG_PARAMETERS),-G$(p)=$($(p)))
 CUSTOM_SIM_DEPS += $(abspath ../models/nexus.py ../benchmarks/backend.py)
 else
-$(error Unknown TARGET '$(TARGET)'. Use alu, lane, backend, tiles or mac)
+$(error Unknown TARGET '$(TARGET)'. Use alu, lane, backend, tiles, lab or mac)
 endif
 
 COCOTB_RESULTS_FILE = $(SIM_BUILD)/results.xml
