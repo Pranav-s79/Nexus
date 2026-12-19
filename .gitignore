@@ -17,3 +17,11 @@ __pycache__/
 sim_build/
 results.xml
 fpga/build/
+# Dashboard: raw job outputs and machine-specific settings (records stay tracked)
+results/jobs/
+dashboard/config.local.json
+# Private career notes and exported application materials
+/career/
+[Rr]esume*
+[Ii]nterview*
+[Pp]ortfolio*
