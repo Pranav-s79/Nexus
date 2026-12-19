@@ -52,7 +52,7 @@
     "rtl/board/mac_lab.sv": "8c7ec5a6b6a419fd7324c4726a4197a54eb6e59af628ef664f5b4cd7b753b1b3",
     "rtl/board/uart_frame.sv": "60ebf23f704de2a90973bc59ce5cc43fb522b3aecc41a8605310e8f603ed39ab",
     "rtl/execution/mac_tiles.sv": "2c6e4c509da1dee1cc521ad9239b1a90e61533fb23257a85020506ed5a752044",
-    "rtl/execution/nexus_mac.sv": "f432827821ee7d044b7fc5fdec3cdb16eba245d2a41f65d8a03e25a5449aaaea"
+    "rtl/execution/nexus_mac.sv": "6c5cbc0749d2664492305775ab8221197dd3a669734368b1f05471044f054a8c"
   },
   "source_at_investigation": "cc570cf46c8001af95149a86d77e74d5bc404829",
   "tool": "Vivado 2026.1 build 6511674",
