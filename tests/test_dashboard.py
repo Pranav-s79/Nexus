@@ -120,6 +120,29 @@ x!
 
 
 class Ingest(unittest.TestCase):
+    def test_registered_paths_do_not_replace_all_paths(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "utilization_route.rpt").write_text("| Command : report_utilization\n" + UTIL)
+            (root / "timing_route.rpt").write_text(TIMING)
+            header = "| Command : report_timing\n"
+            (root / "worst.rpt").write_text(header + "Slack (VIOLATED) : -1.231ns\n")
+            original, = ingest.vivado_records(root, root)
+            self.assertNotIn("registered_data_path_ns", original["metrics"])
+            report = root / "registered_paths.rpt"
+            report.write_text(header + "Slack (MET) : 1.500ns\n"
+                              "Data Path Delay: 8.500ns (logic 3.400ns (40%) route 5.100ns (60%))\n")
+            updated, = ingest.vivado_records(root, root)
+            self.assertNotEqual(updated["id"], original["id"])
+            self.assertEqual(updated["paths"][0]["slack_ns"], -1.231)
+            self.assertEqual(updated["timing"], "fail")
+            self.assertEqual(updated["metrics"]["registered_setup_slack_ns"], 1.5)
+            self.assertEqual(updated["metrics"]["registered_data_path_ns"], 8.5)
+            self.assertEqual(updated["metrics"]["registered_route_ns"], 5.1)
+            report.write_text(header)
+            with self.assertRaisesRegex(ValueError, "No registered setup path"):
+                ingest.vivado_records(root, root)
+
     def test_vivado_parsers(self) -> None:
         timing = ingest.parse_timing_summary(TIMING)
         self.assertEqual((timing["wns_ns"], timing["tns_failing"], timing["whs_ns"]), (-1.231, 40, 0.05))

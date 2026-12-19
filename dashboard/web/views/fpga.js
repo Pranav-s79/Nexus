@@ -41,6 +41,11 @@ async function showBuild(slot, id) {
         ["THS", r.ths_ns != null ? `${fmt(r.ths_ns)} ns` : null], ["Failing hold endpoints", r.hold_failing_endpoints],
         ["Fmax estimate", r.fmax_est_mhz != null ? `${fmt(r.fmax_est_mhz)} MHz` : "needs a single clock and WNS"],
         ["Worst path logic levels", r.critical_logic_levels],
+        ...(r.metrics?.registered_data_path_ns != null ? [
+          ["Register-to-register setup slack", `${fmt(r.metrics.registered_setup_slack_ns)} ns`],
+          ["Register-to-register data path", `${fmt(r.metrics.registered_data_path_ns)} ns`],
+          ["Routing on that path", `${fmt(r.metrics.registered_route_ns)} ns`],
+        ] : []),
         ["Route share of worst path", r.critical_route_pct != null ? `${fmt(r.critical_route_pct)} %` : null],
       ]),
       (r.clocks || []).length ? table([{ key: "name", label: "Clock" }, num("period_ns", "Period", "ns"), num("mhz", "Frequency", "MHz")], r.clocks) : null,

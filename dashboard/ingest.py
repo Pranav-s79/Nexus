@@ -218,6 +218,8 @@ def classify_reports(directory: Path) -> dict:
             found["utilization"].setdefault(phase, path)
         elif command == "report_timing_summary" and phase:
             found["timing"].setdefault(phase, path)
+        elif command == "report_timing" and path.name == "registered_paths.rpt":
+            found["registered"] = path
         elif command == "report_timing":
             found["paths"] = found["paths"] or path
         elif command == "report_route_status" or "Design Route Status" in head:
@@ -260,6 +262,7 @@ def vivado_records(directory: Path, build_root: Path, extra: dict | None = None)
         if summary_path.exists():
             artifacts.append(artifact(summary_path, "flow summary"))
         paths: list[dict] = []
+        registered: dict[str, float] = {}
         route: dict = {}
         drc: list[dict] = []
         if phase == "route":
@@ -273,6 +276,17 @@ def vivado_records(directory: Path, build_root: Path, extra: dict | None = None)
                 artifacts.append(artifact(bit, "bitstream"))
             source_of_paths = reports["paths"] or timing_path
             paths = parse_paths(read(source_of_paths)) if source_of_paths else []
+            if reports.get("registered"):
+                report = reports["registered"]
+                internal = parse_paths(read(report), limit=1)
+                if not internal or internal[0].get("data_path_ns") is None:
+                    raise ValueError(f"No registered setup path with timing breakdown in {report}")
+                registered = {
+                    "registered_setup_slack_ns": internal[0]["slack_ns"],
+                    "registered_data_path_ns": internal[0]["data_path_ns"],
+                    "registered_route_ns": internal[0]["route_ns"],
+                }
+                artifacts.append(artifact(report, "register-to-register paths"))
             route = parse_route_status(read(reports["route"])) if reports["route"] else {}
             drc = parse_drc(read(reports["drc"])) if reports["drc"] else []
         else:
@@ -326,7 +340,8 @@ def vivado_records(directory: Path, build_root: Path, extra: dict | None = None)
             "rtl_snapshot": str(snapshot) if snapshot else None,
             "tools": {"vivado": util.get("tool")}, "report_date": util.get("date"),
             "design_state": util.get("state"), "check_timing": timing["check_timing"],
-            "metrics": {"routable_nets": route.get("routable"), "routing_errors": route.get("routing_errors")},
+            "metrics": {"routable_nets": route.get("routable"), "routing_errors": route.get("routing_errors"),
+                        **registered},
             "resources": sites, "primitives": primitives, "paths": paths, "drc": drc,
             "artifacts": artifacts,
             "notes": None if timing_path else "No timing summary for this phase.",
