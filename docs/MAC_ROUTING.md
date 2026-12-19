@@ -57,6 +57,62 @@ context costs 24 extra cycles (+240%) and reduces throughput by 70.6%.
 There is no memory system in this experiment. Bandwidth, banking and
 system throughput cannot be inferred.
 
+### M01 / change traversal without changing hardware
+
+The context penalty suggested a controlled kernel experiment. Compute
+`C[i,j] += A[i,k] * B[k,j]` for two signed 4x4 matrices. Each output
+uses context `4*i+j`. Keep each row in one 16-entry batch. Swap only the
+two inner loops. The four additions to any output remain in ascending k
+order. Tag `16*i+4*j+k` identifies the same multiply in either traversal.
+No precision hint or slot assignment is sent to the FPGA.
+
+```text
+One row, context offsets for its 16 MAC requests
+ijk   0000 1111 2222 3333    finish one dot product at a time
+ikj   0123 0123 0123 0123    advance all four outputs together
+```
+
+| Physical workload | ijk cycles | ikj cycles | Reduction | Core throughput ratio |
+|---|---:|---:|---:|---:|
+| Signed INT4 | [56](../results/evidence/b5-20261219/matmul4-int4-ijk.json) | [20](../results/evidence/b5-20261219/matmul4-int4-ikj.json) | 36 (64.3%) | 2.80x |
+| Signed mixed | [68](../results/evidence/b5-20261219/matmul4-mixed-ijk.json) | [32](../results/evidence/b5-20261219/matmul4-mixed-ikj.json) | 36 (52.9%) | 2.125x |
+
+Predict the counts by hand. With narrow operands the three transitions
+between columns in ijk allow two adjacent operations to issue together.
+Each row takes 16 minus 3 issue edges plus 1 drain. In ikj each group
+of four columns issues together, giving 4 plus 1. The mixed test makes
+the final reduction channel wide, so each transition now follows a wide
+product. That gives 16 plus 1 for ijk and 3 plus 4 plus 1 for ikj.
+Multiply each count by four rows. All four measurements matched.
+
+Keep ikj as a scheduling control. All 256 responses and 64 final output
+words matched. The difference is workload order on the same B5 image.
+It measures preloaded kernel execution only. Real memory strides, packing
+costs, serial transfers and cache behavior could change end-to-end results.
+The synthetic matrices use a fixed seed and a deliberately aligned wide
+channel. They do not establish a general speedup or autonomous reordering.
+
+Run `python -m benchmarks.mac_matmul` for four JSON workloads, one per
+line. To repeat on the verified image use the dashboard lab with one
+workload at a time, build ID 1 and 12.5 MHz, or run this from Windows.
+
+```python
+from benchmarks.mac_matmul import workload
+from dashboard.hardware import open_port, run_workload
+
+with open_port("COM6", 2) as port:
+    for mixed in (False, True):
+        for interleaved in (False, True):
+            case = workload(mixed, interleaved)
+            result = run_workload(port, case, expected_build=1)
+            assert not result["mismatches"] and not result["missing_tags"]
+            print(case["name"], result["cycles"])
+```
+
+The offline command `python -m unittest tests.test_mac_matmul tests.test_dashboard.Lab`
+checks matrix semantics and replays every archived UART exchange byte by
+byte. With the matrix captures, the RTL/C replay covers 390 completions.
+
 ### Fixed-width controls and prior art
 
 [Brooks and Martonosi](https://vlsiarch.eecs.harvard.edu/publications/dynamically-exploiting-narrow-width-operands-improve-processor-power-and)

@@ -5,6 +5,7 @@ import tempfile
 import threading
 import unittest
 import urllib.error
+import urllib.parse
 import urllib.request
 from http.server import ThreadingHTTPServer
 from pathlib import Path
@@ -336,8 +337,12 @@ class Server(unittest.TestCase):
         self.assertEqual(self.call("/api/status")[0], 200)
         self.assertEqual(self.call("/api/status", headers={"Host": "evil.example"})[0], 403)
         self.assertEqual(self.call("/api/notebook", {"type": "note", "title": "x"})[0], 403)
-        self.assertEqual(self.call("/api/file?path=C:/Windows/win.ini")[0], 403)
-        self.assertEqual(self.call("/api/vcd?path=C:/Windows/win.ini")[0], 403)
+        with tempfile.TemporaryDirectory() as directory:
+            outside = Path(directory) / "outside.vcd"
+            outside.touch()
+            query = urllib.parse.urlencode({"path": str(outside)})
+            self.assertEqual(self.call(f"/api/file?{query}")[0], 403)
+            self.assertEqual(self.call(f"/api/vcd?{query}")[0], 403)
 
     def test_note_and_validation(self) -> None:
         status, note = self.call("/api/notebook", {"type": "hypothesis", "title": "Packing helps", "state": "open"}, {"X-Nexus": "1"})
