@@ -5,7 +5,7 @@ from struct import pack
 
 import cocotb
 from cocotb.clock import Clock
-from cocotb.triggers import ClockCycles, FallingEdge, with_timeout
+from cocotb.triggers import ClockCycles, FallingEdge, Timer, with_timeout
 
 
 @cocotb.test()
@@ -13,7 +13,10 @@ async def serial_replay(dut) -> None:
     div = int(os.environ["DIV"])
     dut.rx.value = 1
     dut.reset.value = 1
-    cocotb.start_soon(Clock(dut.clk, 10, unit="ns").start())
+    period_ns = 80 if div == 109 else 10
+    # The physical host has its own oscillator, independent of the RTL divider.
+    bit_ps = round(1e12 / 115200) if div == 109 else div * period_ns * 1000
+    cocotb.start_soon(Clock(dut.clk, period_ns, unit="ns").start())
     await ClockCycles(dut.clk, 5)
     dut.reset.value = 0
 
@@ -22,20 +25,20 @@ async def serial_replay(dut) -> None:
         for byte_index, byte in enumerate(packet + bytes([reduce(xor,packet) ^ corrupt])):
             for bit in range(10):
                 dut.rx.value = ((byte*2+512) >> bit) & 1
-                clocks = div // 2 if byte_index == 17 and bit == 9 else div
-                await ClockCycles(dut.clk, clocks)
+                duration = bit_ps // 2 if byte_index == 17 and bit == 9 else bit_ps
+                await Timer(duration, unit="ps")
         if corrupt:
             await ClockCycles(dut.clk,25*div)
             assert dut.tx.value == 1
             return b""
         data = bytearray()
         for _ in range(18):
-            await with_timeout(FallingEdge(dut.tx), 3*div*10, "ns")
-            await ClockCycles(dut.clk,div+div//2)
+            await with_timeout(FallingEdge(dut.tx), 3*bit_ps, "ps")
+            await Timer(3*bit_ps//2, unit="ps")
             value = 0
             for i in range(8):
                 value |= int(dut.tx.value) << i
-                await ClockCycles(dut.clk,div)
+                await Timer(bit_ps, unit="ps")
             assert dut.tx.value == 1
             data.append(value)
         assert reduce(xor,data) == 0 and data[:5] == packet[:5], data
