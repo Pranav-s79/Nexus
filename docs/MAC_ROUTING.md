@@ -300,3 +300,41 @@ byte transcripts could be useful outside NEXUS. Keep them local while
 hwflow is inactive. The next useful measurement boundary is a matched
 registered input/output harness for B3, B3b and B5. Until that exists,
 do not rank deployed performance using OOC timing estimates.
+
+### Results and decision, 19 December 2026
+
+All five matched Vivado 2026.1 OOC runs used xc7a35tcpg236-1, the same
+10 ns target, 32 contexts and the original fpga/mac.tcl flow. Every route
+completed with zero routing errors. All failed setup and hold. Each used
+1,247 FFs, zero DSPs and zero BRAM tiles. Delays below are in ns. The final
+two columns are for the worst register-to-register setup path only.
+
+| Run and routed record | Mode | LUTs | WNS | WHS | Internal data | Internal routing |
+|---|---:|---:|---:|---:|---:|---:|
+| [r01-b3](../results/records/vivado-route-8fa78d38d2c76081.json) | 3 | 3991 | -5.119 | -0.502 | 14.992 | 10.215 |
+| [r01-b3b](../results/records/vivado-route-26650ed30f31423b.json) | 6 | 4588 | -6.149 | -0.502 | 16.097 | 11.213 |
+| [r01-b5](../results/records/vivado-route-04161e7b4165b1ca.json) | 5 | 4432 | -12.092 | -0.441 | 22.087 | 14.665 |
+| [r01-direct](../results/records/vivado-route-43e9c03bf4bfcba5.json) | 5 | 4601 | -13.056 | -0.330 | 22.722 | 15.284 |
+| [r02-early](../results/records/vivado-route-fb6e710c9b016ab7.json) | 5 | 5237 | -9.070 | -0.441 | 15.077 | 13.629 |
+
+**R01 rejected for adoption.** Versus B5, LUTs rose by 169 (+3.81%).
+Setup slack worsened by 0.964 ns. The worst path now starts at input
+a[0][12]. Even restricting both designs to registered paths, delay
+increased by 0.635 ns (+2.87%). A simpler slot equation alone did not
+improve the implemented circuit.
+
+**R02 retained for research only.** Versus B5, LUTs rose by 805 (+18.16%).
+The setup deficit fell by 3.022 ns (25.0%). Internal data delay fell by
+7.010 ns (31.74%), or 7.645 ns (33.65%) relative to R01. The worst internal
+path now spans eight logic levels from out_count to the accumulator, with
+13.629 of 15.077 ns spent routing. The overall worst path starts at
+a[0][13] and takes 20.038 ns. Moving the bottleneck to an input makes
+a registered-boundary comparison especially important. Neither revision
+improves issue counts. Neither was programmed or used to claim board speed.
+Keep B5 on main. Prioritize the matched fixed controls before adding pipeline
+stages or changing dependency semantics.
+
+A second physical replay of all nine B5 captures matched all 830 UART
+exchanges byte for byte. The lab remains a 12.5 MHz configured baseline.
+No maximum closed clock, power estimate, external bandwidth measurement
+or placement-variation study was obtained in this pass.
