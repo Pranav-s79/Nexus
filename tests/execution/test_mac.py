@@ -64,7 +64,9 @@ async def compare(dut) -> None:
     if mode == 5 and size == 32:
         # Replay the same batches on RTL and C. NEXT drains without resetting state.
         captures = Path(__file__).resolve().parents[2] / "results/evidence/b5-20261219"
-        for name in ("wide", "mixed", "narrow", "chain", "signed"):
+        for name in ("wide", "mixed", "narrow", "chain", "signed",
+                     "matmul4-int4-ijk", "matmul4-int4-ikj",
+                     "matmul4-mixed-ijk", "matmul4-mixed-ikj"):
             capture = json.loads((captures / f"{name}.json").read_text())
             workload, measured = capture["workload"], capture["result"]
             signed = int(workload["signedness"] == "signed")

@@ -1,0 +1,67 @@
+{
+  "architecture": "B5",
+  "artifacts": [
+    {
+      "path": "results/evidence/b5-20261219/matmul4-mixed-ikj.json",
+      "role": "UART transcript",
+      "sha256": "d25ce6812e14c500c9421575245e178c54100cbca0328eb35e1c3f53d2acb339"
+    }
+  ],
+  "batches": [
+    {
+      "completions": 16,
+      "cycles": 8,
+      "entries": 16,
+      "first": 0
+    },
+    {
+      "completions": 16,
+      "cycles": 8,
+      "entries": 16,
+      "first": 16
+    },
+    {
+      "completions": 16,
+      "cycles": 8,
+      "entries": 16,
+      "first": 32
+    },
+    {
+      "completions": 16,
+      "cycles": 8,
+      "entries": 16,
+      "first": 48
+    }
+  ],
+  "bitstream_sha256": "f2f88324755a4bd99281c9068f331714d752f76d85bce2a9137f1df7570484f0",
+  "block": "basys_mac",
+  "build_id": "0x00000001",
+  "campaign": "Basys B5 matrix traversal",
+  "clock_basis": "100 MHz board oscillator divided by 8; configured frequency",
+  "clock_mhz": 12.5,
+  "clock_policy": "board clock as recorded",
+  "commit": "ea6d4d477dce999d0fbd35780ccaf375b7e87402",
+  "comparison_group": "board-mac|6b5f53da4d39",
+  "cycles": 32,
+  "demo": false,
+  "evidence": "measured",
+  "generator_commit": "15c22a6191b968a0331400d7967e59b1e64633e6",
+  "id": "board-688050476a9655e5",
+  "kind": "board",
+  "linked_implementation": null,
+  "measured_at": "2026-12-19T19:03:44+00:00",
+  "mismatches": 0,
+  "notes": "Cycles are counted on chip from first presentation to final completion; serial time excluded.",
+  "schema_version": 1,
+  "scope": "board (MAC lab)",
+  "source": "board",
+  "status": "pass",
+  "target_mhz": null,
+  "tests": 64,
+  "timing": null,
+  "unit": "MAC",
+  "work": 64,
+  "workload": "matmul4-mixed-ikj",
+  "workload_id": "6b5f53da4d39",
+  "workload_sha256": "6b5f53da4d394d5ea82e64b04ff9f132313f446f04d398df6c54599a4314b7f4"
+}

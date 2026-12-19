@@ -236,6 +236,34 @@ class FakeBoard:
 
 
 class Lab(unittest.TestCase):
+    def test_archived_board_transcripts(self) -> None:
+        root = Path(__file__).resolve().parents[1] / "results"
+        captures = root / "evidence/b5-20261219"
+        for path in captures.glob("*.json"):
+            if path.name == "manifest.json":
+                continue
+            with self.subTest(capture=path.name):
+                data = json.loads(path.read_text())
+                frames = iter(data["result"]["transcript"])
+
+                class Replay:
+                    reply: bytes
+
+                    def write(port, request: bytes) -> int:
+                        pair = next(frames)
+                        self.assertEqual(request, bytes.fromhex(pair["tx"]))
+                        port.reply = bytes.fromhex(pair["rx"])
+                        return len(request)
+
+                    def read(port, size: int) -> bytes:
+                        self.assertEqual(len(port.reply), size)
+                        return port.reply
+
+                result = hardware.run_workload(Replay(), data["workload"], 1)
+                self.assertIsNone(next(frames, None))
+                self.assertEqual(result, data["result"])
+                self.assertEqual((result["mismatches"], result["missing_tags"]), ([], []))
+
     def test_valid_checksum_with_wrong_metadata(self) -> None:
         class Fault(FakeBoard):
             def write(self, data: bytes) -> None:
