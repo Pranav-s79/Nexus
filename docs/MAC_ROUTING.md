@@ -251,3 +251,52 @@ crediting a clock or estimating throughput per LUT.
 3. Find the expected error at tag 2 in the signed capture. Use the following
    valid operation to verify that the failing request did not clear state.
 4. Explain why four completions in two cycles and 32 in ten are compatible.
+
+## Reading the routed comparisons
+
+For each build directory run the following once after route, before
+ingestion. Use separate output directories because each timing report
+belongs to one immutable checkpoint.
+
+```powershell
+vivado -mode batch -source fpga/mac_internal_paths.tcl -tclargs fpga/build/new-b5
+```
+
+The helper opens the existing checkpoint and runs report_timing from
+all registers to all registers. It leaves paths.rpt and timing.rpt intact.
+The dashboard FPGA details show the internal path separately. The full
+setup and hold reports still determine closure. Local raw reports and
+checkpoints are under fpga/build in each named directory. The JSON records
+contain hashes, source revisions, resources and decoded paths.
+
+### Efficiency screen at equal work
+
+One-wide B3 used 3,991 LUTs. B5 used 441 more (+11.0%). Four-wide B3b
+used 4,588, only 156 more than B5 (+3.52%). All three used 1,247 registers
+and no DSPs or block RAMs. The shared 32-context storage and interface
+cost are included in all three. These counts do not isolate the cost of
+any individual multiplier.
+
+For the same 2,048 useful operations, compare C cycles times post-route
+LUTs as an analytical screening metric. It does not include frequency.
+To equal B3b at 513 cycles, B5 needs at most
+`floor(513 * 4588 / 4432) = 531` cycles. It takes 513 on all-narrow
+inputs but 1,579 on the 50% shuffled workload. On that mix B3b delivers
+2.97 times the modeled operations per cycle per LUT. On the single-context
+chain all three need 2,049 cycles, so B3 is the smallest choice.
+
+Considering only modeled cycles and LUTs, B3 and B5 form the frontier
+for independent all-narrow input. B3b joins them on the 50% shuffled
+trace. For all-wide input B3 dominates B5, and the frontier is B3 and
+B3b. This is a two-axis screen with one routed sample per architecture.
+It excludes power, clock feasibility and implementation variability.
+A repeated deterministic B5 build reproduced the archived timing and LUT
+count. That is a reproducibility check, not independent placement samples.
+
+### Reusable tools
+
+The registered-path Tcl report, immutable report hashes and replay of
+byte transcripts could be useful outside NEXUS. Keep them local while
+hwflow is inactive. The next useful measurement boundary is a matched
+registered input/output harness for B3, B3b and B5. Until that exists,
+do not rank deployed performance using OOC timing estimates.
