@@ -211,6 +211,7 @@ class FakeBoard:
             reply = struct.pack("<I", self.build_id)
         elif command == 1:
             self.pending.append(payload)
+            reply = bytes([len(self.pending)])
         elif command == 2:
             for p in self.pending:
                 signed = bool(p[9] & 4)
@@ -221,7 +222,7 @@ class FakeBoard:
                     self.acc[ctx] = (self.acc.get(ctx, 0) + a * b) & 0xFFFFFFFF
                 wide = not all((-8 if signed else 0) <= v <= (7 if signed else 15) for v in (a, b))
                 value = self.acc.get(ctx, 0) + (1 if tag == self.wrong else 0)
-                self.done.append(struct.pack("<IHBB", value, tag, ctx, error | wide << 1))
+                self.done.append(struct.pack("<IHBB", 0 if error else value, tag, ctx, 1 if error else wide << 1))
             reply = struct.pack("<IB", 2 * len(self.pending), len(self.pending))
         elif command == 3:
             reply = self.done[payload[0]]
@@ -235,6 +236,22 @@ class FakeBoard:
 
 
 class Lab(unittest.TestCase):
+    def test_valid_checksum_with_wrong_metadata(self) -> None:
+        class Fault(FakeBoard):
+            def write(self, data: bytes) -> None:
+                super().write(data)
+                if data[3] == command and (command == 1 or data[5] == index):
+                    payload = bytearray(self.out[5:17])
+                    payload[offset] ^= mask
+                    self.out = frame(command, data[4], payload)
+
+        for command, index, offset, mask in [(3,0,6,1), (3,0,7,2), (3,2,0,1), (3,0,4,3)]:
+            with self.subTest(index=index, offset=offset):
+                self.assertTrue(hardware.run_workload(Fault(), MAC_WORKLOAD)["mismatches"])
+        command, offset, mask = 1, 0, 1
+        with self.assertRaisesRegex(hardware.LinkError, "LOAD"):
+            hardware.run_workload(Fault(), MAC_WORKLOAD)
+
     def test_replay_matches_reference(self) -> None:
         many = {**MAC_WORKLOAD, "operations": [{"tag": i, "op": "mac", "thread": i % 8, "acc": i % 4, "a": i % 100, "b": 3}
                                                for i in range(1, 40)]}

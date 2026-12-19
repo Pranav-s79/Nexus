@@ -79,8 +79,10 @@ def run_workload(port, workload: dict, expected_build: int | None = None) -> dic
         chunk = operations[start:start + BATCH]
         if start:
             session.call(NEXT)
-        for prepared in encode_batch({**workload, "operations": chunk}):
-            session.call(LOAD, prepared[5:17])  # codec's payload, resequenced for this session
+        for fill, prepared in enumerate(encode_batch({**workload, "operations": chunk}), 1):
+            loaded = session.call(LOAD, prepared[5:17])
+            if loaded[0] != fill:
+                raise LinkError(f"batch at {start}: LOAD returned {loaded[0]}, expected {fill}")
         reply = session.call(RUN)
         cycles, count = struct.unpack_from("<IB", reply)
         batches.append({"first": start, "entries": len(chunk), "cycles": cycles, "completions": count})
@@ -93,13 +95,20 @@ def run_workload(port, workload: dict, expected_build: int | None = None) -> dic
 
     mismatches = []
     seen = set()
-    for response in responses:
+    for op, response in zip(operations, responses, strict=True):
         reference = expected.get(response["tag"])
         problem = None
         if reference is None or response["tag"] in seen:
             problem = "unknown or duplicate tag"
+        elif response["tag"] != op["tag"]:
+            problem = "unexpected completion order"
+        elif response["context"] != 4 * op["thread"] + op["acc"]:
+            problem = "wrong accumulator context"
+        elif response["wide"] != (reference.get("min_mode") == "8x8"):
+            problem = "incorrect width flag"
         elif "error" in reference:
-            problem = None if response["error"] else "expected an out-of-range error"
+            if not response["error"] or response["result"] != 0:
+                problem = "expected an out-of-range error with zero result"
         elif response["error"] or response["result"] != reference["state"]:
             problem = f"expected {reference['state']}"
         seen.add(response["tag"])
