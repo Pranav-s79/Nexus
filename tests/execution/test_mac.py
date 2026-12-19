@@ -1,5 +1,6 @@
 import ctypes as c
 import os
+from itertools import product
 from random import Random
 
 import cocotb
@@ -58,6 +59,16 @@ async def compare(dut) -> None:
     await step([],False)
     await step([(19,35,0,0,4,5,8,0)])
     await step([],False,True)
+    if mode == 5:
+        # Include holes before wide operations and replay every blocked suffix.
+        cases = [(3, 5, 0), (255, 17, 0), (0, 0, 1), (0, 0, 2), (256, 1, 0)]
+        for bundle in product(cases, repeat=4):
+            rows = [(a,b,op,0,i,i,4,0) for i,(a,b,op) in enumerate(bundle)]
+            while rows:
+                issued = await step(rows)
+                assert issued > 0, rows
+                rows = rows[issued:]
+        await step([], reset=True)
     edges = [-129,-128,-9,-8,-1,0,1,7,8,15,16,127,128,255,256,2**31]
     for _ in range(2000):
         rows = [(rng.choice(edges),rng.choice(edges),rng.choice([0]*9+[1,2,3]),
