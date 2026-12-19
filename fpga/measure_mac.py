@@ -32,15 +32,17 @@ def implementation(directory: Path, mode: int, revision: str, variant: str) -> d
 
 
 def measure(port_name: str, directory: Path, variant: str, build: str, plans: Path) -> None:
-    if variant not in ("P1-LUT", "P1-DSP", "P2-LUT", "P2-DSP") or len(build) != 8 or build[-1] != "9":
+    if variant not in ("P1-LUT", "P1-DSP", "P2-LUT", "P2-DSP") or len(build) != 8 or build[-1] not in "589":
         raise ValueError("Supply variant type and seven commit digits followed by mode")
     mode = int(build[-1])
+    if mode != 9 and variant != "P1-LUT":
+        raise ValueError("Only Direct8 has pipeline and DSP variants")
     revision = subprocess.check_output(["git", "rev-parse", "--verify", build[:7]+"^{commit}"],
                                        text=True).strip()
     if variant == "P1-LUT":
         routed, = [r for r in Store(Path("results/records")).load()
                    if r["source"] == "implementation" and r.get("commit") == revision
-                   and r["architecture"] == "Direct8-LVT" and r["timing"] == "pass"]
+                   and r["architecture"] == ARCHITECTURES[mode] + "-LVT" and r["timing"] == "pass"]
         bit, = [a for a in routed["artifacts"] if a["role"] == "bitstream"]
         if file_sha256(directory / "mac.bit") != bit["sha256"]:
             raise ValueError("Baseline image changed")
@@ -55,7 +57,8 @@ def measure(port_name: str, directory: Path, variant: str, build: str, plans: Pa
     output = Path("results/evidence/d2") / build
     output.mkdir(parents=True, exist_ok=False)
     with open_port(port_name, 2) as port:
-        for name, plan in sorted(cases.items()):
+        for name, by_mode in sorted(cases.items()):
+            plan = by_mode[str(mode)]
             base, _, suffix = name.partition("-w")
             workload = json.loads((CAPTURES / f"{base}.json").read_text())["workload"]
             if suffix:
@@ -71,13 +74,12 @@ def measure(port_name: str, directory: Path, variant: str, build: str, plans: Pa
             capture = dict(workload=workload, result=result, c_issue_groups=plan["groups"])
             path.write_bytes((json.dumps(capture, separators=(",", ":"))+"\n").encode())
             digest = hashlib.sha256(json.dumps(workload, sort_keys=True).encode()).hexdigest()
-            record = board_record(result, workload, digest, clock, "100 MHz MMCM x9 /12",
+            record = board_record(result, workload, digest, clock, "100 MHz MMCM x9 /12" if clock == 75 else "100 MHz divided by four",
                                   path.as_posix(), file_sha256(path), routed)
-            if clock != 12.5:
-                record["clock_policy"] = f"{clock:g} MHz configured board clock"
+            record["clock_policy"] = f"{clock:g} MHz configured board clock"
             for key in ("architecture", "config", "campaign", "commit", "lut", "ff", "bram", "dsp"):
                 record[key] = routed[key]
-            record.update(campaign="MAC exploration D2", architecture="Direct8-" + variant)
+            record.update(campaign="MAC exploration D2", architecture=routed["architecture"])
             if plan["responses"] != result["responses"] or cycles != [n + int(variant.startswith("P2")) for n in plan["cycles"]]:
                 record.update(status="fail", notes="C response or batch cycle mismatch")
             if name == "signed":

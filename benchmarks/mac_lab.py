@@ -79,8 +79,8 @@ def suite(library: Path, output: Path) -> None:
             for window in (8, 16):
                 cases[f"{path.stem}-w{window}"] = reorder(workload, window)
         for name, case in cases.items():
-            plans[name] = dict(workload=case, **predict(lib, case, 9))
-            print(name, plans[name]["cycles"])
+            plans[name] = {mode: dict(workload=case, **predict(lib, case, mode)) for mode in (5, 8, 9)}
+            print(name, {m: sum(r["cycles"]) for m, r in plans[name].items()})
     with output.open("x", encoding="utf-8") as stream:
         json.dump(plans, stream, sort_keys=True)
 

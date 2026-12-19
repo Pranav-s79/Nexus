@@ -1,0 +1,79 @@
+{
+  "architecture": "Hybrid-LVT",
+  "artifacts": [
+    {
+      "path": "results/evidence/d2/2ac4b288/matmul4-mixed-ijk-w16.json",
+      "role": "UART transcript",
+      "sha256": "136869064a47654a4b69cbb536f2a24930a4a4c23d13fdea7d35d2ebdc1f2617"
+    },
+    {
+      "path": "fpga/build/a1-75m8/mac.bit",
+      "role": "programmed bitstream",
+      "sha256": "6ded96928d498f1f6569063f119a22e75a28fba8bcefa08ad981f8ec060c0150"
+    }
+  ],
+  "batches": [
+    {
+      "completions": 16,
+      "cycles": 8,
+      "entries": 16,
+      "first": 0
+    },
+    {
+      "completions": 16,
+      "cycles": 8,
+      "entries": 16,
+      "first": 16
+    },
+    {
+      "completions": 16,
+      "cycles": 8,
+      "entries": 16,
+      "first": 32
+    },
+    {
+      "completions": 16,
+      "cycles": 8,
+      "entries": 16,
+      "first": 48
+    }
+  ],
+  "block": "basys_mac",
+  "bram": 0.0,
+  "build_id": "0x2ac4b288",
+  "campaign": "MAC exploration D2",
+  "clock_basis": "100 MHz MMCM x9 /12",
+  "clock_mhz": 75.0,
+  "clock_policy": "75 MHz configured board clock",
+  "commit": "2ac4b287e4e9e399bcb773f7b4707732b63cc0a7",
+  "comparison_group": "board-mac|74f0fe83254d",
+  "config": {
+    "contexts": 32,
+    "mac_mode": 8,
+    "storage": "LVT"
+  },
+  "cycles": 32,
+  "demo": false,
+  "dsp": 0.0,
+  "evidence": "measured",
+  "ff": 1749.0,
+  "id": "board-e386c183b47293da",
+  "kind": "board",
+  "linked_implementation": "vivado-route-9c948c0c2e27acfb",
+  "lut": 5248.0,
+  "measured_at": "2026-12-19T23:27:09+00:00",
+  "mismatches": 0,
+  "notes": "Cycles are counted on chip from first presentation to final completion; serial time excluded.",
+  "schema_version": 1,
+  "scope": "board (MAC lab)",
+  "source": "board",
+  "status": "pass",
+  "target_mhz": null,
+  "tests": 64,
+  "timing": "pass",
+  "unit": "MAC",
+  "work": 64,
+  "workload": "matmul4-mixed-ijk-w16",
+  "workload_id": "74f0fe83254d",
+  "workload_sha256": "74f0fe83254d24189ff20c02d680f76b98a269d2ffd5f59aab9de1367272bc92"
+}

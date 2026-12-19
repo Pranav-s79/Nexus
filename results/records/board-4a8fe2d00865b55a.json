@@ -1,0 +1,79 @@
+{
+  "architecture": "Direct8-P1-LUT",
+  "artifacts": [
+    {
+      "path": "results/evidence/d2/2ac4b289/matmul4-mixed-ijk-w16.json",
+      "role": "UART transcript",
+      "sha256": "a2887fb579a46acc4a37fb8101d9fdc181560b7def91fe980044d0fe1b0189cd"
+    },
+    {
+      "path": "fpga/build/a1-75m9/mac.bit",
+      "role": "programmed bitstream",
+      "sha256": "8f5382bf01c3aab56a91f4eecb449d63cdf8564ddacac90878dd61cddccd5cb8"
+    }
+  ],
+  "batches": [
+    {
+      "completions": 16,
+      "cycles": 5,
+      "entries": 16,
+      "first": 0
+    },
+    {
+      "completions": 16,
+      "cycles": 5,
+      "entries": 16,
+      "first": 16
+    },
+    {
+      "completions": 16,
+      "cycles": 5,
+      "entries": 16,
+      "first": 32
+    },
+    {
+      "completions": 16,
+      "cycles": 5,
+      "entries": 16,
+      "first": 48
+    }
+  ],
+  "block": "basys_mac",
+  "bram": 0.0,
+  "build_id": "0x2ac4b289",
+  "campaign": "MAC exploration D2",
+  "clock_basis": "100 MHz MMCM x9 /12",
+  "clock_mhz": 75.0,
+  "clock_policy": "75 MHz configured board clock",
+  "commit": "2ac4b287e4e9e399bcb773f7b4707732b63cc0a7",
+  "comparison_group": "board-mac|74f0fe83254d",
+  "config": {
+    "contexts": 32,
+    "mac_mode": 9,
+    "storage": "LVT"
+  },
+  "cycles": 20,
+  "demo": false,
+  "dsp": 0.0,
+  "evidence": "measured",
+  "ff": 1749.0,
+  "id": "board-4a8fe2d00865b55a",
+  "kind": "board",
+  "linked_implementation": "vivado-route-0701108dfd8eb40d",
+  "lut": 5555.0,
+  "measured_at": "2026-12-19T23:24:51+00:00",
+  "mismatches": 0,
+  "notes": "Cycles are counted on chip from first presentation to final completion; serial time excluded.",
+  "schema_version": 1,
+  "scope": "board (MAC lab)",
+  "source": "board",
+  "status": "pass",
+  "target_mhz": null,
+  "tests": 64,
+  "timing": "pass",
+  "unit": "MAC",
+  "work": 64,
+  "workload": "matmul4-mixed-ijk-w16",
+  "workload_id": "74f0fe83254d",
+  "workload_sha256": "74f0fe83254d24189ff20c02d680f76b98a269d2ffd5f59aab9de1367272bc92"
+}

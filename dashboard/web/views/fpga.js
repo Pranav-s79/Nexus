@@ -7,27 +7,50 @@ function ablation(rows) {
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(row);
   }
-  const options = Array.from(groups, ([key, [r]]) => [key, `${r.workload} · ${r.clock_mhz} MHz`])
+  const options = Array.from(groups, ([key, [r]]) => [key, `${r.workload} Â· ${r.clock_mhz} MHz`])
     .sort((a, b) => a[1].localeCompare(b[1], undefined, { numeric: true }));
   const body = h("div");
   const draw = key => clear(body, table([
     { key: "architecture", label: "Design", render: r => recordLink(r.id, r.architecture) },
     num("work", "Useful MACs"), num("cycles", "Core cycles"), num("ops_per_cycle", "MACs/cycle"),
-    num("lut", "Board LUTs"), num("ff", "FFs"), num("throughput_per_s", "Core", "MMAC/s"),
+    num("lut", "Board LUTs"), num("ff", "FFs"), num("dsp", "DSPs"), num("throughput_per_s", "Core", "MMAC/s"),
     num("throughput_per_klut", "Efficiency", "MMAC/s/kLUT"),
     { key: "linked_implementation", label: "Timing report",
       render: r => h("a", { href: `#/fpga/${encodeURIComponent(r.linked_implementation)}` }, "Open build") },
   ], groups.get(key).slice().sort((a, b) => a.cycles - b.cycles || a.lut - b.lut)));
   draw(options[0][0]);
-  return pane("MAC ablation · physical replay", {
+  return pane("MAC ablation Â· physical replay", {
     actions: selectBox(options, options[0][0], draw, { "aria-label": "Workload and core clock" })
   }, h("p", { class: "muted pad" }, "Same trace and clock. RUN includes drain and excludes serial transfer. Area includes the complete board wrapper."), body);
+}
+
+function exploration(points) {
+  const body = h("div");
+  const draw = scope => {
+    const original = scope === "original";
+    const rows = points.filter(row => !original || row.schedule === "original");
+    clear(body, table([
+      { key: "label", label: "Design", render: r => h("a", { href: `#/fpga/${encodeURIComponent(r.build)}` }, r.label) },
+      num("mhz", "Clock", "MHz"), { key: "schedule", label: "Order" },
+      num("cycles", "Cycles"), num("floor", "Cycle bound"),
+      num("rate", "Core", "MMAC/s"), num("efficiency", "Efficiency", "MMAC/s/kLUT"),
+      num("latency_ns", "Single MAC model", "ns"),
+      num("lut", "LUTs"), num("ff", "FFs"), num("dsp", "DSPs"),
+      { key: "pareto", label: "Pareto", render: r => r[original ? "pareto_original" : "pareto_all"] ? "Frontier" : "Dominated" }
+    ], rows));
+  };
+  draw("original");
+  return pane("MAC design space ? 384 operations", {
+    actions: selectBox([["original", "Original order"], ["all", "Include host schedules"]], "original", draw,
+      { "aria-label": "Schedule comparison" })
+  }, h("p", { class: "muted pad" }, "Eight physical workloads including drain. W8 and W16 reorder independent matrix updates within a batch. Host time and UART are excluded. The frontier maximizes rate and minimizes modeled single-operation latency, LUTs, FFs and DSPs across tested points."), body);
 }
 
 export async function render(view, args) {
   await loadFields();
   const records = await loadRecords(true);
-  const measured = records.filter(r => r.campaign === "MAC ablation A1" && r.source === "board" &&
+  const points = await api("/mac_dse.json");
+  const measured = records.filter(r => ["MAC ablation A1", "MAC exploration D2"].includes(r.campaign) && r.source === "board" &&
     !r.demo && r.status === "pass" && r.mismatches === 0 && r.timing === "pass" &&
     r.workload_sha256 && r.linked_implementation);
   const builds = records.filter((r) => r.kind === "implementation")
@@ -37,8 +60,8 @@ export async function render(view, args) {
   view.append(
     h("div", { class: "page-head" }, h("div", {}, h("h1", {}, "FPGA implementation"),
       h("p", {}, "Vivado reports parsed from fpga/build and job outputs. Post-route numbers are static timing estimates, not board measurements. ",
-        "Fmax is estimated as 1000 / (period − WNS) for single-clock builds only."))),
-    ...(measured.length ? [ablation(measured)] : []),
+        "Fmax is estimated as 1000 / (period âˆ’ WNS) for single-clock builds only."))),
+    ...(measured.length ? [ablation(measured), exploration(points)] : []),
     pane("Builds", { note: `${builds.length} reports` }, table([
       { key: "campaign", label: "Build" }, { key: "source", label: "Phase", render: (r) => (r.source === "implementation" ? "post-route" : "synthesis") },
       { key: "evidence", label: "Ev.", render: (r) => evidenceTag(r.evidence) },
@@ -61,7 +84,7 @@ async function showBuild(slot, id) {
   const checkpoint = (r.artifacts || []).find((a) => a.role === "checkpoint");
   const pathsPane = h("div");
   slot.append(h("div", { class: "cols", style: { marginTop: "12px" } },
-    pane(`Timing · ${r.campaign} (${r.source === "implementation" ? "post-route" : "synthesis"})`, { actions: recordLink(r.id, "record") },
+    pane(`Timing Â· ${r.campaign} (${r.source === "implementation" ? "post-route" : "synthesis"})`, { actions: recordLink(r.id, "record") },
       kv([
         ["Timing", timingTag(r)], ["Part", r.part], ["Vivado", r.tools?.vivado], ["Report date", r.report_date],
         ["WNS (setup)", r.wns_ns != null ? `${fmt(r.wns_ns)} ns` : null], ["TNS", r.tns_ns != null ? `${fmt(r.tns_ns)} ns` : null],
@@ -158,7 +181,7 @@ function drawPaths(slot, paths) {
       ["Data path", `${p.data_path_ns} ns = logic ${p.logic_ns} + route ${p.route_ns}`], ["Logic levels", `${p.logic_levels} ${p.level_mix ? `(${p.level_mix})` : ""}`]])),
     table([{ key: "kind", label: "Hop" }, { key: "type", label: "Cell / net", render: (o) => h("span", { class: "mono small" }, o.kind === "cell" ? `${o.type} ${o.arc}` : `net fo=${o.fanout} ${o.state}`) },
       num("incr_ns", "Incr.", "ns"), num("path_ns", "Cumulative", "ns"),
-      { key: "name", label: "Name", render: (o) => h("span", { class: "mono small", title: o.name }, o.name.length > 70 ? `…${o.name.slice(-69)}` : o.name) }], p.hops,
+      { key: "name", label: "Name", render: (o) => h("span", { class: "mono small", title: o.name }, o.name.length > 70 ? `â€¦${o.name.slice(-69)}` : o.name) }], p.hops,
     { rowClass: (o) => (o.kind === "net" && o.incr_ns > 0.8 ? "warn" : ""), empty: "Hop detail is only kept for the post-route path report." }));
   }
   slot.append(pane("Critical setup paths", { note: "click a bar for its hops; the black tick is the requirement" },
