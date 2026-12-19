@@ -1,0 +1,79 @@
+{
+  "architecture": "B3-FF",
+  "artifacts": [
+    {
+      "path": "results/evidence/a1/644db8e3/matmul4-int4-ikj.json",
+      "role": "UART transcript",
+      "sha256": "52146d52afb33c3fa8b0eb56cdb59bddc04e10fa6ca68557a09980ecc9c990d0"
+    },
+    {
+      "path": "fpga/build/a1-m3/mac.bit",
+      "role": "programmed bitstream",
+      "sha256": "36c67f00e8e1b9cb0047a7bc28f94ac0f15e8a0849f297d6908ee23d7d8f3ff9"
+    }
+  ],
+  "batches": [
+    {
+      "completions": 16,
+      "cycles": 17,
+      "entries": 16,
+      "first": 0
+    },
+    {
+      "completions": 16,
+      "cycles": 17,
+      "entries": 16,
+      "first": 16
+    },
+    {
+      "completions": 16,
+      "cycles": 17,
+      "entries": 16,
+      "first": 32
+    },
+    {
+      "completions": 16,
+      "cycles": 17,
+      "entries": 16,
+      "first": 48
+    }
+  ],
+  "block": "basys_mac",
+  "bram": 0.0,
+  "build_id": "0x644db8e3",
+  "campaign": "MAC ablation A1",
+  "clock_basis": "100 MHz oscillator divided by 8",
+  "clock_mhz": 12.5,
+  "clock_policy": "board clock as recorded",
+  "commit": "644db8ec7eea0aba720c239db771cc6613c89747",
+  "comparison_group": "board-mac|20281f2eeb77",
+  "config": {
+    "contexts": 32,
+    "mac_mode": 3,
+    "storage": "FF"
+  },
+  "cycles": 68,
+  "demo": false,
+  "dsp": 0.0,
+  "evidence": "measured",
+  "ff": 2671.0,
+  "id": "board-1cc300a6b3e6eb92",
+  "kind": "board",
+  "linked_implementation": "vivado-route-93a99ed81525bd3f",
+  "lut": 7382.0,
+  "measured_at": "2026-12-19T22:28:40+00:00",
+  "mismatches": 0,
+  "notes": "Cycles are counted on chip from first presentation to final completion; serial time excluded.",
+  "schema_version": 1,
+  "scope": "board (MAC lab)",
+  "source": "board",
+  "status": "pass",
+  "target_mhz": null,
+  "tests": 64,
+  "timing": "pass",
+  "unit": "MAC",
+  "work": 64,
+  "workload": "matmul4-int4-ikj",
+  "workload_id": "20281f2eeb77",
+  "workload_sha256": "20281f2eeb771600d5a3e680b792b6ec9b1d20385e751137ab5e0de0e383beff"
+}

@@ -1,0 +1,79 @@
+{
+  "architecture": "Hybrid-LVT",
+  "artifacts": [
+    {
+      "path": "results/evidence/a1/e970bdd8/matmul4-mixed-ikj.json",
+      "role": "UART transcript",
+      "sha256": "ec5facbe8e6f21d8132e7446b209191b3ca9e949da4ba443e3feb095d9311ada"
+    },
+    {
+      "path": "fpga/build/a1-lvt8/mac.bit",
+      "role": "programmed bitstream",
+      "sha256": "535b35baa32d78571f2b75439f5c6d7a48a59f0bc20ec69d0563379ab997a90f"
+    }
+  ],
+  "batches": [
+    {
+      "completions": 16,
+      "cycles": 8,
+      "entries": 16,
+      "first": 0
+    },
+    {
+      "completions": 16,
+      "cycles": 8,
+      "entries": 16,
+      "first": 16
+    },
+    {
+      "completions": 16,
+      "cycles": 8,
+      "entries": 16,
+      "first": 32
+    },
+    {
+      "completions": 16,
+      "cycles": 8,
+      "entries": 16,
+      "first": 48
+    }
+  ],
+  "block": "basys_mac",
+  "bram": 0.0,
+  "build_id": "0xe970bdd8",
+  "campaign": "MAC ablation A1",
+  "clock_basis": "100 MHz oscillator divided by 8",
+  "clock_mhz": 12.5,
+  "clock_policy": "board clock as recorded",
+  "commit": "e970bdd08e69c345a9322b0805c81e814ce8222d",
+  "comparison_group": "board-mac|6b5f53da4d39",
+  "config": {
+    "contexts": 32,
+    "mac_mode": 8,
+    "storage": "LVT"
+  },
+  "cycles": 32,
+  "demo": false,
+  "dsp": 0.0,
+  "evidence": "measured",
+  "ff": 1750.0,
+  "id": "board-62999ec3b387de60",
+  "kind": "board",
+  "linked_implementation": "vivado-route-dff45c0a16538df5",
+  "lut": 5320.0,
+  "measured_at": "2026-12-19T22:27:43+00:00",
+  "mismatches": 0,
+  "notes": "Cycles are counted on chip from first presentation to final completion; serial time excluded.",
+  "schema_version": 1,
+  "scope": "board (MAC lab)",
+  "source": "board",
+  "status": "pass",
+  "target_mhz": null,
+  "tests": 64,
+  "timing": "pass",
+  "unit": "MAC",
+  "work": 64,
+  "workload": "matmul4-mixed-ikj",
+  "workload_id": "6b5f53da4d39",
+  "workload_sha256": "6b5f53da4d394d5ea82e64b04ff9f132313f446f04d398df6c54599a4314b7f4"
+}

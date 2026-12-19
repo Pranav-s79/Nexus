@@ -1,0 +1,79 @@
+{
+  "architecture": "Hybrid-LVT",
+  "artifacts": [
+    {
+      "path": "results/evidence/a1/e3ed8018/matmul4-mixed-ijk.json",
+      "role": "UART transcript",
+      "sha256": "2751eacb0cff2019d272149e9e7963a598656facc8098358c89b8ea8ff578e86"
+    },
+    {
+      "path": "fpga/build/a1-50m8/mac.bit",
+      "role": "programmed bitstream",
+      "sha256": "a967f8e7dfb9e70886e6b9c4f5defb392f7151c82fc1e0ac0990c40ffb88e37f"
+    }
+  ],
+  "batches": [
+    {
+      "completions": 16,
+      "cycles": 14,
+      "entries": 16,
+      "first": 0
+    },
+    {
+      "completions": 16,
+      "cycles": 14,
+      "entries": 16,
+      "first": 16
+    },
+    {
+      "completions": 16,
+      "cycles": 14,
+      "entries": 16,
+      "first": 32
+    },
+    {
+      "completions": 16,
+      "cycles": 14,
+      "entries": 16,
+      "first": 48
+    }
+  ],
+  "block": "basys_mac",
+  "bram": 0.0,
+  "build_id": "0xe3ed8018",
+  "campaign": "MAC ablation A1",
+  "clock_basis": "100 MHz oscillator divided by 2",
+  "clock_mhz": 50.0,
+  "clock_policy": "50 MHz configured board clock",
+  "commit": "e3ed801f195fb30bc031d4c8761f7a4984865305",
+  "comparison_group": "board-mac|ac64836877d8",
+  "config": {
+    "contexts": 32,
+    "mac_mode": 8,
+    "storage": "LVT"
+  },
+  "cycles": 56,
+  "demo": false,
+  "dsp": 0.0,
+  "evidence": "measured",
+  "ff": 1750.0,
+  "id": "board-a1771de6079673f2",
+  "kind": "board",
+  "linked_implementation": "vivado-route-086e2b1bb5849050",
+  "lut": 5319.0,
+  "measured_at": "2026-12-19T22:39:23+00:00",
+  "mismatches": 0,
+  "notes": "Cycles are counted on chip from first presentation to final completion; serial time excluded.",
+  "schema_version": 1,
+  "scope": "board (MAC lab)",
+  "source": "board",
+  "status": "pass",
+  "target_mhz": null,
+  "tests": 64,
+  "timing": "pass",
+  "unit": "MAC",
+  "work": 64,
+  "workload": "matmul4-mixed-ijk",
+  "workload_id": "ac64836877d8",
+  "workload_sha256": "ac64836877d821976dae2f98b9f9fd46200b43af379aa9588158337166ebc774"
+}

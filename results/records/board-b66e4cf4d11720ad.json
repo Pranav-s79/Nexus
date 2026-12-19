@@ -1,0 +1,79 @@
+{
+  "architecture": "Direct8-LVT",
+  "artifacts": [
+    {
+      "path": "results/evidence/a1/f0a87c19/matmul4-int4-ikj.json",
+      "role": "UART transcript",
+      "sha256": "48d390cdc38a1f3398001d4f63b475514a7ab5d0e5a528255ba676a2d042f4e7"
+    },
+    {
+      "path": "fpga/build/a1-62m9/mac.bit",
+      "role": "programmed bitstream",
+      "sha256": "71edc6d9ebb6273a848efa03492f5d5ca71a2ce052e67d9968f3a1f704811969"
+    }
+  ],
+  "batches": [
+    {
+      "completions": 16,
+      "cycles": 5,
+      "entries": 16,
+      "first": 0
+    },
+    {
+      "completions": 16,
+      "cycles": 5,
+      "entries": 16,
+      "first": 16
+    },
+    {
+      "completions": 16,
+      "cycles": 5,
+      "entries": 16,
+      "first": 32
+    },
+    {
+      "completions": 16,
+      "cycles": 5,
+      "entries": 16,
+      "first": 48
+    }
+  ],
+  "block": "basys_mac",
+  "bram": 0.0,
+  "build_id": "0xf0a87c19",
+  "campaign": "MAC ablation A1",
+  "clock_basis": "100 MHz oscillator divided by 1.6",
+  "clock_mhz": 62.5,
+  "clock_policy": "62.5 MHz configured board clock",
+  "commit": "f0a87c14992e419d0fee2073eafe664b5de3740f",
+  "comparison_group": "board-mac|20281f2eeb77",
+  "config": {
+    "contexts": 32,
+    "mac_mode": 9,
+    "storage": "LVT"
+  },
+  "cycles": 20,
+  "demo": false,
+  "dsp": 0.0,
+  "evidence": "measured",
+  "ff": 1749.0,
+  "id": "board-b66e4cf4d11720ad",
+  "kind": "board",
+  "linked_implementation": "vivado-route-96167c248c9d077b",
+  "lut": 5599.0,
+  "measured_at": "2026-12-19T22:44:52+00:00",
+  "mismatches": 0,
+  "notes": "Cycles are counted on chip from first presentation to final completion; serial time excluded.",
+  "schema_version": 1,
+  "scope": "board (MAC lab)",
+  "source": "board",
+  "status": "pass",
+  "target_mhz": null,
+  "tests": 64,
+  "timing": "pass",
+  "unit": "MAC",
+  "work": 64,
+  "workload": "matmul4-int4-ikj",
+  "workload_id": "20281f2eeb77",
+  "workload_sha256": "20281f2eeb771600d5a3e680b792b6ec9b1d20385e751137ab5e0de0e383beff"
+}

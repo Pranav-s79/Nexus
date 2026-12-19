@@ -33,3 +33,5 @@ B3 uses one wide unit and B3b uses four. Exclude unsupported workloads from comp
 For ALU plans, use signed-fit byte widths and byte offsets, full width for
 comparisons and shifts. This simple prefix policy can waste slots behind a
 conflict. Compare useful accepted work through drain under identical output credit.
+
+See the [MAC ablation study and decision log](MAC_ABLATION.md) for board measurements.

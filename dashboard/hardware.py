@@ -60,7 +60,8 @@ class Session:
         return body
 
 
-def run_workload(port, workload: dict, expected_build: int | None = None) -> dict:
+def run_workload(port, workload: dict, expected_build: int | None = None, *,
+                 wide_by_tag: dict[int, bool] | None = None) -> dict:
     """Replay a validated MAC workload and compare every response with the reference."""
     check = validate_workload(workload)
     if not check["valid"]:
@@ -69,6 +70,10 @@ def run_workload(port, workload: dict, expected_build: int | None = None) -> dic
     if any(op.get("op") != "mac" for op in operations):
         raise LinkError("the MAC lab accepts mac operations only")
     expected = {result["tag"]: result for result in check["results"]}
+    if wide_by_tag is None:
+        wide_by_tag = {tag: ref.get("min_mode") == "8x8" for tag, ref in expected.items()}
+    elif wide_by_tag.keys() != expected.keys() or any(type(flag) is not bool for flag in wide_by_tag.values()):
+        raise LinkError("Expected a boolean width flag for every workload tag")
     session = Session(port)
     build_id = struct.unpack_from("<I", session.call(RESET))[0]
     if expected_build is not None and build_id != expected_build:
@@ -104,7 +109,7 @@ def run_workload(port, workload: dict, expected_build: int | None = None) -> dic
             problem = "unexpected completion order"
         elif response["context"] != 4 * op["thread"] + op["acc"]:
             problem = "wrong accumulator context"
-        elif response["wide"] != (reference.get("min_mode") == "8x8"):
+        elif response["wide"] != wide_by_tag[response["tag"]]:
             problem = "incorrect width flag"
         elif "error" in reference:
             if not response["error"] or response["result"] != 0:

@@ -1,0 +1,79 @@
+{
+  "architecture": "Direct8-LVT",
+  "artifacts": [
+    {
+      "path": "results/evidence/a1/f0a87c19/matmul4-mixed-ijk.json",
+      "role": "UART transcript",
+      "sha256": "b2b6a1c4063c6c1d446301eee72247d46164e09218bb1bc6718b9afd34db8ebf"
+    },
+    {
+      "path": "fpga/build/a1-62m9/mac.bit",
+      "role": "programmed bitstream",
+      "sha256": "71edc6d9ebb6273a848efa03492f5d5ca71a2ce052e67d9968f3a1f704811969"
+    }
+  ],
+  "batches": [
+    {
+      "completions": 16,
+      "cycles": 14,
+      "entries": 16,
+      "first": 0
+    },
+    {
+      "completions": 16,
+      "cycles": 14,
+      "entries": 16,
+      "first": 16
+    },
+    {
+      "completions": 16,
+      "cycles": 14,
+      "entries": 16,
+      "first": 32
+    },
+    {
+      "completions": 16,
+      "cycles": 14,
+      "entries": 16,
+      "first": 48
+    }
+  ],
+  "block": "basys_mac",
+  "bram": 0.0,
+  "build_id": "0xf0a87c19",
+  "campaign": "MAC ablation A1",
+  "clock_basis": "100 MHz oscillator divided by 1.6",
+  "clock_mhz": 62.5,
+  "clock_policy": "62.5 MHz configured board clock",
+  "commit": "f0a87c14992e419d0fee2073eafe664b5de3740f",
+  "comparison_group": "board-mac|ac64836877d8",
+  "config": {
+    "contexts": 32,
+    "mac_mode": 9,
+    "storage": "LVT"
+  },
+  "cycles": 56,
+  "demo": false,
+  "dsp": 0.0,
+  "evidence": "measured",
+  "ff": 1749.0,
+  "id": "board-e64411746415b2b5",
+  "kind": "board",
+  "linked_implementation": "vivado-route-96167c248c9d077b",
+  "lut": 5599.0,
+  "measured_at": "2026-12-19T22:44:55+00:00",
+  "mismatches": 0,
+  "notes": "Cycles are counted on chip from first presentation to final completion; serial time excluded.",
+  "schema_version": 1,
+  "scope": "board (MAC lab)",
+  "source": "board",
+  "status": "pass",
+  "target_mhz": null,
+  "tests": 64,
+  "timing": "pass",
+  "unit": "MAC",
+  "work": 64,
+  "workload": "matmul4-mixed-ijk",
+  "workload_id": "ac64836877d8",
+  "workload_sha256": "ac64836877d821976dae2f98b9f9fd46200b43af379aa9588158337166ebc774"
+}

@@ -1,0 +1,268 @@
+{
+  "architecture": "acc16-LVT",
+  "artifacts": [
+    {
+      "path": "fpga/build/a1-lvt-cuts/acc16/synth.rpt",
+      "role": "utilization",
+      "sha256": "f3081b9887ba32a060f38104125feb3ea8bd15055c44bbface6144aa4265d336"
+    },
+    {
+      "path": "fpga/build/a1-lvt-cuts/acc16.sv",
+      "role": "standalone input",
+      "sha256": "28fb57a964878c1baa1a0e26aa9ffed880006947375112f729d823c07ad60d2c"
+    }
+  ],
+  "block": "acc16",
+  "bram": 0.0,
+  "campaign": "MAC ablation A1",
+  "carry4": 32,
+  "check_timing": {},
+  "clock_mhz": null,
+  "clock_policy": "fixed target",
+  "clocks": [],
+  "commit": "e970bdd08e69c345a9322b0805c81e814ce8222d",
+  "comparison_group": "a1|acc|xc7a35t",
+  "config": null,
+  "critical_logic_levels": null,
+  "critical_route_pct": null,
+  "demo": false,
+  "design_state": "Synthesized",
+  "drc": [],
+  "dsp": 0.0,
+  "evidence": "synthesized",
+  "failing_endpoints": null,
+  "ff": 267.0,
+  "hold_failing_endpoints": null,
+  "id": "vivado-synth-c098f378e6e6e288",
+  "kind": "implementation",
+  "lut": 856.0,
+  "metrics": {
+    "routable_nets": null,
+    "routing_errors": null
+  },
+  "mismatches": null,
+  "notes": "Independent unregistered synthesis boundary. No frequency or throughput claim.",
+  "part": "xc7a35tcpg236-1",
+  "paths": [],
+  "primitives": {
+    "CARRY4": 32,
+    "FDRE": 267,
+    "LUT2": 128,
+    "LUT4": 173,
+    "LUT5": 191,
+    "LUT6": 267,
+    "MUXF7": 8,
+    "MUXF8": 4,
+    "RAMD32": 384,
+    "RAMS32": 128
+  },
+  "report_date": "Sat Dec 19 16:22:58 2026",
+  "resources": {
+    "BSCANE2": {
+      "available": 4.0,
+      "used": 0.0
+    },
+    "BUFGCTRL": {
+      "available": 32.0,
+      "used": 0.0
+    },
+    "BUFHCE": {
+      "available": 72.0,
+      "used": 0.0
+    },
+    "BUFIO": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "BUFMRCE": {
+      "available": 10.0,
+      "used": 0.0
+    },
+    "BUFR": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "Block RAM Tile": {
+      "available": 50.0,
+      "used": 0.0
+    },
+    "Bonded IOB": {
+      "available": 106.0,
+      "used": 0.0
+    },
+    "Bonded IPADs": {
+      "available": 10.0,
+      "used": 0.0
+    },
+    "Bonded OPADs": {
+      "available": 4.0,
+      "used": 0.0
+    },
+    "CAPTUREE2": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "DNA_PORT": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "DSPs": {
+      "available": 90.0,
+      "used": 0.0
+    },
+    "EFUSE_USR": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "F7 Muxes": {
+      "available": 16300.0,
+      "used": 8.0
+    },
+    "F8 Muxes": {
+      "available": 8150.0,
+      "used": 4.0
+    },
+    "FRAME_ECCE2": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "GTPE2_CHANNEL": {
+      "available": 2.0,
+      "used": 0.0
+    },
+    "IBUFDS": {
+      "available": 104.0,
+      "used": 0.0
+    },
+    "IBUFDS_GTE2": {
+      "available": 2.0,
+      "used": 0.0
+    },
+    "ICAPE2": {
+      "available": 2.0,
+      "used": 0.0
+    },
+    "IDELAYCTRL": {
+      "available": 5.0,
+      "used": 0.0
+    },
+    "IDELAYE2/IDELAYE2_FINEDELAY": {
+      "available": 250.0,
+      "used": 0.0
+    },
+    "ILOGIC": {
+      "available": 106.0,
+      "used": 0.0
+    },
+    "IN_FIFO": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "LUT as Distributed RAM": {
+      "available": null,
+      "used": 256.0
+    },
+    "LUT as Logic": {
+      "available": 20800.0,
+      "used": 600.0
+    },
+    "LUT as Memory": {
+      "available": 9600.0,
+      "used": 256.0
+    },
+    "LUT as Shift Register": {
+      "available": null,
+      "used": 0.0
+    },
+    "MMCME2_ADV": {
+      "available": 5.0,
+      "used": 0.0
+    },
+    "OLOGIC": {
+      "available": 106.0,
+      "used": 0.0
+    },
+    "OUT_FIFO": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "PCIE_2_1": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "PHASER_IN/PHASER_IN_PHY": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "PHASER_OUT/PHASER_OUT_PHY": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "PHASER_REF": {
+      "available": 5.0,
+      "used": 0.0
+    },
+    "PHY_CONTROL": {
+      "available": 5.0,
+      "used": 0.0
+    },
+    "PLLE2_ADV": {
+      "available": 5.0,
+      "used": 0.0
+    },
+    "RAMB18": {
+      "available": 100.0,
+      "used": 0.0
+    },
+    "RAMB36/FIFO*": {
+      "available": 50.0,
+      "used": 0.0
+    },
+    "Register as Flip Flop": {
+      "available": 41600.0,
+      "used": 267.0
+    },
+    "Register as Latch": {
+      "available": 41600.0,
+      "used": 0.0
+    },
+    "STARTUPE2": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "Slice LUTs*": {
+      "available": 20800.0,
+      "used": 856.0
+    },
+    "Slice Registers": {
+      "available": 41600.0,
+      "used": 267.0
+    },
+    "Unique Control Sets": {
+      "available": 8150.0,
+      "used": 10.0
+    },
+    "XADC": {
+      "available": 1.0,
+      "used": 0.0
+    }
+  },
+  "revision": "acc16",
+  "rtl_sha256": null,
+  "rtl_snapshot": null,
+  "schema_version": 1,
+  "scope": "component synthesis",
+  "source": "synthesis",
+  "status": "pass",
+  "target_mhz": null,
+  "ths_ns": null,
+  "timing": null,
+  "tns_ns": null,
+  "tools": {
+    "vivado": "2026.1"
+  },
+  "unit": null,
+  "whs_ns": null,
+  "wns_ns": null,
+  "workload": null
+}

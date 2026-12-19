@@ -1,0 +1,426 @@
+{
+  "architecture": "B5-LVT",
+  "artifacts": [
+    {
+      "path": "fpga/build/a1-50m5/utilization.rpt",
+      "role": "utilization",
+      "sha256": "68a9fcded50cdd6b4b73731618d4ccf59c6621caab2b84916a306670c7772f8c"
+    },
+    {
+      "path": "fpga/build/a1-50m5/timing.rpt",
+      "role": "timing summary",
+      "sha256": "edb29e9b3b347f22b6eb85d1512aed5285610a30714214b1ecc4f45bf774b4aa"
+    },
+    {
+      "path": "fpga/build/a1-50m5/route.rpt",
+      "role": "route status",
+      "sha256": "2dad798d31d53be748aa0fbeacc8cf85cc20a24b2208f4a688423dd9128f63a0"
+    },
+    {
+      "path": "fpga/build/a1-50m5/drc.rpt",
+      "role": "DRC",
+      "sha256": "910ea456e4fd993ee8ffbb2a62cb75ced283f2cc1a620fbfd07efdfb93bf2667"
+    },
+    {
+      "path": "fpga/build/a1-50m5/clocks.rpt",
+      "role": "clocks",
+      "sha256": "ae1773ae161374181e256aa95391c1f3f31ebb642e7781b86f13f16ebbab8228"
+    },
+    {
+      "path": "fpga/build/a1-50m5/route.dcp",
+      "role": "checkpoint",
+      "sha256": "64749b23e03c12d554bf3bc486229121efb2fd774847bead2538b4ed0e1c6443"
+    },
+    {
+      "path": "fpga/build/a1-50m5/registered_paths.rpt",
+      "role": "register-to-register paths",
+      "sha256": "2d0596a1917837742c0c2525cb3ad9c62a0ebce7ad7c4a67a91a69d2cd8c810a"
+    }
+  ],
+  "block": "basys_mac",
+  "bram": 0.0,
+  "campaign": "MAC ablation A1",
+  "carry4": 172,
+  "check_timing": {
+    "constant_clock": 0,
+    "generated_clocks": 0,
+    "latch_loops": 0,
+    "loops": 0,
+    "multiple_clock": 0,
+    "no_clock": 0,
+    "no_input_delay": 2,
+    "no_output_delay": 1,
+    "partial_input_delay": 0,
+    "partial_output_delay": 0,
+    "pulse_width_clock": 0,
+    "unconstrained_internal_endpoints": 0
+  },
+  "clock_mhz": null,
+  "clock_policy": "fixed target",
+  "clocks": [
+    {
+      "mhz": 100.0,
+      "name": "board",
+      "period_ns": 10.0
+    },
+    {
+      "mhz": 50.0,
+      "name": "core",
+      "period_ns": 20.0
+    }
+  ],
+  "commit": "e3ed801f195fb30bc031d4c8761f7a4984865305",
+  "comparison_group": "vivado|basys_mac|xc7a35tcpg236-1|50.0MHz|2026.1|route",
+  "config": {
+    "contexts": 32,
+    "mac_mode": 5,
+    "storage": "LVT"
+  },
+  "critical_logic_levels": 1,
+  "critical_route_pct": 47.368421052631575,
+  "demo": false,
+  "design_state": "Routed",
+  "drc": [],
+  "dsp": 0.0,
+  "evidence": "estimated",
+  "failing_endpoints": 538,
+  "ff": 1750.0,
+  "hold_failing_endpoints": 0,
+  "id": "vivado-route-c6eb11515dae55ef",
+  "kind": "implementation",
+  "lut": 5742.0,
+  "metrics": {
+    "registered_data_path_ns": 24.605,
+    "registered_route_ns": 16.418,
+    "registered_setup_slack_ns": -4.954,
+    "routable_nets": 6808,
+    "routing_errors": 0
+  },
+  "mismatches": null,
+  "notes": null,
+  "part": "xc7a35tcpg236-1",
+  "paths": [
+    {
+      "data_path_ns": 1.102,
+      "destination": "divider_reg/D",
+      "hops": [
+        {
+          "arc": "Prop_fdre_C_Q",
+          "incr_ns": 0.456,
+          "kind": "cell",
+          "name": "divider_reg/Q",
+          "path_ns": 5.542,
+          "site": "SLICE_X36Y46",
+          "type": "FDRE"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.522,
+          "kind": "net",
+          "name": "divider",
+          "path_ns": 6.064,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut1_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "divider_i_1/O",
+          "path_ns": 6.188,
+          "site": "SLICE_X36Y46",
+          "type": "LUT1"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "divider_i_1_n_0",
+          "path_ns": 6.188,
+          "state": "routed"
+        }
+      ],
+      "level_mix": "LUT1=1",
+      "logic_levels": 1,
+      "logic_ns": 0.58,
+      "requirement_ns": 10.0,
+      "route_ns": 0.522,
+      "slack_ns": 8.892,
+      "source": "divider_reg/C"
+    }
+  ],
+  "primitives": {
+    "BUFG": 2,
+    "CARRY4": 172,
+    "FDRE": 1649,
+    "FDSE": 101,
+    "IBUF": 3,
+    "LUT1": 67,
+    "LUT2": 417,
+    "LUT3": 1120,
+    "LUT4": 1292,
+    "LUT5": 559,
+    "LUT6": 2495,
+    "MUXF7": 357,
+    "MUXF8": 17,
+    "OBUF": 1,
+    "RAMD32": 744,
+    "RAMS32": 248
+  },
+  "report_date": "Sat Dec 19 16:39:46 2026",
+  "resources": {
+    "BSCANE2": {
+      "available": 4.0,
+      "used": 0.0
+    },
+    "BUFGCTRL": {
+      "available": 32.0,
+      "used": 2.0
+    },
+    "BUFHCE": {
+      "available": 72.0,
+      "used": 0.0
+    },
+    "BUFIO": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "BUFMRCE": {
+      "available": 10.0,
+      "used": 0.0
+    },
+    "BUFR": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "Block RAM Tile": {
+      "available": 50.0,
+      "used": 0.0
+    },
+    "Bonded IOB": {
+      "available": 106.0,
+      "used": 4.0
+    },
+    "Bonded IPADs": {
+      "available": 10.0,
+      "used": 0.0
+    },
+    "Bonded OPADs": {
+      "available": 4.0,
+      "used": 0.0
+    },
+    "CAPTUREE2": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "DNA_PORT": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "DSPs": {
+      "available": 90.0,
+      "used": 0.0
+    },
+    "EFUSE_USR": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "F7 Muxes": {
+      "available": 16300.0,
+      "used": 357.0
+    },
+    "F8 Muxes": {
+      "available": 8150.0,
+      "used": 17.0
+    },
+    "FRAME_ECCE2": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "GTPE2_CHANNEL": {
+      "available": 2.0,
+      "used": 0.0
+    },
+    "IBUFDS": {
+      "available": 104.0,
+      "used": 0.0
+    },
+    "IBUFDS_GTE2": {
+      "available": 2.0,
+      "used": 0.0
+    },
+    "ICAPE2": {
+      "available": 2.0,
+      "used": 0.0
+    },
+    "IDELAYCTRL": {
+      "available": 5.0,
+      "used": 0.0
+    },
+    "IDELAYE2/IDELAYE2_FINEDELAY": {
+      "available": 250.0,
+      "used": 0.0
+    },
+    "ILOGIC": {
+      "available": 106.0,
+      "used": 0.0
+    },
+    "IN_FIFO": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "IOB Master Pads": {
+      "available": null,
+      "used": 2.0
+    },
+    "IOB Slave Pads": {
+      "available": null,
+      "used": 2.0
+    },
+    "LUT as Distributed RAM": {
+      "available": null,
+      "used": 496.0
+    },
+    "LUT as Logic": {
+      "available": 20800.0,
+      "used": 5246.0
+    },
+    "LUT as Memory": {
+      "available": 9600.0,
+      "used": 496.0
+    },
+    "LUT as Shift Register": {
+      "available": null,
+      "used": 0.0
+    },
+    "LUT in front of the register is unused": {
+      "available": null,
+      "used": 90.0
+    },
+    "LUT in front of the register is used": {
+      "available": null,
+      "used": 178.0
+    },
+    "MMCME2_ADV": {
+      "available": 5.0,
+      "used": 0.0
+    },
+    "OLOGIC": {
+      "available": 106.0,
+      "used": 0.0
+    },
+    "OUT_FIFO": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "PCIE_2_1": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "PHASER_IN/PHASER_IN_PHY": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "PHASER_OUT/PHASER_OUT_PHY": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "PHASER_REF": {
+      "available": 5.0,
+      "used": 0.0
+    },
+    "PHY_CONTROL": {
+      "available": 5.0,
+      "used": 0.0
+    },
+    "PLLE2_ADV": {
+      "available": 5.0,
+      "used": 0.0
+    },
+    "RAMB18": {
+      "available": 100.0,
+      "used": 0.0
+    },
+    "RAMB36/FIFO*": {
+      "available": 50.0,
+      "used": 0.0
+    },
+    "Register as Flip Flop": {
+      "available": 41600.0,
+      "used": 1750.0
+    },
+    "Register as Latch": {
+      "available": 41600.0,
+      "used": 0.0
+    },
+    "Register driven from outside the Slice": {
+      "available": null,
+      "used": 268.0
+    },
+    "Register driven from within the Slice": {
+      "available": null,
+      "used": 1482.0
+    },
+    "SLICEL": {
+      "available": null,
+      "used": 1271.0
+    },
+    "SLICEM": {
+      "available": null,
+      "used": 386.0
+    },
+    "STARTUPE2": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "Slice": {
+      "available": 8150.0,
+      "used": 1657.0
+    },
+    "Slice LUTs": {
+      "available": 20800.0,
+      "used": 5742.0
+    },
+    "Slice Registers": {
+      "available": 41600.0,
+      "used": 1750.0
+    },
+    "Unique Control Sets": {
+      "available": 8150.0,
+      "used": 49.0
+    },
+    "XADC": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "using O5 and O6": {
+      "available": null,
+      "used": 704.0
+    },
+    "using O5 output only": {
+      "available": null,
+      "used": 1.0
+    },
+    "using O6 output only": {
+      "available": null,
+      "used": 4541.0
+    }
+  },
+  "revision": "a1-50m5",
+  "rtl_sha256": null,
+  "rtl_snapshot": null,
+  "schema_version": 1,
+  "scope": "board top",
+  "source": "implementation",
+  "status": "pass",
+  "target_mhz": null,
+  "ths_ns": 0.0,
+  "timing": "fail",
+  "tns_ns": -1643.04,
+  "tools": {
+    "vivado": "2026.1"
+  },
+  "unit": null,
+  "whs_ns": 0.118,
+  "wns_ns": -4.954,
+  "workload": null
+}

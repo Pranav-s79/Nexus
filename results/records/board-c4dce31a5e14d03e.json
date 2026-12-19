@@ -1,0 +1,79 @@
+{
+  "architecture": "B3b-FF",
+  "artifacts": [
+    {
+      "path": "results/evidence/a1/644db8e6/matmul4-mixed-ijk.json",
+      "role": "UART transcript",
+      "sha256": "6f2f59981ec90ff36ef1e223ebfc62c231b2569e242ab424c80bf74b8da01bb4"
+    },
+    {
+      "path": "fpga/build/a1-m6/mac.bit",
+      "role": "programmed bitstream",
+      "sha256": "2527d09621d4876d42d2a775b46fe16a4758d210faec2df9841a20bf56083a22"
+    }
+  ],
+  "batches": [
+    {
+      "completions": 16,
+      "cycles": 14,
+      "entries": 16,
+      "first": 0
+    },
+    {
+      "completions": 16,
+      "cycles": 14,
+      "entries": 16,
+      "first": 16
+    },
+    {
+      "completions": 16,
+      "cycles": 14,
+      "entries": 16,
+      "first": 32
+    },
+    {
+      "completions": 16,
+      "cycles": 14,
+      "entries": 16,
+      "first": 48
+    }
+  ],
+  "block": "basys_mac",
+  "bram": 0.0,
+  "build_id": "0x644db8e6",
+  "campaign": "MAC ablation A1",
+  "clock_basis": "100 MHz oscillator divided by 8",
+  "clock_mhz": 12.5,
+  "clock_policy": "board clock as recorded",
+  "commit": "644db8ec7eea0aba720c239db771cc6613c89747",
+  "comparison_group": "board-mac|ac64836877d8",
+  "config": {
+    "contexts": 32,
+    "mac_mode": 6,
+    "storage": "FF"
+  },
+  "cycles": 56,
+  "demo": false,
+  "dsp": 0.0,
+  "evidence": "measured",
+  "ff": 2671.0,
+  "id": "board-c4dce31a5e14d03e",
+  "kind": "board",
+  "linked_implementation": "vivado-route-e6a29ca909659882",
+  "lut": 7873.0,
+  "measured_at": "2026-12-19T22:28:59+00:00",
+  "mismatches": 0,
+  "notes": "Cycles are counted on chip from first presentation to final completion; serial time excluded.",
+  "schema_version": 1,
+  "scope": "board (MAC lab)",
+  "source": "board",
+  "status": "pass",
+  "target_mhz": null,
+  "tests": 64,
+  "timing": "pass",
+  "unit": "MAC",
+  "work": 64,
+  "workload": "matmul4-mixed-ijk",
+  "workload_id": "ac64836877d8",
+  "workload_sha256": "ac64836877d821976dae2f98b9f9fd46200b43af379aa9588158337166ebc774"
+}

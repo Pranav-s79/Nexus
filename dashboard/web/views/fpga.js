@@ -1,8 +1,36 @@
-import { h, clear, api, pane, table, num, fmt, kv, statusTag, timingTag, evidenceTag, recordLink, fileLink, message, loadRecords, loadFields, overrides } from "../lib.js";
+import { h, clear, api, pane, table, num, fmt, kv, statusTag, timingTag, evidenceTag, recordLink, fileLink, message, loadRecords, loadFields, overrides, selectBox } from "../lib.js";
+
+function ablation(rows) {
+  const groups = new Map();
+  for (const row of rows) {
+    const key = JSON.stringify([row.workload_sha256, row.clock_mhz]);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(row);
+  }
+  const options = Array.from(groups, ([key, [r]]) => [key, `${r.workload} · ${r.clock_mhz} MHz`])
+    .sort((a, b) => a[1].localeCompare(b[1], undefined, { numeric: true }));
+  const body = h("div");
+  const draw = key => clear(body, table([
+    { key: "architecture", label: "Design", render: r => recordLink(r.id, r.architecture) },
+    num("work", "Useful MACs"), num("cycles", "Core cycles"), num("ops_per_cycle", "MACs/cycle"),
+    num("lut", "Board LUTs"), num("ff", "FFs"), num("throughput_per_s", "Core", "MMAC/s"),
+    num("throughput_per_klut", "Efficiency", "MMAC/s/kLUT"),
+    { key: "linked_implementation", label: "Timing report",
+      render: r => h("a", { href: `#/fpga/${encodeURIComponent(r.linked_implementation)}` }, "Open build") },
+  ], groups.get(key).slice().sort((a, b) => a.cycles - b.cycles || a.lut - b.lut)));
+  draw(options[0][0]);
+  return pane("MAC ablation · physical replay", {
+    actions: selectBox(options, options[0][0], draw, { "aria-label": "Workload and core clock" })
+  }, h("p", { class: "muted pad" }, "Same trace and clock. RUN includes drain and excludes serial transfer. Area includes the complete board wrapper."), body);
+}
 
 export async function render(view, args) {
   await loadFields();
-  const builds = (await loadRecords(true)).filter((r) => r.kind === "implementation")
+  const records = await loadRecords(true);
+  const measured = records.filter(r => r.campaign === "MAC ablation A1" && r.source === "board" &&
+    !r.demo && r.status === "pass" && r.mismatches === 0 && r.timing === "pass" &&
+    r.workload_sha256 && r.linked_implementation);
+  const builds = records.filter((r) => r.kind === "implementation")
     .sort((a, b) => (a.source === "implementation" ? 0 : 1) - (b.source === "implementation" ? 0 : 1) || (b.wns_ns ?? -1e9) - (a.wns_ns ?? -1e9));
   const detail = h("div");
   const pick = (r) => { location.hash = `#/fpga/${encodeURIComponent(r.id)}`; };
@@ -10,6 +38,7 @@ export async function render(view, args) {
     h("div", { class: "page-head" }, h("div", {}, h("h1", {}, "FPGA implementation"),
       h("p", {}, "Vivado reports parsed from fpga/build and job outputs. Post-route numbers are static timing estimates, not board measurements. ",
         "Fmax is estimated as 1000 / (period − WNS) for single-clock builds only."))),
+    ...(measured.length ? [ablation(measured)] : []),
     pane("Builds", { note: `${builds.length} reports` }, table([
       { key: "campaign", label: "Build" }, { key: "source", label: "Phase", render: (r) => (r.source === "implementation" ? "post-route" : "synthesis") },
       { key: "evidence", label: "Ev.", render: (r) => evidenceTag(r.evidence) },

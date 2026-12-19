@@ -1,0 +1,79 @@
+{
+  "architecture": "Direct8-LVT",
+  "artifacts": [
+    {
+      "path": "results/evidence/a1/e970bdd9/matmul4-int4-ikj.json",
+      "role": "UART transcript",
+      "sha256": "3e565482102e303755434a66d30d02f164f940e828fbd602520c34d6f3432af1"
+    },
+    {
+      "path": "fpga/build/a1-lvt9/mac.bit",
+      "role": "programmed bitstream",
+      "sha256": "c8bff289023fe9ae9b88486ed6832214ce674e17a88921fe693e4dfa53b015f5"
+    }
+  ],
+  "batches": [
+    {
+      "completions": 16,
+      "cycles": 5,
+      "entries": 16,
+      "first": 0
+    },
+    {
+      "completions": 16,
+      "cycles": 5,
+      "entries": 16,
+      "first": 16
+    },
+    {
+      "completions": 16,
+      "cycles": 5,
+      "entries": 16,
+      "first": 32
+    },
+    {
+      "completions": 16,
+      "cycles": 5,
+      "entries": 16,
+      "first": 48
+    }
+  ],
+  "block": "basys_mac",
+  "bram": 0.0,
+  "build_id": "0xe970bdd9",
+  "campaign": "MAC ablation A1",
+  "clock_basis": "100 MHz oscillator divided by 8",
+  "clock_mhz": 12.5,
+  "clock_policy": "board clock as recorded",
+  "commit": "e970bdd08e69c345a9322b0805c81e814ce8222d",
+  "comparison_group": "board-mac|20281f2eeb77",
+  "config": {
+    "contexts": 32,
+    "mac_mode": 9,
+    "storage": "LVT"
+  },
+  "cycles": 20,
+  "demo": false,
+  "dsp": 0.0,
+  "evidence": "measured",
+  "ff": 1750.0,
+  "id": "board-a3c2452d8bdf203e",
+  "kind": "board",
+  "linked_implementation": "vivado-route-a58114b1e40d8409",
+  "lut": 5593.0,
+  "measured_at": "2026-12-19T22:27:18+00:00",
+  "mismatches": 0,
+  "notes": "Cycles are counted on chip from first presentation to final completion; serial time excluded.",
+  "schema_version": 1,
+  "scope": "board (MAC lab)",
+  "source": "board",
+  "status": "pass",
+  "target_mhz": null,
+  "tests": 64,
+  "timing": "pass",
+  "unit": "MAC",
+  "work": 64,
+  "workload": "matmul4-int4-ikj",
+  "workload_id": "20281f2eeb77",
+  "workload_sha256": "20281f2eeb771600d5a3e680b792b6ec9b1d20385e751137ab5e0de0e383beff"
+}

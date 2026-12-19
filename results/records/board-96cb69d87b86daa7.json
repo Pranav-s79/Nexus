@@ -1,0 +1,61 @@
+{
+  "architecture": "Hybrid-LVT",
+  "artifacts": [
+    {
+      "path": "results/evidence/a1/f0a87c18/signed.json",
+      "role": "UART transcript",
+      "sha256": "80524f2d7b6a10b8d58afaae0d1fbb334b63ebd8433205a2a7b67771db1bd934"
+    },
+    {
+      "path": "fpga/build/a1-62m8/mac.bit",
+      "role": "programmed bitstream",
+      "sha256": "43c15d5b1556e52b6c42986eeb43a734453e55760e029017d57a7f5ccb026d30"
+    }
+  ],
+  "batches": [
+    {
+      "completions": 6,
+      "cycles": 6,
+      "entries": 6,
+      "first": 0
+    }
+  ],
+  "block": "basys_mac",
+  "bram": 0.0,
+  "build_id": "0xf0a87c18",
+  "campaign": "MAC ablation A1",
+  "clock_basis": "100 MHz oscillator divided by 1.6",
+  "clock_mhz": 62.5,
+  "clock_policy": "62.5 MHz configured board clock",
+  "commit": "f0a87c14992e419d0fee2073eafe664b5de3740f",
+  "comparison_group": "a1-signed-error-recovery",
+  "config": {
+    "contexts": 32,
+    "mac_mode": 8,
+    "storage": "LVT"
+  },
+  "cycles": 6,
+  "demo": false,
+  "dsp": 0.0,
+  "evidence": "measured",
+  "ff": 1749.0,
+  "id": "board-96cb69d87b86daa7",
+  "kind": "board",
+  "linked_implementation": "vivado-route-91cc9c9de8ad98b7",
+  "lut": 5302.0,
+  "measured_at": "2026-12-19T22:45:15+00:00",
+  "mismatches": 0,
+  "notes": "Cycles are counted on chip from first presentation to final completion; serial time excluded.",
+  "schema_version": 1,
+  "scope": "board (MAC lab)",
+  "source": "board",
+  "status": "pass",
+  "target_mhz": null,
+  "tests": 6,
+  "timing": "pass",
+  "unit": "MAC",
+  "work": 4,
+  "workload": "b5-lab-signed",
+  "workload_id": "5371ee9342cf",
+  "workload_sha256": "5371ee9342cf5677ad512e2100de116e1e5f613a2ce7f69d43c1de41c6505daf"
+}

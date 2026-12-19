@@ -1,0 +1,79 @@
+{
+  "architecture": "Hybrid-FF",
+  "artifacts": [
+    {
+      "path": "results/evidence/a1/644db8e8/matmul4-int4-ijk.json",
+      "role": "UART transcript",
+      "sha256": "851c3b42d25e4960f5d83d8e8f5e93c03f521837f120c987351507913264925b"
+    },
+    {
+      "path": "fpga/build/a1-m8/mac.bit",
+      "role": "programmed bitstream",
+      "sha256": "0bb68f99065a40229b12f830ec0cfe681e6deb8a1257654b5651ccd097a0ff80"
+    }
+  ],
+  "batches": [
+    {
+      "completions": 16,
+      "cycles": 14,
+      "entries": 16,
+      "first": 0
+    },
+    {
+      "completions": 16,
+      "cycles": 14,
+      "entries": 16,
+      "first": 16
+    },
+    {
+      "completions": 16,
+      "cycles": 14,
+      "entries": 16,
+      "first": 32
+    },
+    {
+      "completions": 16,
+      "cycles": 14,
+      "entries": 16,
+      "first": 48
+    }
+  ],
+  "block": "basys_mac",
+  "bram": 0.0,
+  "build_id": "0x644db8e8",
+  "campaign": "MAC ablation A1",
+  "clock_basis": "100 MHz oscillator divided by 8",
+  "clock_mhz": 12.5,
+  "clock_policy": "board clock as recorded",
+  "commit": "644db8ec7eea0aba720c239db771cc6613c89747",
+  "comparison_group": "board-mac|2bf8b058f313",
+  "config": {
+    "contexts": 32,
+    "mac_mode": 8,
+    "storage": "FF"
+  },
+  "cycles": 56,
+  "demo": false,
+  "dsp": 0.0,
+  "evidence": "measured",
+  "ff": 2672.0,
+  "id": "board-05730b4e6695bf21",
+  "kind": "board",
+  "linked_implementation": "vivado-route-4e5a7d3eb5513504",
+  "lut": 7592.0,
+  "measured_at": "2026-12-19T22:24:47+00:00",
+  "mismatches": 0,
+  "notes": "Cycles are counted on chip from first presentation to final completion; serial time excluded.",
+  "schema_version": 1,
+  "scope": "board (MAC lab)",
+  "source": "board",
+  "status": "pass",
+  "target_mhz": null,
+  "tests": 64,
+  "timing": "pass",
+  "unit": "MAC",
+  "work": 64,
+  "workload": "matmul4-int4-ijk",
+  "workload_id": "2bf8b058f313",
+  "workload_sha256": "2bf8b058f313b723ddcbdb21158f781c56af7d826d132d04089a5015077fd56c"
+}

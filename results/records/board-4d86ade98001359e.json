@@ -1,0 +1,79 @@
+{
+  "architecture": "Hybrid-LVT",
+  "artifacts": [
+    {
+      "path": "results/evidence/a1/f0a87c18/matmul4-int4-ikj.json",
+      "role": "UART transcript",
+      "sha256": "57f85faa8ac7a7794a6a1b31b5255338d1f25e9065de3e16409ae948ff4283a3"
+    },
+    {
+      "path": "fpga/build/a1-62m8/mac.bit",
+      "role": "programmed bitstream",
+      "sha256": "43c15d5b1556e52b6c42986eeb43a734453e55760e029017d57a7f5ccb026d30"
+    }
+  ],
+  "batches": [
+    {
+      "completions": 16,
+      "cycles": 5,
+      "entries": 16,
+      "first": 0
+    },
+    {
+      "completions": 16,
+      "cycles": 5,
+      "entries": 16,
+      "first": 16
+    },
+    {
+      "completions": 16,
+      "cycles": 5,
+      "entries": 16,
+      "first": 32
+    },
+    {
+      "completions": 16,
+      "cycles": 5,
+      "entries": 16,
+      "first": 48
+    }
+  ],
+  "block": "basys_mac",
+  "bram": 0.0,
+  "build_id": "0xf0a87c18",
+  "campaign": "MAC ablation A1",
+  "clock_basis": "100 MHz oscillator divided by 1.6",
+  "clock_mhz": 62.5,
+  "clock_policy": "62.5 MHz configured board clock",
+  "commit": "f0a87c14992e419d0fee2073eafe664b5de3740f",
+  "comparison_group": "board-mac|20281f2eeb77",
+  "config": {
+    "contexts": 32,
+    "mac_mode": 8,
+    "storage": "LVT"
+  },
+  "cycles": 20,
+  "demo": false,
+  "dsp": 0.0,
+  "evidence": "measured",
+  "ff": 1749.0,
+  "id": "board-4d86ade98001359e",
+  "kind": "board",
+  "linked_implementation": "vivado-route-91cc9c9de8ad98b7",
+  "lut": 5302.0,
+  "measured_at": "2026-12-19T22:45:08+00:00",
+  "mismatches": 0,
+  "notes": "Cycles are counted on chip from first presentation to final completion; serial time excluded.",
+  "schema_version": 1,
+  "scope": "board (MAC lab)",
+  "source": "board",
+  "status": "pass",
+  "target_mhz": null,
+  "tests": 64,
+  "timing": "pass",
+  "unit": "MAC",
+  "work": 64,
+  "workload": "matmul4-int4-ikj",
+  "workload_id": "20281f2eeb77",
+  "workload_sha256": "20281f2eeb771600d5a3e680b792b6ec9b1d20385e751137ab5e0de0e383beff"
+}
