@@ -21,11 +21,13 @@ COCOTB_TEST_MODULES = test_partitionable_lane
 SIM_BUILD = $(BUILD_ROOT)/lane_$(SLICE_WIDTH)_$(SLICES)
 VERILATOR_FLAGS = -GSLICE_WIDTH=$(SLICE_WIDTH) -GSLICES=$(SLICES)
 else ifeq ($(TARGET),lab)
+DIV ?= 8
+export DIV
 VERILOG_SOURCES = $(addprefix $(abspath ../rtl)/,execution/mac_tiles.sv execution/nexus_mac.sv board/uart_frame.sv board/mac_lab.sv)
 COCOTB_TOPLEVEL = mac_lab
 COCOTB_TEST_MODULES = test_lab
-SIM_BUILD = $(BUILD_ROOT)/lab
-VERILATOR_FLAGS = -GDIV=8
+SIM_BUILD = $(BUILD_ROOT)/lab_$(DIV)
+VERILATOR_FLAGS = -GDIV=$(DIV)
 else ifeq ($(TARGET),mac)
 export MODE ?= 5
 export CONTEXTS ?= 32
