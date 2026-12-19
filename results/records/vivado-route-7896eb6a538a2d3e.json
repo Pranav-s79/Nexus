@@ -1,0 +1,2470 @@
+{
+  "architecture": null,
+  "artifacts": [
+    {
+      "path": "C:\\SideProjects\\Hardware\\Nexus\\fpga\\build\\mac-auto-01\\utilization.rpt",
+      "role": "utilization",
+      "sha256": "dbf59e33b82bd6aec3bb73a2c04c99fce3a6e56684295ef6ffdfa119908614c2"
+    },
+    {
+      "path": "C:\\SideProjects\\Hardware\\Nexus\\fpga\\build\\mac-auto-01\\timing.rpt",
+      "role": "timing summary",
+      "sha256": "733a64e54726e9438a6b630bd4e3bbf76b6173b1de408d096ddd668dc4833012"
+    },
+    {
+      "path": "C:\\SideProjects\\Hardware\\Nexus\\fpga\\build\\mac-auto-01\\paths.rpt",
+      "role": "critical paths",
+      "sha256": "70b31accdade687cbe38e2438df60cd254390a42a40b12b2d36c09263a8bc640"
+    },
+    {
+      "path": "C:\\SideProjects\\Hardware\\Nexus\\fpga\\build\\mac-auto-01\\route.rpt",
+      "role": "route status",
+      "sha256": "be577d03f27ed5efec9d5aaeda1d1d83a234c6be7273c289d92e9455c6a040fc"
+    },
+    {
+      "path": "C:\\SideProjects\\Hardware\\Nexus\\fpga\\build\\mac-auto-01\\drc.rpt",
+      "role": "DRC",
+      "sha256": "d9da417c379ff57e501468f49c3dcd1222f425b03006434211240e842e669822"
+    },
+    {
+      "path": "C:\\SideProjects\\Hardware\\Nexus\\fpga\\build\\mac-auto-01\\route.dcp",
+      "role": "checkpoint",
+      "sha256": "0f13e0ff0b3dde7393bf1f7de578d836da64081d1800664d91b7d14158b12339"
+    }
+  ],
+  "block": "nexus_mac",
+  "bram": 0.0,
+  "campaign": "mac-auto-01",
+  "carry4": 135,
+  "check_timing": {
+    "constant_clock": 0,
+    "generated_clocks": 0,
+    "latch_loops": 0,
+    "loops": 0,
+    "multiple_clock": 0,
+    "no_clock": 0,
+    "no_input_delay": 0,
+    "no_output_delay": 0,
+    "partial_input_delay": 0,
+    "partial_output_delay": 0,
+    "pulse_width_clock": 0,
+    "unconstrained_internal_endpoints": 0
+  },
+  "clock_mhz": null,
+  "clock_policy": "fixed target",
+  "clocks": [
+    {
+      "mhz": 100.0,
+      "name": "nexus_clk",
+      "period_ns": 10.0
+    }
+  ],
+  "comparison_group": "vivado|nexus_mac|xc7a35tcpg236-1|100.0MHz|2026.1|route",
+  "config": null,
+  "critical_logic_levels": 28,
+  "critical_route_pct": 66.39652284149047,
+  "demo": false,
+  "design_state": "Routed",
+  "drc": [
+    {
+      "checks": 1,
+      "description": "Missing CFGBVS and CONFIG_VOLTAGE Design Properties",
+      "rule": "CFGBVS-1",
+      "severity": "Warning"
+    }
+  ],
+  "dsp": 0.0,
+  "evidence": "estimated",
+  "failing_endpoints": 2177,
+  "ff": 1247.0,
+  "hold_failing_endpoints": 1254,
+  "id": "vivado-route-7896eb6a538a2d3e",
+  "kind": "implementation",
+  "lut": 4432.0,
+  "metrics": {
+    "routable_nets": 3914,
+    "routing_errors": 0
+  },
+  "mismatches": null,
+  "notes": null,
+  "part": "xc7a35tcpg236-1",
+  "paths": [
+    {
+      "data_path_ns": 22.087,
+      "destination": "acc_reg[4][29]/D",
+      "hops": [
+        {
+          "arc": "Prop_fdre_C_Q",
+          "incr_ns": 0.456,
+          "kind": "cell",
+          "name": "out_count_reg[0]/Q",
+          "path_ns": 1.429,
+          "site": "SLICE_X41Y61",
+          "type": "FDRE"
+        },
+        {
+          "fanout": 9,
+          "incr_ns": 0.745,
+          "kind": "net",
+          "name": "out_count[0]",
+          "path_ns": 2.174,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "accepted[0]_INST_0_i_3/O",
+          "path_ns": 2.298,
+          "site": "SLICE_X42Y61",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.744,
+          "kind": "net",
+          "name": "accepted[0]_INST_0_i_3_n_0",
+          "path_ns": 3.042,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "accepted[1]_INST_0_i_2/O",
+          "path_ns": 3.166,
+          "site": "SLICE_X41Y61",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 15,
+          "incr_ns": 1.244,
+          "kind": "net",
+          "name": "accepted[1]_INST_0_i_2_n_0",
+          "path_ns": 4.41,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "accepted[0]_INST_0_i_6/O",
+          "path_ns": 4.534,
+          "site": "SLICE_X37Y61",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 39,
+          "incr_ns": 0.599,
+          "kind": "net",
+          "name": "accepted[0]_INST_0_i_6_n_0",
+          "path_ns": 5.134,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I2_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "accepted[0]_INST_0_i_2/O",
+          "path_ns": 5.258,
+          "site": "SLICE_X37Y62",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 20,
+          "incr_ns": 0.877,
+          "kind": "net",
+          "name": "accepted[0]_INST_0_i_2_n_0",
+          "path_ns": 6.135,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I2_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[1][31]_i_71/O",
+          "path_ns": 6.259,
+          "site": "SLICE_X37Y63",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 9,
+          "incr_ns": 1.026,
+          "kind": "net",
+          "name": "result[1][31]_i_71_n_0",
+          "path_ns": 7.285,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I2_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[1][3]_i_93/O",
+          "path_ns": 7.409,
+          "site": "SLICE_X40Y64",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.823,
+          "kind": "net",
+          "name": "composed.tile_a[0]__0[0]",
+          "path_ns": 8.232,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[1][3]_i_76/O",
+          "path_ns": 8.356,
+          "site": "SLICE_X41Y65",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 8,
+          "incr_ns": 1.052,
+          "kind": "net",
+          "name": "result[1][3]_i_76_n_0",
+          "path_ns": 9.408,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[1][3]_i_84/O",
+          "path_ns": 9.532,
+          "site": "SLICE_X40Y65",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 5,
+          "incr_ns": 0.449,
+          "kind": "net",
+          "name": "result[1][3]_i_84_n_0",
+          "path_ns": 9.981,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut2_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[1][11]_i_87/O",
+          "path_ns": 10.105,
+          "site": "SLICE_X38Y65",
+          "type": "LUT2"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.807,
+          "kind": "net",
+          "name": "result[1][11]_i_87_n_0",
+          "path_ns": 10.912,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[1][11]_i_85/O",
+          "path_ns": 11.036,
+          "site": "SLICE_X39Y67",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result[1][11]_i_85_n_0",
+          "path_ns": 11.036,
+          "state": "routed"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.629,
+          "kind": "net",
+          "name": "composed.tiles/partial[1][7]",
+          "path_ns": 12.197,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut3_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[1][11]_i_67/O",
+          "path_ns": 12.321,
+          "site": "SLICE_X39Y68",
+          "type": "LUT3"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.568,
+          "kind": "net",
+          "name": "result[1][11]_i_67_n_0",
+          "path_ns": 12.889,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_reg[1][11]_i_27_n_0",
+          "path_ns": 13.439,
+          "state": "routed"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.587,
+          "kind": "net",
+          "name": "result_reg[1][15]_i_26_n_6",
+          "path_ns": 14.35,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut2_I1_O",
+          "incr_ns": 0.306,
+          "kind": "cell",
+          "name": "result[0][23]_i_79/O",
+          "path_ns": 14.656,
+          "site": "SLICE_X37Y69",
+          "type": "LUT2"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result[0][23]_i_79_n_0",
+          "path_ns": 14.656,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_reg[0][23]_i_76_n_0",
+          "path_ns": 15.206,
+          "state": "routed"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.662,
+          "kind": "net",
+          "name": "composed.tiles/A[3]",
+          "path_ns": 16.202,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut3_I1_O",
+          "incr_ns": 0.303,
+          "kind": "cell",
+          "name": "result[0][23]_i_68/O",
+          "path_ns": 16.505,
+          "site": "SLICE_X40Y70",
+          "type": "LUT3"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.322,
+          "kind": "net",
+          "name": "result[0][23]_i_68_n_0",
+          "path_ns": 16.827,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_reg[0][23]_i_27_n_0",
+          "path_ns": 17.223,
+          "state": "routed"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.333,
+          "kind": "net",
+          "name": "composed.tiles/products0[24]",
+          "path_ns": 17.878,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut3_I0_O",
+          "incr_ns": 0.306,
+          "kind": "cell",
+          "name": "result[1][27]_i_31/O",
+          "path_ns": 18.184,
+          "site": "SLICE_X43Y71",
+          "type": "LUT3"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.556,
+          "kind": "net",
+          "name": "products[0][24]",
+          "path_ns": 18.74,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[2][27]_i_29/O",
+          "path_ns": 18.864,
+          "site": "SLICE_X43Y73",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.84,
+          "kind": "net",
+          "name": "result[2][27]_i_29_n_0",
+          "path_ns": 19.705,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut4_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[2][27]_i_9/O",
+          "path_ns": 19.829,
+          "site": "SLICE_X48Y74",
+          "type": "LUT4"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result[2][27]_i_9_n_0",
+          "path_ns": 19.829,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.009,
+          "kind": "net",
+          "name": "result_reg[2][27]_i_1_n_0",
+          "path_ns": 20.37,
+          "state": "routed"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.487,
+          "kind": "net",
+          "name": "p_7_out[29]",
+          "path_ns": 21.204,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut2_I0_O",
+          "incr_ns": 0.303,
+          "kind": "cell",
+          "name": "acc[0][29]_i_2/O",
+          "path_ns": 21.507,
+          "site": "SLICE_X50Y77",
+          "type": "LUT2"
+        },
+        {
+          "fanout": 32,
+          "incr_ns": 1.011,
+          "kind": "net",
+          "name": "updated[2][29]",
+          "path_ns": 22.518,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "acc[4][29]_i_2/O",
+          "path_ns": 22.642,
+          "site": "SLICE_X50Y90",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.294,
+          "kind": "net",
+          "name": "acc[4][29]_i_2_n_0",
+          "path_ns": 22.936,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut4_I3_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "acc[4][29]_i_1/O",
+          "path_ns": 23.06,
+          "site": "SLICE_X52Y90",
+          "type": "LUT4"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "acc[4][29]_i_1_n_0",
+          "path_ns": 23.06,
+          "state": "routed"
+        }
+      ],
+      "level_mix": "CARRY4=9 LUT2=3 LUT3=3 LUT4=2 LUT5=1 LUT6=10",
+      "logic_levels": 28,
+      "logic_ns": 7.422,
+      "requirement_ns": 10.0,
+      "route_ns": 14.665,
+      "slack_ns": -12.092,
+      "source": "out_count_reg[0]/C"
+    },
+    {
+      "data_path_ns": 22.025,
+      "destination": "acc_reg[8][25]/D",
+      "hops": [
+        {
+          "arc": "Prop_fdre_C_Q",
+          "incr_ns": 0.456,
+          "kind": "cell",
+          "name": "out_count_reg[0]/Q",
+          "path_ns": 1.429,
+          "site": "SLICE_X41Y61",
+          "type": "FDRE"
+        },
+        {
+          "fanout": 9,
+          "incr_ns": 0.745,
+          "kind": "net",
+          "name": "out_count[0]",
+          "path_ns": 2.174,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "accepted[0]_INST_0_i_3/O",
+          "path_ns": 2.298,
+          "site": "SLICE_X42Y61",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.744,
+          "kind": "net",
+          "name": "accepted[0]_INST_0_i_3_n_0",
+          "path_ns": 3.042,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "accepted[1]_INST_0_i_2/O",
+          "path_ns": 3.166,
+          "site": "SLICE_X41Y61",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 15,
+          "incr_ns": 1.244,
+          "kind": "net",
+          "name": "accepted[1]_INST_0_i_2_n_0",
+          "path_ns": 4.41,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "accepted[0]_INST_0_i_6/O",
+          "path_ns": 4.534,
+          "site": "SLICE_X37Y61",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 39,
+          "incr_ns": 0.599,
+          "kind": "net",
+          "name": "accepted[0]_INST_0_i_6_n_0",
+          "path_ns": 5.134,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I2_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "accepted[0]_INST_0_i_2/O",
+          "path_ns": 5.258,
+          "site": "SLICE_X37Y62",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 20,
+          "incr_ns": 0.877,
+          "kind": "net",
+          "name": "accepted[0]_INST_0_i_2_n_0",
+          "path_ns": 6.135,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I2_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[1][31]_i_71/O",
+          "path_ns": 6.259,
+          "site": "SLICE_X37Y63",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 9,
+          "incr_ns": 1.026,
+          "kind": "net",
+          "name": "result[1][31]_i_71_n_0",
+          "path_ns": 7.285,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I2_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[1][3]_i_93/O",
+          "path_ns": 7.409,
+          "site": "SLICE_X40Y64",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.823,
+          "kind": "net",
+          "name": "composed.tile_a[0]__0[0]",
+          "path_ns": 8.232,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[1][3]_i_76/O",
+          "path_ns": 8.356,
+          "site": "SLICE_X41Y65",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 8,
+          "incr_ns": 1.052,
+          "kind": "net",
+          "name": "result[1][3]_i_76_n_0",
+          "path_ns": 9.408,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[1][3]_i_84/O",
+          "path_ns": 9.532,
+          "site": "SLICE_X40Y65",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 5,
+          "incr_ns": 0.449,
+          "kind": "net",
+          "name": "result[1][3]_i_84_n_0",
+          "path_ns": 9.981,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut2_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[1][11]_i_87/O",
+          "path_ns": 10.105,
+          "site": "SLICE_X38Y65",
+          "type": "LUT2"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.807,
+          "kind": "net",
+          "name": "result[1][11]_i_87_n_0",
+          "path_ns": 10.912,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[1][11]_i_85/O",
+          "path_ns": 11.036,
+          "site": "SLICE_X39Y67",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result[1][11]_i_85_n_0",
+          "path_ns": 11.036,
+          "state": "routed"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.985,
+          "kind": "net",
+          "name": "composed.tiles/partial[1][5]",
+          "path_ns": 12.445,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.303,
+          "kind": "cell",
+          "name": "result[1][7]_i_67/O",
+          "path_ns": 12.748,
+          "site": "SLICE_X38Y67",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result[1][7]_i_67_n_0",
+          "path_ns": 12.748,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_reg[1][7]_i_26_n_0",
+          "path_ns": 13.128,
+          "state": "routed"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.571,
+          "kind": "net",
+          "name": "result_reg[1][11]_i_27_n_6",
+          "path_ns": 14.022,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut2_I1_O",
+          "incr_ns": 0.306,
+          "kind": "cell",
+          "name": "result[0][19]_i_79/O",
+          "path_ns": 14.328,
+          "site": "SLICE_X37Y68",
+          "type": "LUT2"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result[0][19]_i_79_n_0",
+          "path_ns": 14.328,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_reg[0][19]_i_76_n_0",
+          "path_ns": 14.878,
+          "state": "routed"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.312,
+          "kind": "net",
+          "name": "result_reg[0][23]_i_76_n_7",
+          "path_ns": 15.413,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut3_I1_O",
+          "incr_ns": 0.299,
+          "kind": "cell",
+          "name": "result[0][19]_i_69/O",
+          "path_ns": 15.712,
+          "site": "SLICE_X39Y69",
+          "type": "LUT3"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.787,
+          "kind": "net",
+          "name": "result[0][19]_i_69_n_0",
+          "path_ns": 16.499,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_reg[0][19]_i_27_n_0",
+          "path_ns": 16.903,
+          "state": "routed"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.461,
+          "kind": "net",
+          "name": "composed.tiles/products0[20]",
+          "path_ns": 17.688,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut3_I0_O",
+          "incr_ns": 0.306,
+          "kind": "cell",
+          "name": "result[1][23]_i_30/O",
+          "path_ns": 17.994,
+          "site": "SLICE_X41Y70",
+          "type": "LUT3"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.463,
+          "kind": "net",
+          "name": "products[0][20]",
+          "path_ns": 18.457,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[2][23]_i_29/O",
+          "path_ns": 18.581,
+          "site": "SLICE_X41Y71",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.973,
+          "kind": "net",
+          "name": "result[2][23]_i_29_n_0",
+          "path_ns": 19.554,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut4_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[2][23]_i_9/O",
+          "path_ns": 19.678,
+          "site": "SLICE_X48Y73",
+          "type": "LUT4"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result[2][23]_i_9_n_0",
+          "path_ns": 19.678,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_reg[2][23]_i_1_n_0",
+          "path_ns": 20.21,
+          "state": "routed"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.299,
+          "kind": "net",
+          "name": "p_7_out[25]",
+          "path_ns": 20.858,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut2_I0_O",
+          "incr_ns": 0.303,
+          "kind": "cell",
+          "name": "acc[0][25]_i_2/O",
+          "path_ns": 21.161,
+          "site": "SLICE_X49Y74",
+          "type": "LUT2"
+        },
+        {
+          "fanout": 32,
+          "incr_ns": 1.251,
+          "kind": "net",
+          "name": "updated[2][25]",
+          "path_ns": 22.412,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "acc[8][25]_i_2/O",
+          "path_ns": 22.536,
+          "site": "SLICE_X41Y81",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.338,
+          "kind": "net",
+          "name": "acc[8][25]_i_2_n_0",
+          "path_ns": 22.874,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut4_I3_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "acc[8][25]_i_1/O",
+          "path_ns": 22.998,
+          "site": "SLICE_X41Y81",
+          "type": "LUT4"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "acc[8][25]_i_1_n_0",
+          "path_ns": 22.998,
+          "state": "routed"
+        }
+      ],
+      "level_mix": "CARRY4=9 LUT2=3 LUT3=2 LUT4=2 LUT5=1 LUT6=11",
+      "logic_levels": 28,
+      "logic_ns": 7.215,
+      "requirement_ns": 10.0,
+      "route_ns": 14.81,
+      "slack_ns": -12.078,
+      "source": "out_count_reg[0]/C"
+    },
+    {
+      "data_path_ns": 22.003,
+      "destination": "acc_reg[4][31]/D",
+      "hops": [
+        {
+          "arc": "Prop_fdre_C_Q",
+          "incr_ns": 0.456,
+          "kind": "cell",
+          "name": "out_count_reg[0]/Q",
+          "path_ns": 1.429,
+          "site": "SLICE_X41Y61",
+          "type": "FDRE"
+        },
+        {
+          "fanout": 9,
+          "incr_ns": 0.745,
+          "kind": "net",
+          "name": "out_count[0]",
+          "path_ns": 2.174,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "accepted[0]_INST_0_i_3/O",
+          "path_ns": 2.298,
+          "site": "SLICE_X42Y61",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.744,
+          "kind": "net",
+          "name": "accepted[0]_INST_0_i_3_n_0",
+          "path_ns": 3.042,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "accepted[1]_INST_0_i_2/O",
+          "path_ns": 3.166,
+          "site": "SLICE_X41Y61",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 15,
+          "incr_ns": 1.244,
+          "kind": "net",
+          "name": "accepted[1]_INST_0_i_2_n_0",
+          "path_ns": 4.41,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "accepted[0]_INST_0_i_6/O",
+          "path_ns": 4.534,
+          "site": "SLICE_X37Y61",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 39,
+          "incr_ns": 0.599,
+          "kind": "net",
+          "name": "accepted[0]_INST_0_i_6_n_0",
+          "path_ns": 5.134,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I2_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "accepted[0]_INST_0_i_2/O",
+          "path_ns": 5.258,
+          "site": "SLICE_X37Y62",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 20,
+          "incr_ns": 0.877,
+          "kind": "net",
+          "name": "accepted[0]_INST_0_i_2_n_0",
+          "path_ns": 6.135,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I2_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[1][31]_i_71/O",
+          "path_ns": 6.259,
+          "site": "SLICE_X37Y63",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 9,
+          "incr_ns": 1.026,
+          "kind": "net",
+          "name": "result[1][31]_i_71_n_0",
+          "path_ns": 7.285,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I2_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[1][3]_i_93/O",
+          "path_ns": 7.409,
+          "site": "SLICE_X40Y64",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.823,
+          "kind": "net",
+          "name": "composed.tile_a[0]__0[0]",
+          "path_ns": 8.232,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[1][3]_i_76/O",
+          "path_ns": 8.356,
+          "site": "SLICE_X41Y65",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 8,
+          "incr_ns": 1.052,
+          "kind": "net",
+          "name": "result[1][3]_i_76_n_0",
+          "path_ns": 9.408,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[1][3]_i_84/O",
+          "path_ns": 9.532,
+          "site": "SLICE_X40Y65",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 5,
+          "incr_ns": 0.449,
+          "kind": "net",
+          "name": "result[1][3]_i_84_n_0",
+          "path_ns": 9.981,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut2_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[1][11]_i_87/O",
+          "path_ns": 10.105,
+          "site": "SLICE_X38Y65",
+          "type": "LUT2"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.807,
+          "kind": "net",
+          "name": "result[1][11]_i_87_n_0",
+          "path_ns": 10.912,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[1][11]_i_85/O",
+          "path_ns": 11.036,
+          "site": "SLICE_X39Y67",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result[1][11]_i_85_n_0",
+          "path_ns": 11.036,
+          "state": "routed"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.629,
+          "kind": "net",
+          "name": "composed.tiles/partial[1][7]",
+          "path_ns": 12.197,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut3_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[1][11]_i_67/O",
+          "path_ns": 12.321,
+          "site": "SLICE_X39Y68",
+          "type": "LUT3"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.568,
+          "kind": "net",
+          "name": "result[1][11]_i_67_n_0",
+          "path_ns": 12.889,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_reg[1][11]_i_27_n_0",
+          "path_ns": 13.439,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_reg[1][15]_i_26_n_0",
+          "path_ns": 13.556,
+          "state": "routed"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.644,
+          "kind": "net",
+          "name": "result_reg[1][19]_i_26_n_6",
+          "path_ns": 14.523,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut2_I1_O",
+          "incr_ns": 0.306,
+          "kind": "cell",
+          "name": "result[0][27]_i_79/O",
+          "path_ns": 14.829,
+          "site": "SLICE_X37Y70",
+          "type": "LUT2"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result[0][27]_i_79_n_0",
+          "path_ns": 14.829,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_reg[0][27]_i_76_n_0",
+          "path_ns": 15.379,
+          "state": "routed"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.662,
+          "kind": "net",
+          "name": "composed.tiles/A[7]",
+          "path_ns": 16.375,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut3_I1_O",
+          "incr_ns": 0.303,
+          "kind": "cell",
+          "name": "result[0][27]_i_68/O",
+          "path_ns": 16.678,
+          "site": "SLICE_X40Y71",
+          "type": "LUT3"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.322,
+          "kind": "net",
+          "name": "result[0][27]_i_68_n_0",
+          "path_ns": 17.001,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_reg[0][27]_i_27_n_0",
+          "path_ns": 17.397,
+          "state": "routed"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.378,
+          "kind": "net",
+          "name": "composed.tiles/products0[29]",
+          "path_ns": 18.013,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut3_I0_O",
+          "incr_ns": 0.301,
+          "kind": "cell",
+          "name": "result[1][31]_i_31/O",
+          "path_ns": 18.314,
+          "site": "SLICE_X43Y72",
+          "type": "LUT3"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.418,
+          "kind": "net",
+          "name": "products[0][29]",
+          "path_ns": 18.733,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[2][31]_i_31/O",
+          "path_ns": 18.857,
+          "site": "SLICE_X43Y74",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 1.16,
+          "kind": "net",
+          "name": "result[2][31]_i_31_n_0",
+          "path_ns": 20.016,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut4_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[2][31]_i_9/O",
+          "path_ns": 20.14,
+          "site": "SLICE_X48Y75",
+          "type": "LUT4"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result[2][31]_i_9_n_0",
+          "path_ns": 20.14,
+          "state": "routed"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.484,
+          "kind": "net",
+          "name": "p_7_out[31]",
+          "path_ns": 21.265,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut2_I0_O",
+          "incr_ns": 0.306,
+          "kind": "cell",
+          "name": "acc[0][31]_i_10/O",
+          "path_ns": 21.571,
+          "site": "SLICE_X49Y76",
+          "type": "LUT2"
+        },
+        {
+          "fanout": 32,
+          "incr_ns": 1.003,
+          "kind": "net",
+          "name": "updated[2][31]",
+          "path_ns": 22.574,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "acc[4][31]_i_8/O",
+          "path_ns": 22.698,
+          "site": "SLICE_X45Y81",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.154,
+          "kind": "net",
+          "name": "acc[4][31]_i_8_n_0",
+          "path_ns": 22.852,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut4_I3_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "acc[4][31]_i_2/O",
+          "path_ns": 22.976,
+          "site": "SLICE_X45Y81",
+          "type": "LUT4"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "acc[4][31]_i_2_n_0",
+          "path_ns": 22.976,
+          "state": "routed"
+        }
+      ],
+      "level_mix": "CARRY4=9 LUT2=3 LUT3=3 LUT4=2 LUT5=1 LUT6=10",
+      "logic_levels": 28,
+      "logic_ns": 7.213,
+      "requirement_ns": 10.0,
+      "route_ns": 14.79,
+      "slack_ns": -12.058,
+      "source": "out_count_reg[0]/C"
+    },
+    {
+      "data_path_ns": 21.928,
+      "destination": "acc_reg[2][25]/D",
+      "hops": [
+        {
+          "arc": "Prop_fdre_C_Q",
+          "incr_ns": 0.456,
+          "kind": "cell",
+          "name": "out_count_reg[0]/Q",
+          "path_ns": 1.429,
+          "site": "SLICE_X41Y61",
+          "type": "FDRE"
+        },
+        {
+          "fanout": 9,
+          "incr_ns": 0.745,
+          "kind": "net",
+          "name": "out_count[0]",
+          "path_ns": 2.174,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "accepted[0]_INST_0_i_3/O",
+          "path_ns": 2.298,
+          "site": "SLICE_X42Y61",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.744,
+          "kind": "net",
+          "name": "accepted[0]_INST_0_i_3_n_0",
+          "path_ns": 3.042,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "accepted[1]_INST_0_i_2/O",
+          "path_ns": 3.166,
+          "site": "SLICE_X41Y61",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 15,
+          "incr_ns": 1.244,
+          "kind": "net",
+          "name": "accepted[1]_INST_0_i_2_n_0",
+          "path_ns": 4.41,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "accepted[0]_INST_0_i_6/O",
+          "path_ns": 4.534,
+          "site": "SLICE_X37Y61",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 39,
+          "incr_ns": 0.599,
+          "kind": "net",
+          "name": "accepted[0]_INST_0_i_6_n_0",
+          "path_ns": 5.134,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I2_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "accepted[0]_INST_0_i_2/O",
+          "path_ns": 5.258,
+          "site": "SLICE_X37Y62",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 20,
+          "incr_ns": 0.877,
+          "kind": "net",
+          "name": "accepted[0]_INST_0_i_2_n_0",
+          "path_ns": 6.135,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I2_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[1][31]_i_71/O",
+          "path_ns": 6.259,
+          "site": "SLICE_X37Y63",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 9,
+          "incr_ns": 1.026,
+          "kind": "net",
+          "name": "result[1][31]_i_71_n_0",
+          "path_ns": 7.285,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I2_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[1][3]_i_93/O",
+          "path_ns": 7.409,
+          "site": "SLICE_X40Y64",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.823,
+          "kind": "net",
+          "name": "composed.tile_a[0]__0[0]",
+          "path_ns": 8.232,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[1][3]_i_76/O",
+          "path_ns": 8.356,
+          "site": "SLICE_X41Y65",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 8,
+          "incr_ns": 1.052,
+          "kind": "net",
+          "name": "result[1][3]_i_76_n_0",
+          "path_ns": 9.408,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[1][3]_i_84/O",
+          "path_ns": 9.532,
+          "site": "SLICE_X40Y65",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 5,
+          "incr_ns": 0.449,
+          "kind": "net",
+          "name": "result[1][3]_i_84_n_0",
+          "path_ns": 9.981,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut2_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[1][11]_i_87/O",
+          "path_ns": 10.105,
+          "site": "SLICE_X38Y65",
+          "type": "LUT2"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.807,
+          "kind": "net",
+          "name": "result[1][11]_i_87_n_0",
+          "path_ns": 10.912,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[1][11]_i_85/O",
+          "path_ns": 11.036,
+          "site": "SLICE_X39Y67",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result[1][11]_i_85_n_0",
+          "path_ns": 11.036,
+          "state": "routed"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.985,
+          "kind": "net",
+          "name": "composed.tiles/partial[1][5]",
+          "path_ns": 12.445,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.303,
+          "kind": "cell",
+          "name": "result[1][7]_i_67/O",
+          "path_ns": 12.748,
+          "site": "SLICE_X38Y67",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result[1][7]_i_67_n_0",
+          "path_ns": 12.748,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_reg[1][7]_i_26_n_0",
+          "path_ns": 13.128,
+          "state": "routed"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.571,
+          "kind": "net",
+          "name": "result_reg[1][11]_i_27_n_6",
+          "path_ns": 14.022,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut2_I1_O",
+          "incr_ns": 0.306,
+          "kind": "cell",
+          "name": "result[0][19]_i_79/O",
+          "path_ns": 14.328,
+          "site": "SLICE_X37Y68",
+          "type": "LUT2"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result[0][19]_i_79_n_0",
+          "path_ns": 14.328,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_reg[0][19]_i_76_n_0",
+          "path_ns": 14.878,
+          "state": "routed"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.312,
+          "kind": "net",
+          "name": "result_reg[0][23]_i_76_n_7",
+          "path_ns": 15.413,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut3_I1_O",
+          "incr_ns": 0.299,
+          "kind": "cell",
+          "name": "result[0][19]_i_69/O",
+          "path_ns": 15.712,
+          "site": "SLICE_X39Y69",
+          "type": "LUT3"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.787,
+          "kind": "net",
+          "name": "result[0][19]_i_69_n_0",
+          "path_ns": 16.499,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_reg[0][19]_i_27_n_0",
+          "path_ns": 16.903,
+          "state": "routed"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.461,
+          "kind": "net",
+          "name": "composed.tiles/products0[20]",
+          "path_ns": 17.688,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut3_I0_O",
+          "incr_ns": 0.306,
+          "kind": "cell",
+          "name": "result[1][23]_i_30/O",
+          "path_ns": 17.994,
+          "site": "SLICE_X41Y70",
+          "type": "LUT3"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.463,
+          "kind": "net",
+          "name": "products[0][20]",
+          "path_ns": 18.457,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[2][23]_i_29/O",
+          "path_ns": 18.581,
+          "site": "SLICE_X41Y71",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.973,
+          "kind": "net",
+          "name": "result[2][23]_i_29_n_0",
+          "path_ns": 19.554,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut4_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[2][23]_i_9/O",
+          "path_ns": 19.678,
+          "site": "SLICE_X48Y73",
+          "type": "LUT4"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result[2][23]_i_9_n_0",
+          "path_ns": 19.678,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_reg[2][23]_i_1_n_0",
+          "path_ns": 20.21,
+          "state": "routed"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.299,
+          "kind": "net",
+          "name": "p_7_out[25]",
+          "path_ns": 20.858,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut2_I0_O",
+          "incr_ns": 0.303,
+          "kind": "cell",
+          "name": "acc[0][25]_i_2/O",
+          "path_ns": 21.161,
+          "site": "SLICE_X49Y74",
+          "type": "LUT2"
+        },
+        {
+          "fanout": 32,
+          "incr_ns": 0.842,
+          "kind": "net",
+          "name": "updated[2][25]",
+          "path_ns": 22.003,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "acc[2][25]_i_2/O",
+          "path_ns": 22.127,
+          "site": "SLICE_X49Y81",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.65,
+          "kind": "net",
+          "name": "acc[2][25]_i_2_n_0",
+          "path_ns": 22.777,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut4_I3_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "acc[2][25]_i_1/O",
+          "path_ns": 22.901,
+          "site": "SLICE_X49Y76",
+          "type": "LUT4"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "acc[2][25]_i_1_n_0",
+          "path_ns": 22.901,
+          "state": "routed"
+        }
+      ],
+      "level_mix": "CARRY4=9 LUT2=3 LUT3=2 LUT4=2 LUT5=1 LUT6=11",
+      "logic_levels": 28,
+      "logic_ns": 7.215,
+      "requirement_ns": 10.0,
+      "route_ns": 14.713,
+      "slack_ns": -11.983,
+      "source": "out_count_reg[0]/C"
+    },
+    {
+      "data_path_ns": 21.921,
+      "destination": "acc_reg[0][21]/D",
+      "hops": [
+        {
+          "arc": "Prop_fdre_C_Q",
+          "incr_ns": 0.456,
+          "kind": "cell",
+          "name": "out_count_reg[0]/Q",
+          "path_ns": 1.429,
+          "site": "SLICE_X41Y61",
+          "type": "FDRE"
+        },
+        {
+          "fanout": 9,
+          "incr_ns": 0.745,
+          "kind": "net",
+          "name": "out_count[0]",
+          "path_ns": 2.174,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "accepted[0]_INST_0_i_3/O",
+          "path_ns": 2.298,
+          "site": "SLICE_X42Y61",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.744,
+          "kind": "net",
+          "name": "accepted[0]_INST_0_i_3_n_0",
+          "path_ns": 3.042,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "accepted[1]_INST_0_i_2/O",
+          "path_ns": 3.166,
+          "site": "SLICE_X41Y61",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 15,
+          "incr_ns": 1.244,
+          "kind": "net",
+          "name": "accepted[1]_INST_0_i_2_n_0",
+          "path_ns": 4.41,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "accepted[0]_INST_0_i_6/O",
+          "path_ns": 4.534,
+          "site": "SLICE_X37Y61",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 39,
+          "incr_ns": 0.599,
+          "kind": "net",
+          "name": "accepted[0]_INST_0_i_6_n_0",
+          "path_ns": 5.134,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I2_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "accepted[0]_INST_0_i_2/O",
+          "path_ns": 5.258,
+          "site": "SLICE_X37Y62",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 20,
+          "incr_ns": 0.877,
+          "kind": "net",
+          "name": "accepted[0]_INST_0_i_2_n_0",
+          "path_ns": 6.135,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I2_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[1][31]_i_71/O",
+          "path_ns": 6.259,
+          "site": "SLICE_X37Y63",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 9,
+          "incr_ns": 1.026,
+          "kind": "net",
+          "name": "result[1][31]_i_71_n_0",
+          "path_ns": 7.285,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I2_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[1][3]_i_93/O",
+          "path_ns": 7.409,
+          "site": "SLICE_X40Y64",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.823,
+          "kind": "net",
+          "name": "composed.tile_a[0]__0[0]",
+          "path_ns": 8.232,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[1][3]_i_76/O",
+          "path_ns": 8.356,
+          "site": "SLICE_X41Y65",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 8,
+          "incr_ns": 1.052,
+          "kind": "net",
+          "name": "result[1][3]_i_76_n_0",
+          "path_ns": 9.408,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[1][3]_i_84/O",
+          "path_ns": 9.532,
+          "site": "SLICE_X40Y65",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 5,
+          "incr_ns": 0.449,
+          "kind": "net",
+          "name": "result[1][3]_i_84_n_0",
+          "path_ns": 9.981,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut2_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[1][11]_i_87/O",
+          "path_ns": 10.105,
+          "site": "SLICE_X38Y65",
+          "type": "LUT2"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.807,
+          "kind": "net",
+          "name": "result[1][11]_i_87_n_0",
+          "path_ns": 10.912,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[1][11]_i_85/O",
+          "path_ns": 11.036,
+          "site": "SLICE_X39Y67",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result[1][11]_i_85_n_0",
+          "path_ns": 11.036,
+          "state": "routed"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.328,
+          "kind": "net",
+          "name": "composed.tiles/partial[1][4]",
+          "path_ns": 11.611,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut4_I2_O",
+          "incr_ns": 0.299,
+          "kind": "cell",
+          "name": "result[1][7]_i_65/O",
+          "path_ns": 11.91,
+          "site": "SLICE_X36Y67",
+          "type": "LUT4"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.673,
+          "kind": "net",
+          "name": "result[1][7]_i_65_n_0",
+          "path_ns": 12.583,
+          "state": "routed"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.644,
+          "kind": "net",
+          "name": "result_reg[1][7]_i_26_n_4",
+          "path_ns": 13.837,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut2_I1_O",
+          "incr_ns": 0.307,
+          "kind": "cell",
+          "name": "result[0][15]_i_77/O",
+          "path_ns": 14.144,
+          "site": "SLICE_X37Y67",
+          "type": "LUT2"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result[0][15]_i_77_n_0",
+          "path_ns": 14.144,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_reg[0][15]_i_76_n_0",
+          "path_ns": 14.545,
+          "state": "routed"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.431,
+          "kind": "net",
+          "name": "result_reg[0][19]_i_76_n_6",
+          "path_ns": 15.31,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut3_I1_O",
+          "incr_ns": 0.303,
+          "kind": "cell",
+          "name": "result[0][15]_i_68/O",
+          "path_ns": 15.613,
+          "site": "SLICE_X39Y69",
+          "type": "LUT3"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.685,
+          "kind": "net",
+          "name": "result[0][15]_i_68_n_0",
+          "path_ns": 16.299,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_reg[0][15]_i_27_n_0",
+          "path_ns": 16.695,
+          "state": "routed"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.52,
+          "kind": "net",
+          "name": "composed.tiles/products0[16]",
+          "path_ns": 17.537,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut3_I0_O",
+          "incr_ns": 0.306,
+          "kind": "cell",
+          "name": "result[1][19]_i_30/O",
+          "path_ns": 17.843,
+          "site": "SLICE_X45Y69",
+          "type": "LUT3"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.307,
+          "kind": "net",
+          "name": "products[0][16]",
+          "path_ns": 18.15,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[2][19]_i_29/O",
+          "path_ns": 18.274,
+          "site": "SLICE_X45Y70",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.952,
+          "kind": "net",
+          "name": "result[2][19]_i_29_n_0",
+          "path_ns": 19.226,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut4_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result[2][19]_i_9/O",
+          "path_ns": 19.35,
+          "site": "SLICE_X48Y72",
+          "type": "LUT4"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result[2][19]_i_9_n_0",
+          "path_ns": 19.35,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_reg[2][19]_i_1_n_0",
+          "path_ns": 19.882,
+          "state": "routed"
+        },
+        {
+          "fanout": 16,
+          "incr_ns": 0.569,
+          "kind": "net",
+          "name": "p_7_out[21]",
+          "path_ns": 20.799,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut2_I1_O",
+          "incr_ns": 0.303,
+          "kind": "cell",
+          "name": "acc[0][21]_i_6/O",
+          "path_ns": 21.102,
+          "site": "SLICE_X50Y75",
+          "type": "LUT2"
+        },
+        {
+          "fanout": 18,
+          "incr_ns": 1.054,
+          "kind": "net",
+          "name": "acc[0][21]_i_6_n_0",
+          "path_ns": 22.155,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "acc[0][21]_i_2/O",
+          "path_ns": 22.279,
+          "site": "SLICE_X58Y78",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.491,
+          "kind": "net",
+          "name": "acc[0][21]_i_2_n_0",
+          "path_ns": 22.77,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "acc[0][21]_i_1/O",
+          "path_ns": 22.894,
+          "site": "SLICE_X58Y78",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "acc[0][21]_i_1_n_0",
+          "path_ns": 22.894,
+          "state": "routed"
+        }
+      ],
+      "level_mix": "CARRY4=8 LUT2=3 LUT3=2 LUT4=2 LUT5=1 LUT6=11",
+      "logic_levels": 27,
+      "logic_ns": 6.901,
+      "requirement_ns": 10.0,
+      "route_ns": 15.02,
+      "slack_ns": -11.976,
+      "source": "out_count_reg[0]/C"
+    }
+  ],
+  "primitives": {
+    "CARRY4": 135,
+    "FDRE": 1247,
+    "LUT2": 290,
+    "LUT3": 175,
+    "LUT4": 223,
+    "LUT5": 743,
+    "LUT6": 3130,
+    "MUXF7": 512,
+    "MUXF8": 5
+  },
+  "report_date": "Fri Dec 18 17:34:49 2026",
+  "resources": {
+    "BSCANE2": {
+      "available": 4.0,
+      "used": 0.0
+    },
+    "BUFGCTRL": {
+      "available": 32.0,
+      "used": 0.0
+    },
+    "BUFHCE": {
+      "available": 72.0,
+      "used": 0.0
+    },
+    "BUFIO": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "BUFMRCE": {
+      "available": 10.0,
+      "used": 0.0
+    },
+    "BUFR": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "Block RAM Tile": {
+      "available": 50.0,
+      "used": 0.0
+    },
+    "Bonded IOB": {
+      "available": 106.0,
+      "used": 0.0
+    },
+    "Bonded IPADs": {
+      "available": 10.0,
+      "used": 0.0
+    },
+    "Bonded OPADs": {
+      "available": 4.0,
+      "used": 0.0
+    },
+    "CAPTUREE2": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "DNA_PORT": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "DSPs": {
+      "available": 90.0,
+      "used": 0.0
+    },
+    "EFUSE_USR": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "F7 Muxes": {
+      "available": 16300.0,
+      "used": 512.0
+    },
+    "F8 Muxes": {
+      "available": 8150.0,
+      "used": 5.0
+    },
+    "FRAME_ECCE2": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "GTPE2_CHANNEL": {
+      "available": 2.0,
+      "used": 0.0
+    },
+    "IBUFDS": {
+      "available": 104.0,
+      "used": 0.0
+    },
+    "IBUFDS_GTE2": {
+      "available": 2.0,
+      "used": 0.0
+    },
+    "ICAPE2": {
+      "available": 2.0,
+      "used": 0.0
+    },
+    "IDELAYCTRL": {
+      "available": 5.0,
+      "used": 0.0
+    },
+    "IDELAYE2/IDELAYE2_FINEDELAY": {
+      "available": 250.0,
+      "used": 0.0
+    },
+    "ILOGIC": {
+      "available": 106.0,
+      "used": 0.0
+    },
+    "IN_FIFO": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "LUT as Distributed RAM": {
+      "available": null,
+      "used": 0.0
+    },
+    "LUT as Logic": {
+      "available": 20800.0,
+      "used": 4432.0
+    },
+    "LUT as Memory": {
+      "available": 9600.0,
+      "used": 0.0
+    },
+    "LUT as Shift Register": {
+      "available": null,
+      "used": 0.0
+    },
+    "LUT in front of the register is unused": {
+      "available": null,
+      "used": 84.0
+    },
+    "LUT in front of the register is used": {
+      "available": null,
+      "used": 1.0
+    },
+    "MMCME2_ADV": {
+      "available": 5.0,
+      "used": 0.0
+    },
+    "OLOGIC": {
+      "available": 106.0,
+      "used": 0.0
+    },
+    "OUT_FIFO": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "PCIE_2_1": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "PHASER_IN/PHASER_IN_PHY": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "PHASER_OUT/PHASER_OUT_PHY": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "PHASER_REF": {
+      "available": 5.0,
+      "used": 0.0
+    },
+    "PHY_CONTROL": {
+      "available": 5.0,
+      "used": 0.0
+    },
+    "PLLE2_ADV": {
+      "available": 5.0,
+      "used": 0.0
+    },
+    "RAMB18": {
+      "available": 100.0,
+      "used": 0.0
+    },
+    "RAMB36/FIFO*": {
+      "available": 50.0,
+      "used": 0.0
+    },
+    "Register as Flip Flop": {
+      "available": 41600.0,
+      "used": 1247.0
+    },
+    "Register as Latch": {
+      "available": 41600.0,
+      "used": 0.0
+    },
+    "Register driven from outside the Slice": {
+      "available": null,
+      "used": 85.0
+    },
+    "Register driven from within the Slice": {
+      "available": null,
+      "used": 1162.0
+    },
+    "SLICEL": {
+      "available": null,
+      "used": 878.0
+    },
+    "SLICEM": {
+      "available": null,
+      "used": 394.0
+    },
+    "STARTUPE2": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "Slice": {
+      "available": 8150.0,
+      "used": 1272.0
+    },
+    "Slice LUTs": {
+      "available": 20800.0,
+      "used": 4432.0
+    },
+    "Slice Registers": {
+      "available": 41600.0,
+      "used": 1247.0
+    },
+    "Unique Control Sets": {
+      "available": 8150.0,
+      "used": 38.0
+    },
+    "XADC": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "using O5 and O6": {
+      "available": null,
+      "used": 129.0
+    },
+    "using O5 output only": {
+      "available": null,
+      "used": 3.0
+    },
+    "using O6 output only": {
+      "available": null,
+      "used": 4300.0
+    }
+  },
+  "revision": "mac-auto-01",
+  "rtl_sha256": null,
+  "rtl_snapshot": null,
+  "schema_version": 1,
+  "scope": "block (out-of-context)",
+  "source": "implementation",
+  "status": "pass",
+  "target_mhz": 100.0,
+  "ths_ns": -137.813,
+  "timing": "fail",
+  "tns_ns": -13975.812,
+  "tools": {
+    "vivado": "2026.1"
+  },
+  "unit": null,
+  "whs_ns": -0.441,
+  "wns_ns": -12.092,
+  "workload": null
+}

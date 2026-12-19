@@ -1,0 +1,77 @@
+{
+  "architecture": "best_fit",
+  "artifacts": [
+    {
+      "path": "C:\\SideProjects\\Hardware\\Nexus\\sim\\sim_build\\backend_0_1_32_2_1_1_1_1_1_16\\results.xml",
+      "role": "JUnit results",
+      "sha256": "85bc7386d38376e2923a74d0e8c302e483f39ecf2518e08172e833526857573c"
+    }
+  ],
+  "block": "nexus_backend",
+  "build_dir": "backend_0_1_32_2_1_1_1_1_1_16",
+  "campaign": "sim_build",
+  "clock_policy": "simulation",
+  "comparison_group": "cocotb|nexus_backend",
+  "config": {
+    "fixed_slices": 2,
+    "input_ports": 1,
+    "issue_depth": 1,
+    "lanes": 1,
+    "mode": 0,
+    "output_ports": 1,
+    "result_depth": 1,
+    "slice_width": 32,
+    "tag_width": 16,
+    "threads": 1
+  },
+  "demo": false,
+  "evidence": "simulated",
+  "failures": 0,
+  "id": "cocotb-d7d6dec9e92cb93f",
+  "kind": "verification",
+  "mismatches": 0,
+  "revision": "sim_build",
+  "schema_version": 1,
+  "scope": "unit testbench (cocotb + Verilator)",
+  "seed": 1796859938,
+  "sim_time_ns": 72980.0,
+  "source": "rtl_sim",
+  "status": "pass",
+  "testcases": [
+    {
+      "classname": "test_nexus_backend",
+      "file": "/mnt/c/SideProjects/Hardware/Nexus/tests/execution/test_nexus_backend.py",
+      "line": 126,
+      "message": null,
+      "name": "arithmetic_routing_and_backpressure",
+      "sim_time_ns": 54880.0,
+      "status": "pass",
+      "time_s": 1.1044704914093018
+    },
+    {
+      "classname": "test_nexus_backend",
+      "file": "/mnt/c/SideProjects/Hardware/Nexus/tests/execution/test_nexus_backend.py",
+      "line": 162,
+      "message": null,
+      "name": "reset_and_counter_window",
+      "sim_time_ns": 100.0,
+      "status": "pass",
+      "time_s": 0.0012214183807373047
+    },
+    {
+      "classname": "test_nexus_backend",
+      "file": "/mnt/c/SideProjects/Hardware/Nexus/tests/execution/test_nexus_backend.py",
+      "line": 183,
+      "message": null,
+      "name": "replay_benchmark_workloads",
+      "sim_time_ns": 17999.999999999993,
+      "status": "pass",
+      "time_s": 0.36843109130859375
+    }
+  ],
+  "tests": 3,
+  "timing": null,
+  "unit": null,
+  "wall_s": 1.4741230010986328,
+  "workload": "cocotb regression"
+}

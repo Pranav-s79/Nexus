@@ -1,0 +1,49 @@
+{
+  "architecture": null,
+  "artifacts": [
+    {
+      "path": "\\\\wsl.localhost\\Ubuntu-22.04\\home\\pranav\\.cache\\nexus\\prefix\\lane_1_2\\results.xml",
+      "role": "JUnit results",
+      "sha256": "7a73d438233cd1ad1dbaadf60a698d6ef71939ea85b131ffcd8b9a99a0c5610c"
+    }
+  ],
+  "block": "partitionable_lane",
+  "build_dir": "lane_1_2",
+  "campaign": "prefix",
+  "clock_policy": "simulation",
+  "comparison_group": "cocotb|partitionable_lane",
+  "config": {
+    "slice_width": 1,
+    "slices": 2
+  },
+  "demo": false,
+  "evidence": "simulated",
+  "failures": 0,
+  "id": "cocotb-e9df4aa7b5c11a06",
+  "kind": "verification",
+  "mismatches": 0,
+  "revision": "prefix",
+  "schema_version": 1,
+  "scope": "unit testbench (cocotb + Verilator)",
+  "seed": 1797145214,
+  "sim_time_ns": 4100.0,
+  "source": "rtl_sim",
+  "status": "pass",
+  "testcases": [
+    {
+      "classname": "test_partitionable_lane",
+      "file": "/mnt/c/SideProjects/Hardware/Nexus/tests/execution/test_partitionable_lane.py",
+      "line": 14,
+      "message": null,
+      "name": "arithmetic_and_carry_boundaries",
+      "sim_time_ns": 4100.0,
+      "status": "pass",
+      "time_s": 0.15802812576293945
+    }
+  ],
+  "tests": 1,
+  "timing": null,
+  "unit": null,
+  "wall_s": 0.15802812576293945,
+  "workload": "cocotb regression"
+}

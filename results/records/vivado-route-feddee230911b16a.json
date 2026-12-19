@@ -1,0 +1,5310 @@
+{
+  "architecture": "best_fit",
+  "artifacts": [
+    {
+      "path": "C:\\SideProjects\\Hardware\\Nexus\\fpga\\build\\depth4\\route\\utilization_route.rpt",
+      "role": "utilization",
+      "sha256": "aca1a3911913ebefd320a9f9e8e2d146a442ac7d8f671fda3e92710a3d012fb0"
+    },
+    {
+      "path": "C:\\SideProjects\\Hardware\\Nexus\\fpga\\build\\depth4\\route\\timing_route.rpt",
+      "role": "timing summary",
+      "sha256": "a6f7d5316c765fcbbf89d5a0e505de2ad50c131130f0a6bf6f267d4ef25684d3"
+    },
+    {
+      "path": "C:\\SideProjects\\Hardware\\Nexus\\fpga\\build\\depth4\\route\\summary.txt",
+      "role": "flow summary",
+      "sha256": "cdb4a6543d9c723929deed1a4dc20090dd9ee592c099638c0cb1fe5c44b917d2"
+    },
+    {
+      "path": "C:\\SideProjects\\Hardware\\Nexus\\fpga\\build\\depth4\\route\\paths_route.rpt",
+      "role": "critical paths",
+      "sha256": "8e8a091b055b73f8c8b4b4c12714fbd8a787f502251644b72ef59b9494174533"
+    },
+    {
+      "path": "C:\\SideProjects\\Hardware\\Nexus\\fpga\\build\\depth4\\route\\route_status.rpt",
+      "role": "route status",
+      "sha256": "51f375f0a45d69462e2e817bc7c6bed3c334563986027a6096e72ec338375edc"
+    },
+    {
+      "path": "C:\\SideProjects\\Hardware\\Nexus\\fpga\\build\\depth4\\route\\drc_route.rpt",
+      "role": "DRC",
+      "sha256": "8ea735284de8b42b7beba48a42cb96296f0cdd71036d58962cfbd441c570fe09"
+    },
+    {
+      "path": "C:\\SideProjects\\Hardware\\Nexus\\fpga\\build\\depth4\\route\\route.log",
+      "role": "Vivado log",
+      "sha256": "9cb965ab41a2fbf7a25604f64aed6bd8848ea42d7d5026ebacabf5bb6c6f59b4"
+    },
+    {
+      "path": "C:\\SideProjects\\Hardware\\Nexus\\fpga\\build\\depth4\\route\\route.dcp",
+      "role": "checkpoint",
+      "sha256": "d671f94bce8b4d786bbe7c1fb7f89cbcbce7f2eb3ac48c58f2952b1e7721f34f"
+    }
+  ],
+  "block": "nexus_backend",
+  "bram": 0.0,
+  "campaign": "depth4",
+  "carry4": 266,
+  "check_timing": {
+    "constant_clock": 0,
+    "generated_clocks": 0,
+    "latch_loops": 0,
+    "loops": 0,
+    "multiple_clock": 0,
+    "no_clock": 0,
+    "no_input_delay": 0,
+    "no_output_delay": 0,
+    "partial_input_delay": 0,
+    "partial_output_delay": 0,
+    "pulse_width_clock": 0,
+    "unconstrained_internal_endpoints": 0
+  },
+  "clock_mhz": null,
+  "clock_policy": "fixed target",
+  "clocks": [
+    {
+      "mhz": 100.0,
+      "name": "nexus_clk",
+      "period_ns": 10.0
+    }
+  ],
+  "comparison_group": "vivado|nexus_backend|xc7a35tcpg236-1|100.0MHz|2026.1|route",
+  "config": {
+    "fixed_slices": 2,
+    "input_ports": 2,
+    "issue_depth": 4,
+    "lanes": 2,
+    "mode": 0,
+    "output_ports": 2,
+    "result_depth": 4,
+    "slice_width": 8,
+    "tag_width": 16,
+    "threads": 8
+  },
+  "critical_logic_levels": 33,
+  "critical_route_pct": 66.92095439052103,
+  "demo": false,
+  "design_state": "Routed",
+  "drc": [
+    {
+      "checks": 1,
+      "description": "Missing CFGBVS and CONFIG_VOLTAGE Design Properties",
+      "rule": "CFGBVS-1",
+      "severity": "Warning"
+    }
+  ],
+  "dsp": 0.0,
+  "evidence": "estimated",
+  "failing_endpoints": 1272,
+  "ff": 1552.0,
+  "hold_failing_endpoints": 1357,
+  "id": "vivado-route-feddee230911b16a",
+  "kind": "implementation",
+  "lut": 3526.0,
+  "metrics": {
+    "routable_nets": 4686,
+    "routing_errors": 0
+  },
+  "mismatches": null,
+  "notes": null,
+  "part": "xc7a35tcpg236-1",
+  "paths": [
+    {
+      "data_path_ns": 24.644,
+      "destination": "result_q_reg[2][value][26]/D",
+      "hops": [
+        {
+          "arc": "Prop_fdre_C_Q",
+          "incr_ns": 0.518,
+          "kind": "cell",
+          "name": "result_count_reg[0]/Q",
+          "path_ns": 1.491,
+          "site": "SLICE_X56Y9",
+          "type": "FDRE"
+        },
+        {
+          "fanout": 88,
+          "incr_ns": 0.721,
+          "kind": "net",
+          "name": "p_1_in[0]",
+          "path_ns": 2.212,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_13__4/O",
+          "path_ns": 2.336,
+          "site": "SLICE_X56Y9",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 9,
+          "incr_ns": 0.501,
+          "kind": "net",
+          "name": "arithmetic_sum_i_13__4_n_0",
+          "path_ns": 2.837,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_65__3/O",
+          "path_ns": 2.961,
+          "site": "SLICE_X55Y10",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 5,
+          "incr_ns": 0.637,
+          "kind": "net",
+          "name": "arithmetic_sum_i_65__3_n_0",
+          "path_ns": 3.597,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "in_ready[1]_INST_0_i_57/O",
+          "path_ns": 3.721,
+          "site": "SLICE_X56Y10",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.736,
+          "kind": "net",
+          "name": "in_ready[1]_INST_0_i_57_n_0",
+          "path_ns": 4.457,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "in_ready[1]_INST_0_i_40/O",
+          "path_ns": 4.581,
+          "site": "SLICE_X55Y9",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 8,
+          "incr_ns": 0.822,
+          "kind": "net",
+          "name": "in_ready[1]_INST_0_i_40_n_0",
+          "path_ns": 5.403,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_33/O",
+          "path_ns": 5.527,
+          "site": "SLICE_X55Y12",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.846,
+          "kind": "net",
+          "name": "used_slices[3]_i_33_n_0",
+          "path_ns": 6.373,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_21/O",
+          "path_ns": 6.497,
+          "site": "SLICE_X52Y12",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 5,
+          "incr_ns": 0.91,
+          "kind": "net",
+          "name": "used_slices[3]_i_21_n_0",
+          "path_ns": 7.408,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_8/O",
+          "path_ns": 7.532,
+          "site": "SLICE_X49Y14",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 9,
+          "incr_ns": 0.857,
+          "kind": "net",
+          "name": "used_slices[3]_i_8_n_0",
+          "path_ns": 8.388,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_28/O",
+          "path_ns": 8.512,
+          "site": "SLICE_X49Y15",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.299,
+          "kind": "net",
+          "name": "used_slices[3]_i_28_n_0",
+          "path_ns": 8.811,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I3_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_23/O",
+          "path_ns": 8.935,
+          "site": "SLICE_X49Y15",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.535,
+          "kind": "net",
+          "name": "used_slices[3]_i_23_n_0",
+          "path_ns": 9.47,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut2_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_17__1/O",
+          "path_ns": 9.594,
+          "site": "SLICE_X45Y15",
+          "type": "LUT2"
+        },
+        {
+          "fanout": 74,
+          "incr_ns": 0.747,
+          "kind": "net",
+          "name": "starts[3][1]",
+          "path_ns": 10.341,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I2_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_52__1/O",
+          "path_ns": 10.465,
+          "site": "SLICE_X44Y16",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 19,
+          "incr_ns": 0.678,
+          "kind": "net",
+          "name": "arithmetic_sum_i_52__1_n_0",
+          "path_ns": 11.144,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_81/O",
+          "path_ns": 11.268,
+          "site": "SLICE_X42Y13",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.743,
+          "kind": "net",
+          "name": "lane_b[1][0][0]",
+          "path_ns": 12.01,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut4_I3_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_67__2/O",
+          "path_ns": 12.134,
+          "site": "SLICE_X39Y15",
+          "type": "LUT4"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.336,
+          "kind": "net",
+          "name": "gen_lane[1].gen_packed.alu/p_0_in[0]",
+          "path_ns": 12.471,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_42_n_0",
+          "path_ns": 13.051,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_22_n_0",
+          "path_ns": 13.165,
+          "state": "routed"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.655,
+          "kind": "net",
+          "name": "arithmetic_sum_i_5_n_3",
+          "path_ns": 14.09,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.373,
+          "kind": "cell",
+          "name": "gen_slice[1].alu/arithmetic_sum__0/O",
+          "path_ns": 14.463,
+          "site": "SLICE_X39Y17",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.415,
+          "kind": "net",
+          "name": "gen_slice[1].alu/arithmetic_sum__0_n_0",
+          "path_ns": 14.879,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_17_n_0",
+          "path_ns": 15.516,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_16__0_n_0",
+          "path_ns": 15.633,
+          "state": "routed"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.347,
+          "kind": "net",
+          "name": "arithmetic_sum_i_5__0_n_3",
+          "path_ns": 16.234,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.367,
+          "kind": "cell",
+          "name": "gen_slice[2].alu/arithmetic_sum__0/O",
+          "path_ns": 16.601,
+          "site": "SLICE_X40Y19",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.403,
+          "kind": "net",
+          "name": "gen_slice[2].alu/arithmetic_sum__0_n_0",
+          "path_ns": 17.004,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_17__0_n_0",
+          "path_ns": 17.66,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_16__1_n_0",
+          "path_ns": 17.774,
+          "state": "routed"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.483,
+          "kind": "net",
+          "name": "arithmetic_sum_i_5__1_n_3",
+          "path_ns": 18.528,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.373,
+          "kind": "cell",
+          "name": "gen_slice[3].alu/arithmetic_sum__0/O",
+          "path_ns": 18.901,
+          "site": "SLICE_X45Y20",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.62,
+          "kind": "net",
+          "name": "gen_slice[3].alu/arithmetic_sum__0_n_0",
+          "path_ns": 19.521,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_q_reg[0][value][27]_i_25_n_0",
+          "path_ns": 20.177,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.46,
+          "kind": "net",
+          "name": "result_q_reg[0][value][31]_i_64_n_4",
+          "path_ns": 20.95,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.306,
+          "kind": "cell",
+          "name": "result_q[0][value][31]_i_39/O",
+          "path_ns": 21.256,
+          "site": "SLICE_X51Y22",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 12,
+          "incr_ns": 0.876,
+          "kind": "net",
+          "name": "lane_result[1][3][7]",
+          "path_ns": 22.132,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[0][value][7]_i_17/O",
+          "path_ns": 22.256,
+          "site": "SLICE_X51Y27",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.469,
+          "kind": "net",
+          "name": "result_q[0][value][7]_i_17_n_0",
+          "path_ns": 22.725,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[0][value][31]_i_36/O",
+          "path_ns": 22.849,
+          "site": "SLICE_X52Y29",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.613,
+          "kind": "net",
+          "name": "result_q[0][value][31]_i_36_n_0",
+          "path_ns": 23.462,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[0][value][31]_i_13/O",
+          "path_ns": 23.586,
+          "site": "SLICE_X55Y29",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 11,
+          "incr_ns": 0.702,
+          "kind": "net",
+          "name": "result_q[0][value][31]_i_13_n_0",
+          "path_ns": 24.288,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[0][value][26]_i_4/O",
+          "path_ns": 24.412,
+          "site": "SLICE_X55Y27",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 1.081,
+          "kind": "net",
+          "name": "result_q[0][value][26]_i_4_n_0",
+          "path_ns": 25.493,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[2][value][26]_i_1/O",
+          "path_ns": 25.617,
+          "site": "SLICE_X63Y25",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_next[2][value][26]",
+          "path_ns": 25.617,
+          "state": "routed"
+        }
+      ],
+      "level_mix": "CARRY4=11 LUT2=1 LUT4=1 LUT5=3 LUT6=17",
+      "logic_levels": 33,
+      "logic_ns": 8.152,
+      "requirement_ns": 10.0,
+      "route_ns": 16.492,
+      "slack_ns": -14.696,
+      "source": "result_count_reg[0]/C"
+    },
+    {
+      "data_path_ns": 24.574,
+      "destination": "result_q_reg[0][value][25]/D",
+      "hops": [
+        {
+          "arc": "Prop_fdre_C_Q",
+          "incr_ns": 0.518,
+          "kind": "cell",
+          "name": "result_count_reg[0]/Q",
+          "path_ns": 1.491,
+          "site": "SLICE_X56Y9",
+          "type": "FDRE"
+        },
+        {
+          "fanout": 88,
+          "incr_ns": 0.721,
+          "kind": "net",
+          "name": "p_1_in[0]",
+          "path_ns": 2.212,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_13__4/O",
+          "path_ns": 2.336,
+          "site": "SLICE_X56Y9",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 9,
+          "incr_ns": 0.501,
+          "kind": "net",
+          "name": "arithmetic_sum_i_13__4_n_0",
+          "path_ns": 2.837,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_65__3/O",
+          "path_ns": 2.961,
+          "site": "SLICE_X55Y10",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 5,
+          "incr_ns": 0.637,
+          "kind": "net",
+          "name": "arithmetic_sum_i_65__3_n_0",
+          "path_ns": 3.597,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "in_ready[1]_INST_0_i_57/O",
+          "path_ns": 3.721,
+          "site": "SLICE_X56Y10",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.736,
+          "kind": "net",
+          "name": "in_ready[1]_INST_0_i_57_n_0",
+          "path_ns": 4.457,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "in_ready[1]_INST_0_i_40/O",
+          "path_ns": 4.581,
+          "site": "SLICE_X55Y9",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 8,
+          "incr_ns": 0.822,
+          "kind": "net",
+          "name": "in_ready[1]_INST_0_i_40_n_0",
+          "path_ns": 5.403,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_33/O",
+          "path_ns": 5.527,
+          "site": "SLICE_X55Y12",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.846,
+          "kind": "net",
+          "name": "used_slices[3]_i_33_n_0",
+          "path_ns": 6.373,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_21/O",
+          "path_ns": 6.497,
+          "site": "SLICE_X52Y12",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 5,
+          "incr_ns": 0.91,
+          "kind": "net",
+          "name": "used_slices[3]_i_21_n_0",
+          "path_ns": 7.408,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_8/O",
+          "path_ns": 7.532,
+          "site": "SLICE_X49Y14",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 9,
+          "incr_ns": 0.857,
+          "kind": "net",
+          "name": "used_slices[3]_i_8_n_0",
+          "path_ns": 8.388,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_28/O",
+          "path_ns": 8.512,
+          "site": "SLICE_X49Y15",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.299,
+          "kind": "net",
+          "name": "used_slices[3]_i_28_n_0",
+          "path_ns": 8.811,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I3_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_23/O",
+          "path_ns": 8.935,
+          "site": "SLICE_X49Y15",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.535,
+          "kind": "net",
+          "name": "used_slices[3]_i_23_n_0",
+          "path_ns": 9.47,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut2_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_17__1/O",
+          "path_ns": 9.594,
+          "site": "SLICE_X45Y15",
+          "type": "LUT2"
+        },
+        {
+          "fanout": 74,
+          "incr_ns": 0.747,
+          "kind": "net",
+          "name": "starts[3][1]",
+          "path_ns": 10.341,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I2_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_52__1/O",
+          "path_ns": 10.465,
+          "site": "SLICE_X44Y16",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 19,
+          "incr_ns": 0.678,
+          "kind": "net",
+          "name": "arithmetic_sum_i_52__1_n_0",
+          "path_ns": 11.144,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_81/O",
+          "path_ns": 11.268,
+          "site": "SLICE_X42Y13",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.743,
+          "kind": "net",
+          "name": "lane_b[1][0][0]",
+          "path_ns": 12.01,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut4_I3_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_67__2/O",
+          "path_ns": 12.134,
+          "site": "SLICE_X39Y15",
+          "type": "LUT4"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.336,
+          "kind": "net",
+          "name": "gen_lane[1].gen_packed.alu/p_0_in[0]",
+          "path_ns": 12.471,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_42_n_0",
+          "path_ns": 13.051,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_22_n_0",
+          "path_ns": 13.165,
+          "state": "routed"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.655,
+          "kind": "net",
+          "name": "arithmetic_sum_i_5_n_3",
+          "path_ns": 14.09,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.373,
+          "kind": "cell",
+          "name": "gen_slice[1].alu/arithmetic_sum__0/O",
+          "path_ns": 14.463,
+          "site": "SLICE_X39Y17",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.415,
+          "kind": "net",
+          "name": "gen_slice[1].alu/arithmetic_sum__0_n_0",
+          "path_ns": 14.879,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_17_n_0",
+          "path_ns": 15.516,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_16__0_n_0",
+          "path_ns": 15.633,
+          "state": "routed"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.347,
+          "kind": "net",
+          "name": "arithmetic_sum_i_5__0_n_3",
+          "path_ns": 16.234,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.367,
+          "kind": "cell",
+          "name": "gen_slice[2].alu/arithmetic_sum__0/O",
+          "path_ns": 16.601,
+          "site": "SLICE_X40Y19",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.403,
+          "kind": "net",
+          "name": "gen_slice[2].alu/arithmetic_sum__0_n_0",
+          "path_ns": 17.004,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_17__0_n_0",
+          "path_ns": 17.66,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_16__1_n_0",
+          "path_ns": 17.774,
+          "state": "routed"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.483,
+          "kind": "net",
+          "name": "arithmetic_sum_i_5__1_n_3",
+          "path_ns": 18.528,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.373,
+          "kind": "cell",
+          "name": "gen_slice[3].alu/arithmetic_sum__0/O",
+          "path_ns": 18.901,
+          "site": "SLICE_X45Y20",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.62,
+          "kind": "net",
+          "name": "gen_slice[3].alu/arithmetic_sum__0_n_0",
+          "path_ns": 19.521,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_q_reg[0][value][27]_i_25_n_0",
+          "path_ns": 20.177,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.46,
+          "kind": "net",
+          "name": "result_q_reg[0][value][31]_i_64_n_4",
+          "path_ns": 20.95,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.306,
+          "kind": "cell",
+          "name": "result_q[0][value][31]_i_39/O",
+          "path_ns": 21.256,
+          "site": "SLICE_X51Y22",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 12,
+          "incr_ns": 0.876,
+          "kind": "net",
+          "name": "lane_result[1][3][7]",
+          "path_ns": 22.132,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[0][value][7]_i_17/O",
+          "path_ns": 22.256,
+          "site": "SLICE_X51Y27",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.469,
+          "kind": "net",
+          "name": "result_q[0][value][7]_i_17_n_0",
+          "path_ns": 22.725,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[0][value][31]_i_36/O",
+          "path_ns": 22.849,
+          "site": "SLICE_X52Y29",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.613,
+          "kind": "net",
+          "name": "result_q[0][value][31]_i_36_n_0",
+          "path_ns": 23.462,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[0][value][31]_i_13/O",
+          "path_ns": 23.586,
+          "site": "SLICE_X55Y29",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 11,
+          "incr_ns": 0.887,
+          "kind": "net",
+          "name": "result_q[0][value][31]_i_13_n_0",
+          "path_ns": 24.473,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I2_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[0][value][25]_i_3/O",
+          "path_ns": 24.597,
+          "site": "SLICE_X59Y27",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.826,
+          "kind": "net",
+          "name": "result_q[0][value][25]_i_3_n_0",
+          "path_ns": 25.423,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[0][value][25]_i_1/O",
+          "path_ns": 25.547,
+          "site": "SLICE_X61Y27",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_next[0][value][25]",
+          "path_ns": 25.547,
+          "state": "routed"
+        }
+      ],
+      "level_mix": "CARRY4=11 LUT2=1 LUT4=1 LUT5=3 LUT6=17",
+      "logic_levels": 33,
+      "logic_ns": 8.152,
+      "requirement_ns": 10.0,
+      "route_ns": 16.422,
+      "slack_ns": -14.629,
+      "source": "result_count_reg[0]/C"
+    },
+    {
+      "data_path_ns": 24.608,
+      "destination": "result_q_reg[0][value][26]/D",
+      "hops": [
+        {
+          "arc": "Prop_fdre_C_Q",
+          "incr_ns": 0.518,
+          "kind": "cell",
+          "name": "result_count_reg[0]/Q",
+          "path_ns": 1.491,
+          "site": "SLICE_X56Y9",
+          "type": "FDRE"
+        },
+        {
+          "fanout": 88,
+          "incr_ns": 0.721,
+          "kind": "net",
+          "name": "p_1_in[0]",
+          "path_ns": 2.212,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_13__4/O",
+          "path_ns": 2.336,
+          "site": "SLICE_X56Y9",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 9,
+          "incr_ns": 0.501,
+          "kind": "net",
+          "name": "arithmetic_sum_i_13__4_n_0",
+          "path_ns": 2.837,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_65__3/O",
+          "path_ns": 2.961,
+          "site": "SLICE_X55Y10",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 5,
+          "incr_ns": 0.637,
+          "kind": "net",
+          "name": "arithmetic_sum_i_65__3_n_0",
+          "path_ns": 3.597,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "in_ready[1]_INST_0_i_57/O",
+          "path_ns": 3.721,
+          "site": "SLICE_X56Y10",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.736,
+          "kind": "net",
+          "name": "in_ready[1]_INST_0_i_57_n_0",
+          "path_ns": 4.457,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "in_ready[1]_INST_0_i_40/O",
+          "path_ns": 4.581,
+          "site": "SLICE_X55Y9",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 8,
+          "incr_ns": 0.822,
+          "kind": "net",
+          "name": "in_ready[1]_INST_0_i_40_n_0",
+          "path_ns": 5.403,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_33/O",
+          "path_ns": 5.527,
+          "site": "SLICE_X55Y12",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.846,
+          "kind": "net",
+          "name": "used_slices[3]_i_33_n_0",
+          "path_ns": 6.373,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_21/O",
+          "path_ns": 6.497,
+          "site": "SLICE_X52Y12",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 5,
+          "incr_ns": 0.91,
+          "kind": "net",
+          "name": "used_slices[3]_i_21_n_0",
+          "path_ns": 7.408,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_8/O",
+          "path_ns": 7.532,
+          "site": "SLICE_X49Y14",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 9,
+          "incr_ns": 0.857,
+          "kind": "net",
+          "name": "used_slices[3]_i_8_n_0",
+          "path_ns": 8.388,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_28/O",
+          "path_ns": 8.512,
+          "site": "SLICE_X49Y15",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.299,
+          "kind": "net",
+          "name": "used_slices[3]_i_28_n_0",
+          "path_ns": 8.811,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I3_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_23/O",
+          "path_ns": 8.935,
+          "site": "SLICE_X49Y15",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.535,
+          "kind": "net",
+          "name": "used_slices[3]_i_23_n_0",
+          "path_ns": 9.47,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut2_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_17__1/O",
+          "path_ns": 9.594,
+          "site": "SLICE_X45Y15",
+          "type": "LUT2"
+        },
+        {
+          "fanout": 74,
+          "incr_ns": 0.747,
+          "kind": "net",
+          "name": "starts[3][1]",
+          "path_ns": 10.341,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I2_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_52__1/O",
+          "path_ns": 10.465,
+          "site": "SLICE_X44Y16",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 19,
+          "incr_ns": 0.678,
+          "kind": "net",
+          "name": "arithmetic_sum_i_52__1_n_0",
+          "path_ns": 11.144,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_81/O",
+          "path_ns": 11.268,
+          "site": "SLICE_X42Y13",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.743,
+          "kind": "net",
+          "name": "lane_b[1][0][0]",
+          "path_ns": 12.01,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut4_I3_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_67__2/O",
+          "path_ns": 12.134,
+          "site": "SLICE_X39Y15",
+          "type": "LUT4"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.336,
+          "kind": "net",
+          "name": "gen_lane[1].gen_packed.alu/p_0_in[0]",
+          "path_ns": 12.471,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_42_n_0",
+          "path_ns": 13.051,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_22_n_0",
+          "path_ns": 13.165,
+          "state": "routed"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.655,
+          "kind": "net",
+          "name": "arithmetic_sum_i_5_n_3",
+          "path_ns": 14.09,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.373,
+          "kind": "cell",
+          "name": "gen_slice[1].alu/arithmetic_sum__0/O",
+          "path_ns": 14.463,
+          "site": "SLICE_X39Y17",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.415,
+          "kind": "net",
+          "name": "gen_slice[1].alu/arithmetic_sum__0_n_0",
+          "path_ns": 14.879,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_17_n_0",
+          "path_ns": 15.516,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_16__0_n_0",
+          "path_ns": 15.633,
+          "state": "routed"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.347,
+          "kind": "net",
+          "name": "arithmetic_sum_i_5__0_n_3",
+          "path_ns": 16.234,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.367,
+          "kind": "cell",
+          "name": "gen_slice[2].alu/arithmetic_sum__0/O",
+          "path_ns": 16.601,
+          "site": "SLICE_X40Y19",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.403,
+          "kind": "net",
+          "name": "gen_slice[2].alu/arithmetic_sum__0_n_0",
+          "path_ns": 17.004,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_17__0_n_0",
+          "path_ns": 17.66,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_16__1_n_0",
+          "path_ns": 17.774,
+          "state": "routed"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.483,
+          "kind": "net",
+          "name": "arithmetic_sum_i_5__1_n_3",
+          "path_ns": 18.528,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.373,
+          "kind": "cell",
+          "name": "gen_slice[3].alu/arithmetic_sum__0/O",
+          "path_ns": 18.901,
+          "site": "SLICE_X45Y20",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.62,
+          "kind": "net",
+          "name": "gen_slice[3].alu/arithmetic_sum__0_n_0",
+          "path_ns": 19.521,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_q_reg[0][value][27]_i_25_n_0",
+          "path_ns": 20.177,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.46,
+          "kind": "net",
+          "name": "result_q_reg[0][value][31]_i_64_n_4",
+          "path_ns": 20.95,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.306,
+          "kind": "cell",
+          "name": "result_q[0][value][31]_i_39/O",
+          "path_ns": 21.256,
+          "site": "SLICE_X51Y22",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 12,
+          "incr_ns": 0.876,
+          "kind": "net",
+          "name": "lane_result[1][3][7]",
+          "path_ns": 22.132,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[0][value][7]_i_17/O",
+          "path_ns": 22.256,
+          "site": "SLICE_X51Y27",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.469,
+          "kind": "net",
+          "name": "result_q[0][value][7]_i_17_n_0",
+          "path_ns": 22.725,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[0][value][31]_i_36/O",
+          "path_ns": 22.849,
+          "site": "SLICE_X52Y29",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.613,
+          "kind": "net",
+          "name": "result_q[0][value][31]_i_36_n_0",
+          "path_ns": 23.462,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[0][value][31]_i_13/O",
+          "path_ns": 23.586,
+          "site": "SLICE_X55Y29",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 11,
+          "incr_ns": 0.702,
+          "kind": "net",
+          "name": "result_q[0][value][31]_i_13_n_0",
+          "path_ns": 24.288,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[0][value][26]_i_4/O",
+          "path_ns": 24.412,
+          "site": "SLICE_X55Y27",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 1.046,
+          "kind": "net",
+          "name": "result_q[0][value][26]_i_4_n_0",
+          "path_ns": 25.457,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I2_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[0][value][26]_i_1/O",
+          "path_ns": 25.581,
+          "site": "SLICE_X64Y25",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_next[0][value][26]",
+          "path_ns": 25.581,
+          "state": "routed"
+        }
+      ],
+      "level_mix": "CARRY4=11 LUT2=1 LUT4=1 LUT5=3 LUT6=17",
+      "logic_levels": 33,
+      "logic_ns": 8.152,
+      "requirement_ns": 10.0,
+      "route_ns": 16.456,
+      "slack_ns": -14.615,
+      "source": "result_count_reg[0]/C"
+    },
+    {
+      "data_path_ns": 24.517,
+      "destination": "result_q_reg[3][value][24]/D",
+      "hops": [
+        {
+          "arc": "Prop_fdre_C_Q",
+          "incr_ns": 0.518,
+          "kind": "cell",
+          "name": "result_count_reg[0]/Q",
+          "path_ns": 1.491,
+          "site": "SLICE_X56Y9",
+          "type": "FDRE"
+        },
+        {
+          "fanout": 88,
+          "incr_ns": 0.721,
+          "kind": "net",
+          "name": "p_1_in[0]",
+          "path_ns": 2.212,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_13__4/O",
+          "path_ns": 2.336,
+          "site": "SLICE_X56Y9",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 9,
+          "incr_ns": 0.501,
+          "kind": "net",
+          "name": "arithmetic_sum_i_13__4_n_0",
+          "path_ns": 2.837,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_65__3/O",
+          "path_ns": 2.961,
+          "site": "SLICE_X55Y10",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 5,
+          "incr_ns": 0.637,
+          "kind": "net",
+          "name": "arithmetic_sum_i_65__3_n_0",
+          "path_ns": 3.597,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "in_ready[1]_INST_0_i_57/O",
+          "path_ns": 3.721,
+          "site": "SLICE_X56Y10",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.736,
+          "kind": "net",
+          "name": "in_ready[1]_INST_0_i_57_n_0",
+          "path_ns": 4.457,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "in_ready[1]_INST_0_i_40/O",
+          "path_ns": 4.581,
+          "site": "SLICE_X55Y9",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 8,
+          "incr_ns": 0.822,
+          "kind": "net",
+          "name": "in_ready[1]_INST_0_i_40_n_0",
+          "path_ns": 5.403,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_33/O",
+          "path_ns": 5.527,
+          "site": "SLICE_X55Y12",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.846,
+          "kind": "net",
+          "name": "used_slices[3]_i_33_n_0",
+          "path_ns": 6.373,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_21/O",
+          "path_ns": 6.497,
+          "site": "SLICE_X52Y12",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 5,
+          "incr_ns": 0.91,
+          "kind": "net",
+          "name": "used_slices[3]_i_21_n_0",
+          "path_ns": 7.408,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_8/O",
+          "path_ns": 7.532,
+          "site": "SLICE_X49Y14",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 9,
+          "incr_ns": 0.857,
+          "kind": "net",
+          "name": "used_slices[3]_i_8_n_0",
+          "path_ns": 8.388,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_28/O",
+          "path_ns": 8.512,
+          "site": "SLICE_X49Y15",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.299,
+          "kind": "net",
+          "name": "used_slices[3]_i_28_n_0",
+          "path_ns": 8.811,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I3_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_23/O",
+          "path_ns": 8.935,
+          "site": "SLICE_X49Y15",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.535,
+          "kind": "net",
+          "name": "used_slices[3]_i_23_n_0",
+          "path_ns": 9.47,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut2_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_17__1/O",
+          "path_ns": 9.594,
+          "site": "SLICE_X45Y15",
+          "type": "LUT2"
+        },
+        {
+          "fanout": 74,
+          "incr_ns": 0.747,
+          "kind": "net",
+          "name": "starts[3][1]",
+          "path_ns": 10.341,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I2_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_52__1/O",
+          "path_ns": 10.465,
+          "site": "SLICE_X44Y16",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 19,
+          "incr_ns": 0.678,
+          "kind": "net",
+          "name": "arithmetic_sum_i_52__1_n_0",
+          "path_ns": 11.144,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_81/O",
+          "path_ns": 11.268,
+          "site": "SLICE_X42Y13",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.743,
+          "kind": "net",
+          "name": "lane_b[1][0][0]",
+          "path_ns": 12.01,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut4_I3_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_67__2/O",
+          "path_ns": 12.134,
+          "site": "SLICE_X39Y15",
+          "type": "LUT4"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.336,
+          "kind": "net",
+          "name": "gen_lane[1].gen_packed.alu/p_0_in[0]",
+          "path_ns": 12.471,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_42_n_0",
+          "path_ns": 13.051,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_22_n_0",
+          "path_ns": 13.165,
+          "state": "routed"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.655,
+          "kind": "net",
+          "name": "arithmetic_sum_i_5_n_3",
+          "path_ns": 14.09,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.373,
+          "kind": "cell",
+          "name": "gen_slice[1].alu/arithmetic_sum__0/O",
+          "path_ns": 14.463,
+          "site": "SLICE_X39Y17",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.415,
+          "kind": "net",
+          "name": "gen_slice[1].alu/arithmetic_sum__0_n_0",
+          "path_ns": 14.879,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_17_n_0",
+          "path_ns": 15.516,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_16__0_n_0",
+          "path_ns": 15.633,
+          "state": "routed"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.347,
+          "kind": "net",
+          "name": "arithmetic_sum_i_5__0_n_3",
+          "path_ns": 16.234,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.367,
+          "kind": "cell",
+          "name": "gen_slice[2].alu/arithmetic_sum__0/O",
+          "path_ns": 16.601,
+          "site": "SLICE_X40Y19",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.403,
+          "kind": "net",
+          "name": "gen_slice[2].alu/arithmetic_sum__0_n_0",
+          "path_ns": 17.004,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_17__0_n_0",
+          "path_ns": 17.66,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_16__1_n_0",
+          "path_ns": 17.774,
+          "state": "routed"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.483,
+          "kind": "net",
+          "name": "arithmetic_sum_i_5__1_n_3",
+          "path_ns": 18.528,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.373,
+          "kind": "cell",
+          "name": "gen_slice[3].alu/arithmetic_sum__0/O",
+          "path_ns": 18.901,
+          "site": "SLICE_X45Y20",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.62,
+          "kind": "net",
+          "name": "gen_slice[3].alu/arithmetic_sum__0_n_0",
+          "path_ns": 19.521,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_q_reg[0][value][27]_i_25_n_0",
+          "path_ns": 20.177,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_q_reg[0][value][31]_i_64_n_0",
+          "path_ns": 20.291,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.474,
+          "kind": "net",
+          "name": "result_q_reg[0][value][31]_i_114_n_3",
+          "path_ns": 21.036,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut2_I1_O",
+          "incr_ns": 0.373,
+          "kind": "cell",
+          "name": "result_q[0][value][31]_i_88/O",
+          "path_ns": 21.409,
+          "site": "SLICE_X49Y27",
+          "type": "LUT2"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.686,
+          "kind": "net",
+          "name": "lane_carry[1]__0[3]",
+          "path_ns": 22.095,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[0][value][31]_i_75/O",
+          "path_ns": 22.219,
+          "site": "SLICE_X46Y25",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.172,
+          "kind": "net",
+          "name": "result_q[0][value][31]_i_75_n_0",
+          "path_ns": 22.39,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I3_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[0][value][31]_i_50/O",
+          "path_ns": 22.514,
+          "site": "SLICE_X46Y25",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 14,
+          "incr_ns": 1.275,
+          "kind": "net",
+          "name": "result_q[0][value][31]_i_50_n_0",
+          "path_ns": 23.79,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[0][value][24]_i_6/O",
+          "path_ns": 23.914,
+          "site": "SLICE_X54Y26",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.444,
+          "kind": "net",
+          "name": "result_q[0][value][24]_i_6_n_0",
+          "path_ns": 24.357,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[3][value][24]_i_2/O",
+          "path_ns": 24.481,
+          "site": "SLICE_X55Y25",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.884,
+          "kind": "net",
+          "name": "result_q[3][value][24]_i_2_n_0",
+          "path_ns": 25.366,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[3][value][24]_i_1/O",
+          "path_ns": 25.49,
+          "site": "SLICE_X55Y22",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_next[3][value][24]",
+          "path_ns": 25.49,
+          "state": "routed"
+        }
+      ],
+      "level_mix": "CARRY4=12 LUT2=2 LUT4=1 LUT5=3 LUT6=16",
+      "logic_levels": 34,
+      "logic_ns": 8.291,
+      "requirement_ns": 10.0,
+      "route_ns": 16.226,
+      "slack_ns": -14.572,
+      "source": "result_count_reg[0]/C"
+    },
+    {
+      "data_path_ns": 24.543,
+      "destination": "result_q_reg[1][value][17]/D",
+      "hops": [
+        {
+          "arc": "Prop_fdre_C_Q",
+          "incr_ns": 0.518,
+          "kind": "cell",
+          "name": "result_count_reg[0]/Q",
+          "path_ns": 1.491,
+          "site": "SLICE_X56Y9",
+          "type": "FDRE"
+        },
+        {
+          "fanout": 88,
+          "incr_ns": 0.721,
+          "kind": "net",
+          "name": "p_1_in[0]",
+          "path_ns": 2.212,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_13__4/O",
+          "path_ns": 2.336,
+          "site": "SLICE_X56Y9",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 9,
+          "incr_ns": 0.501,
+          "kind": "net",
+          "name": "arithmetic_sum_i_13__4_n_0",
+          "path_ns": 2.837,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_65__3/O",
+          "path_ns": 2.961,
+          "site": "SLICE_X55Y10",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 5,
+          "incr_ns": 0.637,
+          "kind": "net",
+          "name": "arithmetic_sum_i_65__3_n_0",
+          "path_ns": 3.597,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "in_ready[1]_INST_0_i_57/O",
+          "path_ns": 3.721,
+          "site": "SLICE_X56Y10",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.736,
+          "kind": "net",
+          "name": "in_ready[1]_INST_0_i_57_n_0",
+          "path_ns": 4.457,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "in_ready[1]_INST_0_i_40/O",
+          "path_ns": 4.581,
+          "site": "SLICE_X55Y9",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 8,
+          "incr_ns": 0.822,
+          "kind": "net",
+          "name": "in_ready[1]_INST_0_i_40_n_0",
+          "path_ns": 5.403,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_33/O",
+          "path_ns": 5.527,
+          "site": "SLICE_X55Y12",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.846,
+          "kind": "net",
+          "name": "used_slices[3]_i_33_n_0",
+          "path_ns": 6.373,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_21/O",
+          "path_ns": 6.497,
+          "site": "SLICE_X52Y12",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 5,
+          "incr_ns": 0.91,
+          "kind": "net",
+          "name": "used_slices[3]_i_21_n_0",
+          "path_ns": 7.408,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_8/O",
+          "path_ns": 7.532,
+          "site": "SLICE_X49Y14",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 9,
+          "incr_ns": 0.857,
+          "kind": "net",
+          "name": "used_slices[3]_i_8_n_0",
+          "path_ns": 8.388,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_28/O",
+          "path_ns": 8.512,
+          "site": "SLICE_X49Y15",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.299,
+          "kind": "net",
+          "name": "used_slices[3]_i_28_n_0",
+          "path_ns": 8.811,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I3_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_23/O",
+          "path_ns": 8.935,
+          "site": "SLICE_X49Y15",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.535,
+          "kind": "net",
+          "name": "used_slices[3]_i_23_n_0",
+          "path_ns": 9.47,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut2_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_17__1/O",
+          "path_ns": 9.594,
+          "site": "SLICE_X45Y15",
+          "type": "LUT2"
+        },
+        {
+          "fanout": 74,
+          "incr_ns": 0.747,
+          "kind": "net",
+          "name": "starts[3][1]",
+          "path_ns": 10.341,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I2_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_52__1/O",
+          "path_ns": 10.465,
+          "site": "SLICE_X44Y16",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 19,
+          "incr_ns": 0.678,
+          "kind": "net",
+          "name": "arithmetic_sum_i_52__1_n_0",
+          "path_ns": 11.144,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_81/O",
+          "path_ns": 11.268,
+          "site": "SLICE_X42Y13",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.743,
+          "kind": "net",
+          "name": "lane_b[1][0][0]",
+          "path_ns": 12.01,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut4_I3_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_67__2/O",
+          "path_ns": 12.134,
+          "site": "SLICE_X39Y15",
+          "type": "LUT4"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.336,
+          "kind": "net",
+          "name": "gen_lane[1].gen_packed.alu/p_0_in[0]",
+          "path_ns": 12.471,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_42_n_0",
+          "path_ns": 13.051,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_22_n_0",
+          "path_ns": 13.165,
+          "state": "routed"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.655,
+          "kind": "net",
+          "name": "arithmetic_sum_i_5_n_3",
+          "path_ns": 14.09,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.373,
+          "kind": "cell",
+          "name": "gen_slice[1].alu/arithmetic_sum__0/O",
+          "path_ns": 14.463,
+          "site": "SLICE_X39Y17",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.415,
+          "kind": "net",
+          "name": "gen_slice[1].alu/arithmetic_sum__0_n_0",
+          "path_ns": 14.879,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_17_n_0",
+          "path_ns": 15.516,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_16__0_n_0",
+          "path_ns": 15.633,
+          "state": "routed"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.347,
+          "kind": "net",
+          "name": "arithmetic_sum_i_5__0_n_3",
+          "path_ns": 16.234,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.367,
+          "kind": "cell",
+          "name": "gen_slice[2].alu/arithmetic_sum__0/O",
+          "path_ns": 16.601,
+          "site": "SLICE_X40Y19",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.403,
+          "kind": "net",
+          "name": "gen_slice[2].alu/arithmetic_sum__0_n_0",
+          "path_ns": 17.004,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_17__0_n_0",
+          "path_ns": 17.66,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_16__1_n_0",
+          "path_ns": 17.774,
+          "state": "routed"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.483,
+          "kind": "net",
+          "name": "arithmetic_sum_i_5__1_n_3",
+          "path_ns": 18.528,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.373,
+          "kind": "cell",
+          "name": "gen_slice[3].alu/arithmetic_sum__0/O",
+          "path_ns": 18.901,
+          "site": "SLICE_X45Y20",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.62,
+          "kind": "net",
+          "name": "gen_slice[3].alu/arithmetic_sum__0_n_0",
+          "path_ns": 19.521,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_q_reg[0][value][27]_i_25_n_0",
+          "path_ns": 20.177,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.46,
+          "kind": "net",
+          "name": "result_q_reg[0][value][31]_i_64_n_4",
+          "path_ns": 20.95,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.306,
+          "kind": "cell",
+          "name": "result_q[0][value][31]_i_39/O",
+          "path_ns": 21.256,
+          "site": "SLICE_X51Y22",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 12,
+          "incr_ns": 0.668,
+          "kind": "net",
+          "name": "lane_result[1][3][7]",
+          "path_ns": 21.923,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[0][value][7]_i_12/O",
+          "path_ns": 22.047,
+          "site": "SLICE_X51Y26",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.491,
+          "kind": "net",
+          "name": "result_q[0][value][7]_i_12_n_0",
+          "path_ns": 22.539,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[0][value][7]_i_7/O",
+          "path_ns": 22.663,
+          "site": "SLICE_X51Y27",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 9,
+          "incr_ns": 1.018,
+          "kind": "net",
+          "name": "result_q[0][value][7]_i_7_n_0",
+          "path_ns": 23.681,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[0][value][22]_i_13/O",
+          "path_ns": 23.805,
+          "site": "SLICE_X54Y33",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 28,
+          "incr_ns": 0.605,
+          "kind": "net",
+          "name": "result_q[0][value][22]_i_13_n_0",
+          "path_ns": 24.41,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I2_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[1][value][17]_i_2/O",
+          "path_ns": 24.534,
+          "site": "SLICE_X55Y36",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.858,
+          "kind": "net",
+          "name": "result_q[1][value][17]_i_2_n_0",
+          "path_ns": 25.392,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[1][value][17]_i_1/O",
+          "path_ns": 25.516,
+          "site": "SLICE_X54Y35",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_next[1][value][17]",
+          "path_ns": 25.516,
+          "state": "routed"
+        }
+      ],
+      "level_mix": "CARRY4=11 LUT2=1 LUT4=1 LUT5=4 LUT6=16",
+      "logic_levels": 33,
+      "logic_ns": 8.152,
+      "requirement_ns": 10.0,
+      "route_ns": 16.391,
+      "slack_ns": -14.546,
+      "source": "result_count_reg[0]/C"
+    },
+    {
+      "data_path_ns": 24.475,
+      "destination": "result_q_reg[1][value][24]/D",
+      "hops": [
+        {
+          "arc": "Prop_fdre_C_Q",
+          "incr_ns": 0.518,
+          "kind": "cell",
+          "name": "result_count_reg[0]/Q",
+          "path_ns": 1.491,
+          "site": "SLICE_X56Y9",
+          "type": "FDRE"
+        },
+        {
+          "fanout": 88,
+          "incr_ns": 0.721,
+          "kind": "net",
+          "name": "p_1_in[0]",
+          "path_ns": 2.212,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_13__4/O",
+          "path_ns": 2.336,
+          "site": "SLICE_X56Y9",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 9,
+          "incr_ns": 0.501,
+          "kind": "net",
+          "name": "arithmetic_sum_i_13__4_n_0",
+          "path_ns": 2.837,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_65__3/O",
+          "path_ns": 2.961,
+          "site": "SLICE_X55Y10",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 5,
+          "incr_ns": 0.637,
+          "kind": "net",
+          "name": "arithmetic_sum_i_65__3_n_0",
+          "path_ns": 3.597,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "in_ready[1]_INST_0_i_57/O",
+          "path_ns": 3.721,
+          "site": "SLICE_X56Y10",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.736,
+          "kind": "net",
+          "name": "in_ready[1]_INST_0_i_57_n_0",
+          "path_ns": 4.457,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "in_ready[1]_INST_0_i_40/O",
+          "path_ns": 4.581,
+          "site": "SLICE_X55Y9",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 8,
+          "incr_ns": 0.822,
+          "kind": "net",
+          "name": "in_ready[1]_INST_0_i_40_n_0",
+          "path_ns": 5.403,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_33/O",
+          "path_ns": 5.527,
+          "site": "SLICE_X55Y12",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.846,
+          "kind": "net",
+          "name": "used_slices[3]_i_33_n_0",
+          "path_ns": 6.373,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_21/O",
+          "path_ns": 6.497,
+          "site": "SLICE_X52Y12",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 5,
+          "incr_ns": 0.91,
+          "kind": "net",
+          "name": "used_slices[3]_i_21_n_0",
+          "path_ns": 7.408,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_8/O",
+          "path_ns": 7.532,
+          "site": "SLICE_X49Y14",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 9,
+          "incr_ns": 0.857,
+          "kind": "net",
+          "name": "used_slices[3]_i_8_n_0",
+          "path_ns": 8.388,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_28/O",
+          "path_ns": 8.512,
+          "site": "SLICE_X49Y15",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.299,
+          "kind": "net",
+          "name": "used_slices[3]_i_28_n_0",
+          "path_ns": 8.811,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I3_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_23/O",
+          "path_ns": 8.935,
+          "site": "SLICE_X49Y15",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.535,
+          "kind": "net",
+          "name": "used_slices[3]_i_23_n_0",
+          "path_ns": 9.47,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut2_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_17__1/O",
+          "path_ns": 9.594,
+          "site": "SLICE_X45Y15",
+          "type": "LUT2"
+        },
+        {
+          "fanout": 74,
+          "incr_ns": 0.747,
+          "kind": "net",
+          "name": "starts[3][1]",
+          "path_ns": 10.341,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I2_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_52__1/O",
+          "path_ns": 10.465,
+          "site": "SLICE_X44Y16",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 19,
+          "incr_ns": 0.678,
+          "kind": "net",
+          "name": "arithmetic_sum_i_52__1_n_0",
+          "path_ns": 11.144,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_81/O",
+          "path_ns": 11.268,
+          "site": "SLICE_X42Y13",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.743,
+          "kind": "net",
+          "name": "lane_b[1][0][0]",
+          "path_ns": 12.01,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut4_I3_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_67__2/O",
+          "path_ns": 12.134,
+          "site": "SLICE_X39Y15",
+          "type": "LUT4"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.336,
+          "kind": "net",
+          "name": "gen_lane[1].gen_packed.alu/p_0_in[0]",
+          "path_ns": 12.471,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_42_n_0",
+          "path_ns": 13.051,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_22_n_0",
+          "path_ns": 13.165,
+          "state": "routed"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.655,
+          "kind": "net",
+          "name": "arithmetic_sum_i_5_n_3",
+          "path_ns": 14.09,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.373,
+          "kind": "cell",
+          "name": "gen_slice[1].alu/arithmetic_sum__0/O",
+          "path_ns": 14.463,
+          "site": "SLICE_X39Y17",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.415,
+          "kind": "net",
+          "name": "gen_slice[1].alu/arithmetic_sum__0_n_0",
+          "path_ns": 14.879,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_17_n_0",
+          "path_ns": 15.516,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_16__0_n_0",
+          "path_ns": 15.633,
+          "state": "routed"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.347,
+          "kind": "net",
+          "name": "arithmetic_sum_i_5__0_n_3",
+          "path_ns": 16.234,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.367,
+          "kind": "cell",
+          "name": "gen_slice[2].alu/arithmetic_sum__0/O",
+          "path_ns": 16.601,
+          "site": "SLICE_X40Y19",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.403,
+          "kind": "net",
+          "name": "gen_slice[2].alu/arithmetic_sum__0_n_0",
+          "path_ns": 17.004,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_17__0_n_0",
+          "path_ns": 17.66,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_16__1_n_0",
+          "path_ns": 17.774,
+          "state": "routed"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.483,
+          "kind": "net",
+          "name": "arithmetic_sum_i_5__1_n_3",
+          "path_ns": 18.528,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.373,
+          "kind": "cell",
+          "name": "gen_slice[3].alu/arithmetic_sum__0/O",
+          "path_ns": 18.901,
+          "site": "SLICE_X45Y20",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.62,
+          "kind": "net",
+          "name": "gen_slice[3].alu/arithmetic_sum__0_n_0",
+          "path_ns": 19.521,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_q_reg[0][value][27]_i_25_n_0",
+          "path_ns": 20.177,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_q_reg[0][value][31]_i_64_n_0",
+          "path_ns": 20.291,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.474,
+          "kind": "net",
+          "name": "result_q_reg[0][value][31]_i_114_n_3",
+          "path_ns": 21.036,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut2_I1_O",
+          "incr_ns": 0.373,
+          "kind": "cell",
+          "name": "result_q[0][value][31]_i_88/O",
+          "path_ns": 21.409,
+          "site": "SLICE_X49Y27",
+          "type": "LUT2"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.686,
+          "kind": "net",
+          "name": "lane_carry[1]__0[3]",
+          "path_ns": 22.095,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[0][value][31]_i_75/O",
+          "path_ns": 22.219,
+          "site": "SLICE_X46Y25",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.172,
+          "kind": "net",
+          "name": "result_q[0][value][31]_i_75_n_0",
+          "path_ns": 22.39,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I3_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[0][value][31]_i_50/O",
+          "path_ns": 22.514,
+          "site": "SLICE_X46Y25",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 14,
+          "incr_ns": 1.275,
+          "kind": "net",
+          "name": "result_q[0][value][31]_i_50_n_0",
+          "path_ns": 23.79,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[0][value][24]_i_6/O",
+          "path_ns": 23.914,
+          "site": "SLICE_X54Y26",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.643,
+          "kind": "net",
+          "name": "result_q[0][value][24]_i_6_n_0",
+          "path_ns": 24.557,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[1][value][24]_i_2/O",
+          "path_ns": 24.681,
+          "site": "SLICE_X55Y26",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.644,
+          "kind": "net",
+          "name": "result_q[1][value][24]_i_2_n_0",
+          "path_ns": 25.324,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[1][value][24]_i_1/O",
+          "path_ns": 25.448,
+          "site": "SLICE_X55Y24",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_next[1][value][24]",
+          "path_ns": 25.448,
+          "state": "routed"
+        }
+      ],
+      "level_mix": "CARRY4=12 LUT2=2 LUT4=1 LUT5=3 LUT6=16",
+      "logic_levels": 34,
+      "logic_ns": 8.291,
+      "requirement_ns": 10.0,
+      "route_ns": 16.184,
+      "slack_ns": -14.53,
+      "source": "result_count_reg[0]/C"
+    },
+    {
+      "data_path_ns": 24.525,
+      "destination": "result_q_reg[3][value][19]/D",
+      "hops": [
+        {
+          "arc": "Prop_fdre_C_Q",
+          "incr_ns": 0.518,
+          "kind": "cell",
+          "name": "result_count_reg[0]/Q",
+          "path_ns": 1.491,
+          "site": "SLICE_X56Y9",
+          "type": "FDRE"
+        },
+        {
+          "fanout": 88,
+          "incr_ns": 0.721,
+          "kind": "net",
+          "name": "p_1_in[0]",
+          "path_ns": 2.212,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_13__4/O",
+          "path_ns": 2.336,
+          "site": "SLICE_X56Y9",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 9,
+          "incr_ns": 0.501,
+          "kind": "net",
+          "name": "arithmetic_sum_i_13__4_n_0",
+          "path_ns": 2.837,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_65__3/O",
+          "path_ns": 2.961,
+          "site": "SLICE_X55Y10",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 5,
+          "incr_ns": 0.637,
+          "kind": "net",
+          "name": "arithmetic_sum_i_65__3_n_0",
+          "path_ns": 3.597,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "in_ready[1]_INST_0_i_57/O",
+          "path_ns": 3.721,
+          "site": "SLICE_X56Y10",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.736,
+          "kind": "net",
+          "name": "in_ready[1]_INST_0_i_57_n_0",
+          "path_ns": 4.457,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "in_ready[1]_INST_0_i_40/O",
+          "path_ns": 4.581,
+          "site": "SLICE_X55Y9",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 8,
+          "incr_ns": 0.822,
+          "kind": "net",
+          "name": "in_ready[1]_INST_0_i_40_n_0",
+          "path_ns": 5.403,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_33/O",
+          "path_ns": 5.527,
+          "site": "SLICE_X55Y12",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.846,
+          "kind": "net",
+          "name": "used_slices[3]_i_33_n_0",
+          "path_ns": 6.373,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_21/O",
+          "path_ns": 6.497,
+          "site": "SLICE_X52Y12",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 5,
+          "incr_ns": 0.91,
+          "kind": "net",
+          "name": "used_slices[3]_i_21_n_0",
+          "path_ns": 7.408,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_8/O",
+          "path_ns": 7.532,
+          "site": "SLICE_X49Y14",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 9,
+          "incr_ns": 0.857,
+          "kind": "net",
+          "name": "used_slices[3]_i_8_n_0",
+          "path_ns": 8.388,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_28/O",
+          "path_ns": 8.512,
+          "site": "SLICE_X49Y15",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.299,
+          "kind": "net",
+          "name": "used_slices[3]_i_28_n_0",
+          "path_ns": 8.811,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I3_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_23/O",
+          "path_ns": 8.935,
+          "site": "SLICE_X49Y15",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.535,
+          "kind": "net",
+          "name": "used_slices[3]_i_23_n_0",
+          "path_ns": 9.47,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut2_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_17__1/O",
+          "path_ns": 9.594,
+          "site": "SLICE_X45Y15",
+          "type": "LUT2"
+        },
+        {
+          "fanout": 74,
+          "incr_ns": 0.747,
+          "kind": "net",
+          "name": "starts[3][1]",
+          "path_ns": 10.341,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I2_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_52__1/O",
+          "path_ns": 10.465,
+          "site": "SLICE_X44Y16",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 19,
+          "incr_ns": 0.678,
+          "kind": "net",
+          "name": "arithmetic_sum_i_52__1_n_0",
+          "path_ns": 11.144,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_81/O",
+          "path_ns": 11.268,
+          "site": "SLICE_X42Y13",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.743,
+          "kind": "net",
+          "name": "lane_b[1][0][0]",
+          "path_ns": 12.01,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut4_I3_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_67__2/O",
+          "path_ns": 12.134,
+          "site": "SLICE_X39Y15",
+          "type": "LUT4"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.336,
+          "kind": "net",
+          "name": "gen_lane[1].gen_packed.alu/p_0_in[0]",
+          "path_ns": 12.471,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_42_n_0",
+          "path_ns": 13.051,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_22_n_0",
+          "path_ns": 13.165,
+          "state": "routed"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.655,
+          "kind": "net",
+          "name": "arithmetic_sum_i_5_n_3",
+          "path_ns": 14.09,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.373,
+          "kind": "cell",
+          "name": "gen_slice[1].alu/arithmetic_sum__0/O",
+          "path_ns": 14.463,
+          "site": "SLICE_X39Y17",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.415,
+          "kind": "net",
+          "name": "gen_slice[1].alu/arithmetic_sum__0_n_0",
+          "path_ns": 14.879,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_17_n_0",
+          "path_ns": 15.516,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_16__0_n_0",
+          "path_ns": 15.633,
+          "state": "routed"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.347,
+          "kind": "net",
+          "name": "arithmetic_sum_i_5__0_n_3",
+          "path_ns": 16.234,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.367,
+          "kind": "cell",
+          "name": "gen_slice[2].alu/arithmetic_sum__0/O",
+          "path_ns": 16.601,
+          "site": "SLICE_X40Y19",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.403,
+          "kind": "net",
+          "name": "gen_slice[2].alu/arithmetic_sum__0_n_0",
+          "path_ns": 17.004,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_17__0_n_0",
+          "path_ns": 17.66,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_16__1_n_0",
+          "path_ns": 17.774,
+          "state": "routed"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.483,
+          "kind": "net",
+          "name": "arithmetic_sum_i_5__1_n_3",
+          "path_ns": 18.528,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.373,
+          "kind": "cell",
+          "name": "gen_slice[3].alu/arithmetic_sum__0/O",
+          "path_ns": 18.901,
+          "site": "SLICE_X45Y20",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.62,
+          "kind": "net",
+          "name": "gen_slice[3].alu/arithmetic_sum__0_n_0",
+          "path_ns": 19.521,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_q_reg[0][value][27]_i_25_n_0",
+          "path_ns": 20.177,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.46,
+          "kind": "net",
+          "name": "result_q_reg[0][value][31]_i_64_n_4",
+          "path_ns": 20.95,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.306,
+          "kind": "cell",
+          "name": "result_q[0][value][31]_i_39/O",
+          "path_ns": 21.256,
+          "site": "SLICE_X51Y22",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 12,
+          "incr_ns": 0.668,
+          "kind": "net",
+          "name": "lane_result[1][3][7]",
+          "path_ns": 21.923,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[0][value][7]_i_12/O",
+          "path_ns": 22.047,
+          "site": "SLICE_X51Y26",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.491,
+          "kind": "net",
+          "name": "result_q[0][value][7]_i_12_n_0",
+          "path_ns": 22.539,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[0][value][7]_i_7/O",
+          "path_ns": 22.663,
+          "site": "SLICE_X51Y27",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 9,
+          "incr_ns": 1.018,
+          "kind": "net",
+          "name": "result_q[0][value][7]_i_7_n_0",
+          "path_ns": 23.681,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[0][value][22]_i_13/O",
+          "path_ns": 23.805,
+          "site": "SLICE_X54Y33",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 28,
+          "incr_ns": 0.775,
+          "kind": "net",
+          "name": "result_q[0][value][22]_i_13_n_0",
+          "path_ns": 24.58,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I2_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[3][value][19]_i_3/O",
+          "path_ns": 24.704,
+          "site": "SLICE_X54Y37",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.67,
+          "kind": "net",
+          "name": "result_q[3][value][19]_i_3_n_0",
+          "path_ns": 25.374,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[3][value][19]_i_1/O",
+          "path_ns": 25.498,
+          "site": "SLICE_X54Y37",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_next[3][value][19]",
+          "path_ns": 25.498,
+          "state": "routed"
+        }
+      ],
+      "level_mix": "CARRY4=11 LUT2=1 LUT4=1 LUT5=4 LUT6=16",
+      "logic_levels": 33,
+      "logic_ns": 8.152,
+      "requirement_ns": 10.0,
+      "route_ns": 16.373,
+      "slack_ns": -14.528,
+      "source": "result_count_reg[0]/C"
+    },
+    {
+      "data_path_ns": 24.463,
+      "destination": "result_q_reg[1][value][28]/D",
+      "hops": [
+        {
+          "arc": "Prop_fdre_C_Q",
+          "incr_ns": 0.518,
+          "kind": "cell",
+          "name": "result_count_reg[0]/Q",
+          "path_ns": 1.491,
+          "site": "SLICE_X56Y9",
+          "type": "FDRE"
+        },
+        {
+          "fanout": 88,
+          "incr_ns": 0.721,
+          "kind": "net",
+          "name": "p_1_in[0]",
+          "path_ns": 2.212,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_13__4/O",
+          "path_ns": 2.336,
+          "site": "SLICE_X56Y9",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 9,
+          "incr_ns": 0.501,
+          "kind": "net",
+          "name": "arithmetic_sum_i_13__4_n_0",
+          "path_ns": 2.837,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_65__3/O",
+          "path_ns": 2.961,
+          "site": "SLICE_X55Y10",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 5,
+          "incr_ns": 0.637,
+          "kind": "net",
+          "name": "arithmetic_sum_i_65__3_n_0",
+          "path_ns": 3.597,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "in_ready[1]_INST_0_i_57/O",
+          "path_ns": 3.721,
+          "site": "SLICE_X56Y10",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.736,
+          "kind": "net",
+          "name": "in_ready[1]_INST_0_i_57_n_0",
+          "path_ns": 4.457,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "in_ready[1]_INST_0_i_40/O",
+          "path_ns": 4.581,
+          "site": "SLICE_X55Y9",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 8,
+          "incr_ns": 0.822,
+          "kind": "net",
+          "name": "in_ready[1]_INST_0_i_40_n_0",
+          "path_ns": 5.403,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_33/O",
+          "path_ns": 5.527,
+          "site": "SLICE_X55Y12",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.846,
+          "kind": "net",
+          "name": "used_slices[3]_i_33_n_0",
+          "path_ns": 6.373,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_21/O",
+          "path_ns": 6.497,
+          "site": "SLICE_X52Y12",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 5,
+          "incr_ns": 0.91,
+          "kind": "net",
+          "name": "used_slices[3]_i_21_n_0",
+          "path_ns": 7.408,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_8/O",
+          "path_ns": 7.532,
+          "site": "SLICE_X49Y14",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 9,
+          "incr_ns": 0.857,
+          "kind": "net",
+          "name": "used_slices[3]_i_8_n_0",
+          "path_ns": 8.388,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_28/O",
+          "path_ns": 8.512,
+          "site": "SLICE_X49Y15",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.299,
+          "kind": "net",
+          "name": "used_slices[3]_i_28_n_0",
+          "path_ns": 8.811,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I3_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_23/O",
+          "path_ns": 8.935,
+          "site": "SLICE_X49Y15",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.535,
+          "kind": "net",
+          "name": "used_slices[3]_i_23_n_0",
+          "path_ns": 9.47,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut2_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_17__1/O",
+          "path_ns": 9.594,
+          "site": "SLICE_X45Y15",
+          "type": "LUT2"
+        },
+        {
+          "fanout": 74,
+          "incr_ns": 0.747,
+          "kind": "net",
+          "name": "starts[3][1]",
+          "path_ns": 10.341,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I2_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_52__1/O",
+          "path_ns": 10.465,
+          "site": "SLICE_X44Y16",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 19,
+          "incr_ns": 0.678,
+          "kind": "net",
+          "name": "arithmetic_sum_i_52__1_n_0",
+          "path_ns": 11.144,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_81/O",
+          "path_ns": 11.268,
+          "site": "SLICE_X42Y13",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.743,
+          "kind": "net",
+          "name": "lane_b[1][0][0]",
+          "path_ns": 12.01,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut4_I3_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_67__2/O",
+          "path_ns": 12.134,
+          "site": "SLICE_X39Y15",
+          "type": "LUT4"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.336,
+          "kind": "net",
+          "name": "gen_lane[1].gen_packed.alu/p_0_in[0]",
+          "path_ns": 12.471,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_42_n_0",
+          "path_ns": 13.051,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_22_n_0",
+          "path_ns": 13.165,
+          "state": "routed"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.655,
+          "kind": "net",
+          "name": "arithmetic_sum_i_5_n_3",
+          "path_ns": 14.09,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.373,
+          "kind": "cell",
+          "name": "gen_slice[1].alu/arithmetic_sum__0/O",
+          "path_ns": 14.463,
+          "site": "SLICE_X39Y17",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.415,
+          "kind": "net",
+          "name": "gen_slice[1].alu/arithmetic_sum__0_n_0",
+          "path_ns": 14.879,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_17_n_0",
+          "path_ns": 15.516,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_16__0_n_0",
+          "path_ns": 15.633,
+          "state": "routed"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.347,
+          "kind": "net",
+          "name": "arithmetic_sum_i_5__0_n_3",
+          "path_ns": 16.234,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.367,
+          "kind": "cell",
+          "name": "gen_slice[2].alu/arithmetic_sum__0/O",
+          "path_ns": 16.601,
+          "site": "SLICE_X40Y19",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.403,
+          "kind": "net",
+          "name": "gen_slice[2].alu/arithmetic_sum__0_n_0",
+          "path_ns": 17.004,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_17__0_n_0",
+          "path_ns": 17.66,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_16__1_n_0",
+          "path_ns": 17.774,
+          "state": "routed"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.483,
+          "kind": "net",
+          "name": "arithmetic_sum_i_5__1_n_3",
+          "path_ns": 18.528,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.373,
+          "kind": "cell",
+          "name": "gen_slice[3].alu/arithmetic_sum__0/O",
+          "path_ns": 18.901,
+          "site": "SLICE_X45Y20",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.62,
+          "kind": "net",
+          "name": "gen_slice[3].alu/arithmetic_sum__0_n_0",
+          "path_ns": 19.521,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_q_reg[0][value][27]_i_25_n_0",
+          "path_ns": 20.177,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.46,
+          "kind": "net",
+          "name": "result_q_reg[0][value][31]_i_64_n_4",
+          "path_ns": 20.95,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.306,
+          "kind": "cell",
+          "name": "result_q[0][value][31]_i_39/O",
+          "path_ns": 21.256,
+          "site": "SLICE_X51Y22",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 12,
+          "incr_ns": 0.725,
+          "kind": "net",
+          "name": "lane_result[1][3][7]",
+          "path_ns": 21.981,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[0][value][7]_i_15/O",
+          "path_ns": 22.105,
+          "site": "SLICE_X51Y30",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 5,
+          "incr_ns": 0.365,
+          "kind": "net",
+          "name": "result_q[0][value][7]_i_15_n_0",
+          "path_ns": 22.47,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I3_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[0][value][28]_i_20/O",
+          "path_ns": 22.594,
+          "site": "SLICE_X52Y29",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 11,
+          "incr_ns": 1.215,
+          "kind": "net",
+          "name": "result_q[0][value][28]_i_20_n_0",
+          "path_ns": 23.809,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I2_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[0][value][28]_i_10/O",
+          "path_ns": 23.933,
+          "site": "SLICE_X56Y27",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.722,
+          "kind": "net",
+          "name": "result_q[0][value][28]_i_10_n_0",
+          "path_ns": 24.655,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[1][value][28]_i_3/O",
+          "path_ns": 24.779,
+          "site": "SLICE_X59Y24",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.533,
+          "kind": "net",
+          "name": "result_q[1][value][28]_i_3_n_0",
+          "path_ns": 25.312,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[1][value][28]_i_1/O",
+          "path_ns": 25.436,
+          "site": "SLICE_X55Y24",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_next[1][value][28]",
+          "path_ns": 25.436,
+          "state": "routed"
+        }
+      ],
+      "level_mix": "CARRY4=11 LUT2=1 LUT4=1 LUT5=3 LUT6=17",
+      "logic_levels": 33,
+      "logic_ns": 8.152,
+      "requirement_ns": 10.0,
+      "route_ns": 16.311,
+      "slack_ns": -14.516,
+      "source": "result_count_reg[0]/C"
+    },
+    {
+      "data_path_ns": 24.457,
+      "destination": "result_q_reg[3][value][27]/D",
+      "hops": [
+        {
+          "arc": "Prop_fdre_C_Q",
+          "incr_ns": 0.518,
+          "kind": "cell",
+          "name": "result_count_reg[0]/Q",
+          "path_ns": 1.491,
+          "site": "SLICE_X56Y9",
+          "type": "FDRE"
+        },
+        {
+          "fanout": 88,
+          "incr_ns": 0.721,
+          "kind": "net",
+          "name": "p_1_in[0]",
+          "path_ns": 2.212,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_13__4/O",
+          "path_ns": 2.336,
+          "site": "SLICE_X56Y9",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 9,
+          "incr_ns": 0.501,
+          "kind": "net",
+          "name": "arithmetic_sum_i_13__4_n_0",
+          "path_ns": 2.837,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_65__3/O",
+          "path_ns": 2.961,
+          "site": "SLICE_X55Y10",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 5,
+          "incr_ns": 0.637,
+          "kind": "net",
+          "name": "arithmetic_sum_i_65__3_n_0",
+          "path_ns": 3.597,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "in_ready[1]_INST_0_i_57/O",
+          "path_ns": 3.721,
+          "site": "SLICE_X56Y10",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.736,
+          "kind": "net",
+          "name": "in_ready[1]_INST_0_i_57_n_0",
+          "path_ns": 4.457,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "in_ready[1]_INST_0_i_40/O",
+          "path_ns": 4.581,
+          "site": "SLICE_X55Y9",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 8,
+          "incr_ns": 0.822,
+          "kind": "net",
+          "name": "in_ready[1]_INST_0_i_40_n_0",
+          "path_ns": 5.403,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_33/O",
+          "path_ns": 5.527,
+          "site": "SLICE_X55Y12",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.846,
+          "kind": "net",
+          "name": "used_slices[3]_i_33_n_0",
+          "path_ns": 6.373,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_21/O",
+          "path_ns": 6.497,
+          "site": "SLICE_X52Y12",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 5,
+          "incr_ns": 0.91,
+          "kind": "net",
+          "name": "used_slices[3]_i_21_n_0",
+          "path_ns": 7.408,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_8/O",
+          "path_ns": 7.532,
+          "site": "SLICE_X49Y14",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 9,
+          "incr_ns": 0.857,
+          "kind": "net",
+          "name": "used_slices[3]_i_8_n_0",
+          "path_ns": 8.388,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_28/O",
+          "path_ns": 8.512,
+          "site": "SLICE_X49Y15",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.299,
+          "kind": "net",
+          "name": "used_slices[3]_i_28_n_0",
+          "path_ns": 8.811,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I3_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_23/O",
+          "path_ns": 8.935,
+          "site": "SLICE_X49Y15",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.535,
+          "kind": "net",
+          "name": "used_slices[3]_i_23_n_0",
+          "path_ns": 9.47,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut2_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_17__1/O",
+          "path_ns": 9.594,
+          "site": "SLICE_X45Y15",
+          "type": "LUT2"
+        },
+        {
+          "fanout": 74,
+          "incr_ns": 0.747,
+          "kind": "net",
+          "name": "starts[3][1]",
+          "path_ns": 10.341,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I2_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_52__1/O",
+          "path_ns": 10.465,
+          "site": "SLICE_X44Y16",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 19,
+          "incr_ns": 0.678,
+          "kind": "net",
+          "name": "arithmetic_sum_i_52__1_n_0",
+          "path_ns": 11.144,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_81/O",
+          "path_ns": 11.268,
+          "site": "SLICE_X42Y13",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.743,
+          "kind": "net",
+          "name": "lane_b[1][0][0]",
+          "path_ns": 12.01,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut4_I3_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_67__2/O",
+          "path_ns": 12.134,
+          "site": "SLICE_X39Y15",
+          "type": "LUT4"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.336,
+          "kind": "net",
+          "name": "gen_lane[1].gen_packed.alu/p_0_in[0]",
+          "path_ns": 12.471,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_42_n_0",
+          "path_ns": 13.051,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_22_n_0",
+          "path_ns": 13.165,
+          "state": "routed"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.655,
+          "kind": "net",
+          "name": "arithmetic_sum_i_5_n_3",
+          "path_ns": 14.09,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.373,
+          "kind": "cell",
+          "name": "gen_slice[1].alu/arithmetic_sum__0/O",
+          "path_ns": 14.463,
+          "site": "SLICE_X39Y17",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.415,
+          "kind": "net",
+          "name": "gen_slice[1].alu/arithmetic_sum__0_n_0",
+          "path_ns": 14.879,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_17_n_0",
+          "path_ns": 15.516,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_16__0_n_0",
+          "path_ns": 15.633,
+          "state": "routed"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.347,
+          "kind": "net",
+          "name": "arithmetic_sum_i_5__0_n_3",
+          "path_ns": 16.234,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.367,
+          "kind": "cell",
+          "name": "gen_slice[2].alu/arithmetic_sum__0/O",
+          "path_ns": 16.601,
+          "site": "SLICE_X40Y19",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.403,
+          "kind": "net",
+          "name": "gen_slice[2].alu/arithmetic_sum__0_n_0",
+          "path_ns": 17.004,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_17__0_n_0",
+          "path_ns": 17.66,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_16__1_n_0",
+          "path_ns": 17.774,
+          "state": "routed"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.483,
+          "kind": "net",
+          "name": "arithmetic_sum_i_5__1_n_3",
+          "path_ns": 18.528,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.373,
+          "kind": "cell",
+          "name": "gen_slice[3].alu/arithmetic_sum__0/O",
+          "path_ns": 18.901,
+          "site": "SLICE_X45Y20",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.62,
+          "kind": "net",
+          "name": "gen_slice[3].alu/arithmetic_sum__0_n_0",
+          "path_ns": 19.521,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_q_reg[0][value][27]_i_25_n_0",
+          "path_ns": 20.177,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.46,
+          "kind": "net",
+          "name": "result_q_reg[0][value][31]_i_64_n_4",
+          "path_ns": 20.95,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.306,
+          "kind": "cell",
+          "name": "result_q[0][value][31]_i_39/O",
+          "path_ns": 21.256,
+          "site": "SLICE_X51Y22",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 12,
+          "incr_ns": 0.725,
+          "kind": "net",
+          "name": "lane_result[1][3][7]",
+          "path_ns": 21.981,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[0][value][7]_i_15/O",
+          "path_ns": 22.105,
+          "site": "SLICE_X51Y30",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 5,
+          "incr_ns": 0.504,
+          "kind": "net",
+          "name": "result_q[0][value][7]_i_15_n_0",
+          "path_ns": 22.609,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[0][value][7]_i_10/O",
+          "path_ns": 22.733,
+          "site": "SLICE_X48Y28",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.762,
+          "kind": "net",
+          "name": "result_q[0][value][7]_i_10_n_0",
+          "path_ns": 23.496,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I2_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[0][value][31]_i_27/O",
+          "path_ns": 23.62,
+          "site": "SLICE_X53Y27",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 8,
+          "incr_ns": 0.903,
+          "kind": "net",
+          "name": "result_q[0][value][31]_i_27_n_0",
+          "path_ns": 24.523,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[0][value][27]_i_5/O",
+          "path_ns": 24.647,
+          "site": "SLICE_X61Y26",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.659,
+          "kind": "net",
+          "name": "result_q[0][value][27]_i_5_n_0",
+          "path_ns": 25.306,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[3][value][27]_i_1/O",
+          "path_ns": 25.43,
+          "site": "SLICE_X59Y26",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_next[3][value][27]",
+          "path_ns": 25.43,
+          "state": "routed"
+        }
+      ],
+      "level_mix": "CARRY4=11 LUT2=1 LUT4=1 LUT5=4 LUT6=16",
+      "logic_levels": 33,
+      "logic_ns": 8.152,
+      "requirement_ns": 10.0,
+      "route_ns": 16.305,
+      "slack_ns": -14.512,
+      "source": "result_count_reg[0]/C"
+    },
+    {
+      "data_path_ns": 24.455,
+      "destination": "result_q_reg[1][value][25]/D",
+      "hops": [
+        {
+          "arc": "Prop_fdre_C_Q",
+          "incr_ns": 0.518,
+          "kind": "cell",
+          "name": "result_count_reg[0]/Q",
+          "path_ns": 1.491,
+          "site": "SLICE_X56Y9",
+          "type": "FDRE"
+        },
+        {
+          "fanout": 88,
+          "incr_ns": 0.721,
+          "kind": "net",
+          "name": "p_1_in[0]",
+          "path_ns": 2.212,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_13__4/O",
+          "path_ns": 2.336,
+          "site": "SLICE_X56Y9",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 9,
+          "incr_ns": 0.501,
+          "kind": "net",
+          "name": "arithmetic_sum_i_13__4_n_0",
+          "path_ns": 2.837,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_65__3/O",
+          "path_ns": 2.961,
+          "site": "SLICE_X55Y10",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 5,
+          "incr_ns": 0.637,
+          "kind": "net",
+          "name": "arithmetic_sum_i_65__3_n_0",
+          "path_ns": 3.597,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "in_ready[1]_INST_0_i_57/O",
+          "path_ns": 3.721,
+          "site": "SLICE_X56Y10",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.736,
+          "kind": "net",
+          "name": "in_ready[1]_INST_0_i_57_n_0",
+          "path_ns": 4.457,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "in_ready[1]_INST_0_i_40/O",
+          "path_ns": 4.581,
+          "site": "SLICE_X55Y9",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 8,
+          "incr_ns": 0.822,
+          "kind": "net",
+          "name": "in_ready[1]_INST_0_i_40_n_0",
+          "path_ns": 5.403,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_33/O",
+          "path_ns": 5.527,
+          "site": "SLICE_X55Y12",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.846,
+          "kind": "net",
+          "name": "used_slices[3]_i_33_n_0",
+          "path_ns": 6.373,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut5_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_21/O",
+          "path_ns": 6.497,
+          "site": "SLICE_X52Y12",
+          "type": "LUT5"
+        },
+        {
+          "fanout": 5,
+          "incr_ns": 0.91,
+          "kind": "net",
+          "name": "used_slices[3]_i_21_n_0",
+          "path_ns": 7.408,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_8/O",
+          "path_ns": 7.532,
+          "site": "SLICE_X49Y14",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 9,
+          "incr_ns": 0.857,
+          "kind": "net",
+          "name": "used_slices[3]_i_8_n_0",
+          "path_ns": 8.388,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_28/O",
+          "path_ns": 8.512,
+          "site": "SLICE_X49Y15",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.299,
+          "kind": "net",
+          "name": "used_slices[3]_i_28_n_0",
+          "path_ns": 8.811,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I3_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "used_slices[3]_i_23/O",
+          "path_ns": 8.935,
+          "site": "SLICE_X49Y15",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.535,
+          "kind": "net",
+          "name": "used_slices[3]_i_23_n_0",
+          "path_ns": 9.47,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut2_I1_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_17__1/O",
+          "path_ns": 9.594,
+          "site": "SLICE_X45Y15",
+          "type": "LUT2"
+        },
+        {
+          "fanout": 74,
+          "incr_ns": 0.747,
+          "kind": "net",
+          "name": "starts[3][1]",
+          "path_ns": 10.341,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I2_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_52__1/O",
+          "path_ns": 10.465,
+          "site": "SLICE_X44Y16",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 19,
+          "incr_ns": 0.678,
+          "kind": "net",
+          "name": "arithmetic_sum_i_52__1_n_0",
+          "path_ns": 11.144,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I5_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_81/O",
+          "path_ns": 11.268,
+          "site": "SLICE_X42Y13",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.743,
+          "kind": "net",
+          "name": "lane_b[1][0][0]",
+          "path_ns": 12.01,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut4_I3_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "arithmetic_sum_i_67__2/O",
+          "path_ns": 12.134,
+          "site": "SLICE_X39Y15",
+          "type": "LUT4"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.336,
+          "kind": "net",
+          "name": "gen_lane[1].gen_packed.alu/p_0_in[0]",
+          "path_ns": 12.471,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_42_n_0",
+          "path_ns": 13.051,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_22_n_0",
+          "path_ns": 13.165,
+          "state": "routed"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.655,
+          "kind": "net",
+          "name": "arithmetic_sum_i_5_n_3",
+          "path_ns": 14.09,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.373,
+          "kind": "cell",
+          "name": "gen_slice[1].alu/arithmetic_sum__0/O",
+          "path_ns": 14.463,
+          "site": "SLICE_X39Y17",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.415,
+          "kind": "net",
+          "name": "gen_slice[1].alu/arithmetic_sum__0_n_0",
+          "path_ns": 14.879,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_17_n_0",
+          "path_ns": 15.516,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_16__0_n_0",
+          "path_ns": 15.633,
+          "state": "routed"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.347,
+          "kind": "net",
+          "name": "arithmetic_sum_i_5__0_n_3",
+          "path_ns": 16.234,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.367,
+          "kind": "cell",
+          "name": "gen_slice[2].alu/arithmetic_sum__0/O",
+          "path_ns": 16.601,
+          "site": "SLICE_X40Y19",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.403,
+          "kind": "net",
+          "name": "gen_slice[2].alu/arithmetic_sum__0_n_0",
+          "path_ns": 17.004,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_17__0_n_0",
+          "path_ns": 17.66,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_16__1_n_0",
+          "path_ns": 17.774,
+          "state": "routed"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.483,
+          "kind": "net",
+          "name": "arithmetic_sum_i_5__1_n_3",
+          "path_ns": 18.528,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I4_O",
+          "incr_ns": 0.373,
+          "kind": "cell",
+          "name": "gen_slice[3].alu/arithmetic_sum__0/O",
+          "path_ns": 18.901,
+          "site": "SLICE_X45Y20",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.62,
+          "kind": "net",
+          "name": "gen_slice[3].alu/arithmetic_sum__0_n_0",
+          "path_ns": 19.521,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_q_reg[0][value][27]_i_25_n_0",
+          "path_ns": 20.177,
+          "state": "routed"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.46,
+          "kind": "net",
+          "name": "result_q_reg[0][value][31]_i_64_n_4",
+          "path_ns": 20.95,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.306,
+          "kind": "cell",
+          "name": "result_q[0][value][31]_i_39/O",
+          "path_ns": 21.256,
+          "site": "SLICE_X51Y22",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 12,
+          "incr_ns": 0.725,
+          "kind": "net",
+          "name": "lane_result[1][3][7]",
+          "path_ns": 21.981,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[0][value][7]_i_15/O",
+          "path_ns": 22.105,
+          "site": "SLICE_X51Y30",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 5,
+          "incr_ns": 0.365,
+          "kind": "net",
+          "name": "result_q[0][value][7]_i_15_n_0",
+          "path_ns": 22.47,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I3_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[0][value][28]_i_20/O",
+          "path_ns": 22.594,
+          "site": "SLICE_X52Y29",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 11,
+          "incr_ns": 1.294,
+          "kind": "net",
+          "name": "result_q[0][value][28]_i_20_n_0",
+          "path_ns": 23.888,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I2_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[0][value][25]_i_12/O",
+          "path_ns": 24.012,
+          "site": "SLICE_X59Y27",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.527,
+          "kind": "net",
+          "name": "result_q[0][value][25]_i_12_n_0",
+          "path_ns": 24.539,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I0_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[1][value][25]_i_2/O",
+          "path_ns": 24.663,
+          "site": "SLICE_X60Y28",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.641,
+          "kind": "net",
+          "name": "result_q[1][value][25]_i_2_n_0",
+          "path_ns": 25.304,
+          "state": "routed"
+        },
+        {
+          "arc": "Prop_lut6_I2_O",
+          "incr_ns": 0.124,
+          "kind": "cell",
+          "name": "result_q[1][value][25]_i_1/O",
+          "path_ns": 25.428,
+          "site": "SLICE_X61Y29",
+          "type": "LUT6"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_next[1][value][25]",
+          "path_ns": 25.428,
+          "state": "routed"
+        }
+      ],
+      "level_mix": "CARRY4=11 LUT2=1 LUT4=1 LUT5=3 LUT6=17",
+      "logic_levels": 33,
+      "logic_ns": 8.152,
+      "requirement_ns": 10.0,
+      "route_ns": 16.303,
+      "slack_ns": -14.508,
+      "source": "result_count_reg[0]/C"
+    }
+  ],
+  "primitives": {
+    "CARRY4": 266,
+    "FDRE": 1552,
+    "LUT1": 2,
+    "LUT2": 139,
+    "LUT3": 183,
+    "LUT4": 423,
+    "LUT5": 693,
+    "LUT6": 2177,
+    "MUXF7": 2
+  },
+  "report_date": "Wed Dec  9 23:11:08 2026",
+  "resources": {
+    "BSCANE2": {
+      "available": 4.0,
+      "used": 0.0
+    },
+    "BUFGCTRL": {
+      "available": 32.0,
+      "used": 0.0
+    },
+    "BUFHCE": {
+      "available": 72.0,
+      "used": 0.0
+    },
+    "BUFIO": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "BUFMRCE": {
+      "available": 10.0,
+      "used": 0.0
+    },
+    "BUFR": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "Block RAM Tile": {
+      "available": 50.0,
+      "used": 0.0
+    },
+    "Bonded IOB": {
+      "available": 106.0,
+      "used": 0.0
+    },
+    "Bonded IPADs": {
+      "available": 10.0,
+      "used": 0.0
+    },
+    "Bonded OPADs": {
+      "available": 4.0,
+      "used": 0.0
+    },
+    "CAPTUREE2": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "DNA_PORT": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "DSPs": {
+      "available": 90.0,
+      "used": 0.0
+    },
+    "EFUSE_USR": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "F7 Muxes": {
+      "available": 16300.0,
+      "used": 2.0
+    },
+    "F8 Muxes": {
+      "available": 8150.0,
+      "used": 0.0
+    },
+    "FRAME_ECCE2": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "GTPE2_CHANNEL": {
+      "available": 2.0,
+      "used": 0.0
+    },
+    "IBUFDS": {
+      "available": 104.0,
+      "used": 0.0
+    },
+    "IBUFDS_GTE2": {
+      "available": 2.0,
+      "used": 0.0
+    },
+    "ICAPE2": {
+      "available": 2.0,
+      "used": 0.0
+    },
+    "IDELAYCTRL": {
+      "available": 5.0,
+      "used": 0.0
+    },
+    "IDELAYE2/IDELAYE2_FINEDELAY": {
+      "available": 250.0,
+      "used": 0.0
+    },
+    "ILOGIC": {
+      "available": 106.0,
+      "used": 0.0
+    },
+    "IN_FIFO": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "LUT as Distributed RAM": {
+      "available": null,
+      "used": 0.0
+    },
+    "LUT as Logic": {
+      "available": 20800.0,
+      "used": 3526.0
+    },
+    "LUT as Memory": {
+      "available": 9600.0,
+      "used": 0.0
+    },
+    "LUT as Shift Register": {
+      "available": null,
+      "used": 0.0
+    },
+    "LUT in front of the register is unused": {
+      "available": null,
+      "used": 0.0
+    },
+    "LUT in front of the register is used": {
+      "available": null,
+      "used": 1.0
+    },
+    "MMCME2_ADV": {
+      "available": 5.0,
+      "used": 0.0
+    },
+    "OLOGIC": {
+      "available": 106.0,
+      "used": 0.0
+    },
+    "OUT_FIFO": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "PCIE_2_1": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "PHASER_IN/PHASER_IN_PHY": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "PHASER_OUT/PHASER_OUT_PHY": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "PHASER_REF": {
+      "available": 5.0,
+      "used": 0.0
+    },
+    "PHY_CONTROL": {
+      "available": 5.0,
+      "used": 0.0
+    },
+    "PLLE2_ADV": {
+      "available": 5.0,
+      "used": 0.0
+    },
+    "RAMB18": {
+      "available": 100.0,
+      "used": 0.0
+    },
+    "RAMB36/FIFO*": {
+      "available": 50.0,
+      "used": 0.0
+    },
+    "Register as Flip Flop": {
+      "available": 41600.0,
+      "used": 1552.0
+    },
+    "Register as Latch": {
+      "available": 41600.0,
+      "used": 0.0
+    },
+    "Register driven from outside the Slice": {
+      "available": null,
+      "used": 1.0
+    },
+    "Register driven from within the Slice": {
+      "available": null,
+      "used": 1551.0
+    },
+    "SLICEL": {
+      "available": null,
+      "used": 847.0
+    },
+    "SLICEM": {
+      "available": null,
+      "used": 362.0
+    },
+    "STARTUPE2": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "Slice": {
+      "available": 8150.0,
+      "used": 1209.0
+    },
+    "Slice LUTs": {
+      "available": 20800.0,
+      "used": 3526.0
+    },
+    "Slice Registers": {
+      "available": 41600.0,
+      "used": 1552.0
+    },
+    "Unique Control Sets": {
+      "available": 8150.0,
+      "used": 4.0
+    },
+    "XADC": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "using O5 and O6": {
+      "available": null,
+      "used": 91.0
+    },
+    "using O5 output only": {
+      "available": null,
+      "used": 4.0
+    },
+    "using O6 output only": {
+      "available": null,
+      "used": 3431.0
+    }
+  },
+  "revision": "depth4",
+  "rtl_sha256": null,
+  "rtl_snapshot": null,
+  "schema_version": 1,
+  "scope": "block (out-of-context)",
+  "source": "implementation",
+  "status": "pass",
+  "target_mhz": 100.0,
+  "ths_ns": -153.187,
+  "timing": "fail",
+  "tns_ns": -6821.55,
+  "tools": {
+    "vivado": "2026.1"
+  },
+  "unit": null,
+  "whs_ns": -0.317,
+  "wns_ns": -14.696,
+  "workload": null
+}

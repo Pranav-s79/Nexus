@@ -1,0 +1,648 @@
+{
+  "architecture": null,
+  "artifacts": [
+    {
+      "path": "C:\\SideProjects\\Hardware\\Nexus\\fpga\\build\\optimization-placement\\route\\utilization_synth.rpt",
+      "role": "utilization",
+      "sha256": "e08de2938e9efb907b636249d72df3287ee0e535f722b8a50f730f686815053f"
+    },
+    {
+      "path": "C:\\SideProjects\\Hardware\\Nexus\\fpga\\build\\optimization-placement\\route\\timing_synth.rpt",
+      "role": "timing summary",
+      "sha256": "01d78e1243f79cf9d4ffbd58f9913131680f3eb3fa98333cc93d3c96e3653edc"
+    },
+    {
+      "path": "C:\\SideProjects\\Hardware\\Nexus\\fpga\\build\\optimization-placement\\route\\synth.dcp",
+      "role": "checkpoint",
+      "sha256": "5e7dcba7876c6ef74f9af3fe5481ffdb6d98c5e405a39776972188b2e5488440"
+    }
+  ],
+  "block": "nexus_backend",
+  "bram": 0.0,
+  "campaign": "optimization-placement",
+  "carry4": 260,
+  "check_timing": {
+    "constant_clock": 0,
+    "generated_clocks": 0,
+    "latch_loops": 0,
+    "loops": 0,
+    "multiple_clock": 0,
+    "no_clock": 0,
+    "no_input_delay": 0,
+    "no_output_delay": 0,
+    "partial_input_delay": 0,
+    "partial_output_delay": 0,
+    "pulse_width_clock": 0,
+    "unconstrained_internal_endpoints": 0
+  },
+  "clock_mhz": null,
+  "clock_policy": "fixed target",
+  "clocks": [
+    {
+      "mhz": 100.0,
+      "name": "nexus_clk",
+      "period_ns": 10.0
+    }
+  ],
+  "comparison_group": "vivado|nexus_backend|xc7a35tcpg236-1|100.0MHz|2026.1|synth",
+  "config": null,
+  "critical_logic_levels": 43,
+  "critical_route_pct": 79.72507505135093,
+  "demo": false,
+  "design_state": "Synthesized",
+  "drc": [],
+  "dsp": 0.0,
+  "evidence": "synthesized",
+  "failing_endpoints": 1802,
+  "ff": 2128.0,
+  "hold_failing_endpoints": null,
+  "id": "vivado-synth-5f235de70ffb826c",
+  "kind": "implementation",
+  "lut": 7794.0,
+  "metrics": {
+    "routable_nets": null,
+    "routing_errors": null
+  },
+  "mismatches": null,
+  "notes": null,
+  "part": "xc7a35tcpg236-1",
+  "paths": [
+    {
+      "data_path_ns": 31.645,
+      "destination": "result_q_reg[0][value][19]/D",
+      "hops": [
+        {
+          "fanout": 20,
+          "incr_ns": 1.025,
+          "kind": "net",
+          "name": "issue_count[0]",
+          "path_ns": 2.454,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 5,
+          "incr_ns": 0.93,
+          "kind": "net",
+          "name": "allocator/p_1_in39_in[1]",
+          "path_ns": 3.679,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 10,
+          "incr_ns": 0.492,
+          "kind": "net",
+          "name": "in_ready[0]_INST_0_i_82_n_0",
+          "path_ns": 4.295,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 5,
+          "incr_ns": 0.93,
+          "kind": "net",
+          "name": "allocator/p_1_in36_in[1]",
+          "path_ns": 5.349,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.92,
+          "kind": "net",
+          "name": "stall_cycles[0][3]_i_26_n_0",
+          "path_ns": 6.393,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 12,
+          "incr_ns": 0.497,
+          "kind": "net",
+          "name": "allocator/found1126_out",
+          "path_ns": 7.014,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 5,
+          "incr_ns": 0.93,
+          "kind": "net",
+          "name": "allocator/p_1_in31_in[1]",
+          "path_ns": 8.068,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.92,
+          "kind": "net",
+          "name": "stall_cycles[0][3]_i_20_n_0",
+          "path_ns": 9.112,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 10,
+          "incr_ns": 0.492,
+          "kind": "net",
+          "name": "allocator/found1118_out",
+          "path_ns": 9.728,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 5,
+          "incr_ns": 0.93,
+          "kind": "net",
+          "name": "allocator/p_1_in26_in[1]",
+          "path_ns": 10.782,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.913,
+          "kind": "net",
+          "name": "result_count[0]_i_18_n_0",
+          "path_ns": 11.819,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 12,
+          "incr_ns": 0.497,
+          "kind": "net",
+          "name": "allocator/found1110_out",
+          "path_ns": 12.44,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 6,
+          "incr_ns": 0.934,
+          "kind": "net",
+          "name": "allocator/p_1_in21_in[1]",
+          "path_ns": 13.498,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.92,
+          "kind": "net",
+          "name": "result_count[0]_i_14_n_0",
+          "path_ns": 14.542,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 10,
+          "incr_ns": 0.492,
+          "kind": "net",
+          "name": "allocator/found1102_out",
+          "path_ns": 15.158,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 8,
+          "incr_ns": 1.149,
+          "kind": "net",
+          "name": "allocator/p_1_in16_in[0]",
+          "path_ns": 16.431,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.92,
+          "kind": "net",
+          "name": "in_ready[0]_INST_0_i_80_n_0",
+          "path_ns": 17.475,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 25,
+          "incr_ns": 0.514,
+          "kind": "net",
+          "name": "in_ready[0]_INST_0_i_57_n_0",
+          "path_ns": 18.113,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 6,
+          "incr_ns": 1.143,
+          "kind": "net",
+          "name": "allocator/p_1_in12_in[0]",
+          "path_ns": 19.38,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.926,
+          "kind": "net",
+          "name": "stall_cycles[0][3]_i_17_n_0",
+          "path_ns": 20.43,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 7,
+          "incr_ns": 0.484,
+          "kind": "net",
+          "name": "result_q[0][value][22]_i_41_n_0",
+          "path_ns": 21.038,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 131,
+          "incr_ns": 0.555,
+          "kind": "net",
+          "name": "starts[7][1]",
+          "path_ns": 21.717,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 12,
+          "incr_ns": 0.497,
+          "kind": "net",
+          "name": "result_q[0][value][0]_i_49_n_0",
+          "path_ns": 22.338,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 14,
+          "incr_ns": 0.5,
+          "kind": "net",
+          "name": "result_q[0][value][6]_i_48_n_0",
+          "path_ns": 22.962,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.449,
+          "kind": "net",
+          "name": "result_q[5][value][0]_i_26_n_0",
+          "path_ns": 23.535,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.467,
+          "kind": "net",
+          "name": "lane_a[1][0][0]",
+          "path_ns": 24.126,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.665,
+          "kind": "net",
+          "name": "result_q[0][value][3]_i_49_n_0",
+          "path_ns": 24.915,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.009,
+          "kind": "net",
+          "name": "result_q_reg[0][value][3]_i_38_n_0",
+          "path_ns": 25.561,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_q_reg[0][value][7]_i_69_n_0",
+          "path_ns": 25.678,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_q_reg[0][value][10]_i_40_n_0",
+          "path_ns": 25.795,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_q_reg[0][value][14]_i_54_n_0",
+          "path_ns": 25.912,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_q_reg[0][value][17]_i_44_n_0",
+          "path_ns": 26.029,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_q_reg[0][value][21]_i_45_n_0",
+          "path_ns": 26.146,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_q_reg[0][value][24]_i_34_n_0",
+          "path_ns": 26.263,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_q_reg[0][value][28]_i_53_n_0",
+          "path_ns": 26.38,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.918,
+          "kind": "net",
+          "name": "result_q_reg[0][value][30]_i_55_n_0",
+          "path_ns": 27.415,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 7,
+          "incr_ns": 0.484,
+          "kind": "net",
+          "name": "lane_carry[1][3]",
+          "path_ns": 28.023,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.46,
+          "kind": "net",
+          "name": "result_q[0][value][0]_i_80_n_0",
+          "path_ns": 28.607,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.473,
+          "kind": "net",
+          "name": "result_q[3][value][31]_i_15_n_0",
+          "path_ns": 29.204,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 16,
+          "incr_ns": 0.503,
+          "kind": "net",
+          "name": "result_q[3][value][31]_i_13_n_0",
+          "path_ns": 29.831,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.449,
+          "kind": "net",
+          "name": "result_q[0][value][19]_i_15_n_0",
+          "path_ns": 30.404,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 8,
+          "incr_ns": 0.94,
+          "kind": "net",
+          "name": "result_q[0][value][19]_i_7_n_0",
+          "path_ns": 31.468,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.902,
+          "kind": "net",
+          "name": "result_q[0][value][19]_i_2_n_0",
+          "path_ns": 32.494,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_next[0][value][19]",
+          "path_ns": 32.618,
+          "state": "unplaced"
+        }
+      ],
+      "level_mix": "CARRY4=9 LUT3=2 LUT5=8 LUT6=24",
+      "logic_levels": 43,
+      "logic_ns": 6.416,
+      "requirement_ns": 10.0,
+      "route_ns": 25.229,
+      "slack_ns": -21.7,
+      "source": "issue_count_reg[0]/C"
+    }
+  ],
+  "primitives": {
+    "CARRY4": 260,
+    "FDRE": 2128,
+    "LUT1": 3,
+    "LUT2": 234,
+    "LUT3": 711,
+    "LUT4": 1885,
+    "LUT5": 1853,
+    "LUT6": 3739,
+    "MUXF7": 8
+  },
+  "report_date": "Thu Dec 10 15:34:34 2026",
+  "resources": {
+    "BSCANE2": {
+      "available": 4.0,
+      "used": 0.0
+    },
+    "BUFGCTRL": {
+      "available": 32.0,
+      "used": 0.0
+    },
+    "BUFHCE": {
+      "available": 72.0,
+      "used": 0.0
+    },
+    "BUFIO": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "BUFMRCE": {
+      "available": 10.0,
+      "used": 0.0
+    },
+    "BUFR": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "Block RAM Tile": {
+      "available": 50.0,
+      "used": 0.0
+    },
+    "Bonded IOB": {
+      "available": 106.0,
+      "used": 0.0
+    },
+    "Bonded IPADs": {
+      "available": 10.0,
+      "used": 0.0
+    },
+    "Bonded OPADs": {
+      "available": 4.0,
+      "used": 0.0
+    },
+    "CAPTUREE2": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "DNA_PORT": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "DSPs": {
+      "available": 90.0,
+      "used": 0.0
+    },
+    "EFUSE_USR": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "F7 Muxes": {
+      "available": 16300.0,
+      "used": 8.0
+    },
+    "F8 Muxes": {
+      "available": 8150.0,
+      "used": 0.0
+    },
+    "FRAME_ECCE2": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "GTPE2_CHANNEL": {
+      "available": 2.0,
+      "used": 0.0
+    },
+    "IBUFDS": {
+      "available": 104.0,
+      "used": 0.0
+    },
+    "IBUFDS_GTE2": {
+      "available": 2.0,
+      "used": 0.0
+    },
+    "ICAPE2": {
+      "available": 2.0,
+      "used": 0.0
+    },
+    "IDELAYCTRL": {
+      "available": 5.0,
+      "used": 0.0
+    },
+    "IDELAYE2/IDELAYE2_FINEDELAY": {
+      "available": 250.0,
+      "used": 0.0
+    },
+    "ILOGIC": {
+      "available": 106.0,
+      "used": 0.0
+    },
+    "IN_FIFO": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "LUT as Logic": {
+      "available": 20800.0,
+      "used": 7794.0
+    },
+    "LUT as Memory": {
+      "available": 9600.0,
+      "used": 0.0
+    },
+    "MMCME2_ADV": {
+      "available": 5.0,
+      "used": 0.0
+    },
+    "OLOGIC": {
+      "available": 106.0,
+      "used": 0.0
+    },
+    "OUT_FIFO": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "PCIE_2_1": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "PHASER_IN/PHASER_IN_PHY": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "PHASER_OUT/PHASER_OUT_PHY": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "PHASER_REF": {
+      "available": 5.0,
+      "used": 0.0
+    },
+    "PHY_CONTROL": {
+      "available": 5.0,
+      "used": 0.0
+    },
+    "PLLE2_ADV": {
+      "available": 5.0,
+      "used": 0.0
+    },
+    "RAMB18": {
+      "available": 100.0,
+      "used": 0.0
+    },
+    "RAMB36/FIFO*": {
+      "available": 50.0,
+      "used": 0.0
+    },
+    "Register as Flip Flop": {
+      "available": 41600.0,
+      "used": 2128.0
+    },
+    "Register as Latch": {
+      "available": 41600.0,
+      "used": 0.0
+    },
+    "STARTUPE2": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "Slice LUTs*": {
+      "available": 20800.0,
+      "used": 7794.0
+    },
+    "Slice Registers": {
+      "available": 41600.0,
+      "used": 2128.0
+    },
+    "Unique Control Sets": {
+      "available": 8150.0,
+      "used": 5.0
+    },
+    "XADC": {
+      "available": 1.0,
+      "used": 0.0
+    }
+  },
+  "revision": "optimization-placement",
+  "rtl_sha256": "5857fa0d51bd9aeef3683fbdbf256b97a3c5fc2f90ae16eb518e3dd60471e55b",
+  "rtl_snapshot": "C:\\SideProjects\\Hardware\\Nexus\\fpga\\build\\optimization-placement\\source\\rtl",
+  "schema_version": 1,
+  "scope": "block (out-of-context)",
+  "source": "synthesis",
+  "status": "pass",
+  "target_mhz": 100.0,
+  "ths_ns": null,
+  "timing": "fail",
+  "tns_ns": -26942.15,
+  "tools": {
+    "vivado": "2026.1"
+  },
+  "unit": null,
+  "whs_ns": null,
+  "wns_ns": -21.7,
+  "workload": null
+}

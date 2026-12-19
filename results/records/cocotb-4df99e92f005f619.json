@@ -1,0 +1,77 @@
+{
+  "architecture": "best_fit",
+  "artifacts": [
+    {
+      "path": "\\\\wsl.localhost\\Ubuntu-22.04\\home\\pranav\\.cache\\nexus\\v1\\backend_0_3_4_2_7_5_2_4_1_6\\results.xml",
+      "role": "JUnit results",
+      "sha256": "8912ac893a85792537cd4f8ae7f6ee2132c619602bb61c31451e70a163777ce3"
+    }
+  ],
+  "block": "nexus_backend",
+  "build_dir": "backend_0_3_4_2_7_5_2_4_1_6",
+  "campaign": "v1",
+  "clock_policy": "simulation",
+  "comparison_group": "cocotb|nexus_backend",
+  "config": {
+    "fixed_slices": 2,
+    "input_ports": 4,
+    "issue_depth": 5,
+    "lanes": 3,
+    "mode": 0,
+    "output_ports": 1,
+    "result_depth": 2,
+    "slice_width": 4,
+    "tag_width": 6,
+    "threads": 7
+  },
+  "demo": false,
+  "evidence": "simulated",
+  "failures": 0,
+  "id": "cocotb-4df99e92f005f619",
+  "kind": "verification",
+  "mismatches": 0,
+  "revision": "v1",
+  "schema_version": 1,
+  "scope": "unit testbench (cocotb + Verilator)",
+  "seed": 1796945474,
+  "sim_time_ns": 107010.0,
+  "source": "rtl_sim",
+  "status": "pass",
+  "testcases": [
+    {
+      "classname": "test_nexus_backend",
+      "file": "/mnt/c/SideProjects/Hardware/Nexus/tests/execution/test_nexus_backend.py",
+      "line": 126,
+      "message": null,
+      "name": "arithmetic_routing_and_backpressure",
+      "sim_time_ns": 97830.0,
+      "status": "pass",
+      "time_s": 2.674037456512451
+    },
+    {
+      "classname": "test_nexus_backend",
+      "file": "/mnt/c/SideProjects/Hardware/Nexus/tests/execution/test_nexus_backend.py",
+      "line": 162,
+      "message": null,
+      "name": "reset_and_counter_window",
+      "sim_time_ns": 100.0,
+      "status": "pass",
+      "time_s": 0.002543210983276367
+    },
+    {
+      "classname": "test_nexus_backend",
+      "file": "/mnt/c/SideProjects/Hardware/Nexus/tests/execution/test_nexus_backend.py",
+      "line": 183,
+      "message": null,
+      "name": "replay_benchmark_workloads",
+      "sim_time_ns": 9080.0,
+      "status": "pass",
+      "time_s": 0.3327596187591553
+    }
+  ],
+  "tests": 3,
+  "timing": null,
+  "unit": null,
+  "wall_s": 3.009340286254883,
+  "workload": "cocotb regression"
+}

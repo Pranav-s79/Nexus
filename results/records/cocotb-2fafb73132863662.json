@@ -1,0 +1,48 @@
+{
+  "architecture": null,
+  "artifacts": [
+    {
+      "path": "\\\\wsl.localhost\\Ubuntu-22.04\\home\\pranav\\.cache\\nexus\\v1\\width_1\\results.xml",
+      "role": "JUnit results",
+      "sha256": "7985c2f43b995f3a7987855a3d2fa3390493e92fa803abfac764db4f607d7f8b"
+    }
+  ],
+  "block": "alu_slice",
+  "build_dir": "width_1",
+  "campaign": "v1",
+  "clock_policy": "simulation",
+  "comparison_group": "cocotb|alu_slice",
+  "config": {
+    "width": 1
+  },
+  "demo": false,
+  "evidence": "simulated",
+  "failures": 0,
+  "id": "cocotb-2fafb73132863662",
+  "kind": "verification",
+  "mismatches": 0,
+  "revision": "v1",
+  "schema_version": 1,
+  "scope": "unit testbench (cocotb + Verilator)",
+  "seed": 1796945122,
+  "sim_time_ns": 64.0,
+  "source": "rtl_sim",
+  "status": "pass",
+  "testcases": [
+    {
+      "classname": "test_alu_slice",
+      "file": "/mnt/c/SideProjects/Hardware/Nexus/tests/execution/test_alu_slice.py",
+      "line": 48,
+      "message": null,
+      "name": "test_alu_slice",
+      "sim_time_ns": 64.0,
+      "status": "pass",
+      "time_s": 0.005797147750854492
+    }
+  ],
+  "tests": 1,
+  "timing": null,
+  "unit": null,
+  "wall_s": 0.005797147750854492,
+  "workload": "cocotb regression"
+}

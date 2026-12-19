@@ -1,0 +1,77 @@
+{
+  "architecture": "first_fit",
+  "artifacts": [
+    {
+      "path": "C:\\SideProjects\\Hardware\\Nexus\\fpga\\build\\optimization-v1\\benchmark-suite.json",
+      "role": "benchmark JSON",
+      "sha256": "1cfeab3d4a25edba9cf3cce1beef37e359c28af803253d3ed28b661fa5feeeb9"
+    }
+  ],
+  "block": "nexus_backend",
+  "campaign": "optimization-v1",
+  "clock_mhz": null,
+  "clock_policy": "cycles only",
+  "comparison_group": "cycle-model|208fd7e4477f|stall0",
+  "config": {
+    "fixed_slices": 2,
+    "input_ports": 8,
+    "issue_depth": 8,
+    "lanes": 2,
+    "mode": 1,
+    "output_ports": 8,
+    "queue_policy": "bypass",
+    "result_depth": 8,
+    "shift_units": 1,
+    "slice_width": 8,
+    "tag_width": 16,
+    "threads": 8
+  },
+  "cycles": 1026,
+  "demo": false,
+  "evidence": "simulated",
+  "id": "model-dce4cf975e8adc3a",
+  "kind": "benchmark",
+  "metrics": {
+    "issue_occupancy_peak": 8,
+    "issue_occupancy_sum": 6140,
+    "occupied_lane_slices": 8192,
+    "peak_issue_in_run": 2,
+    "result_occupancy_peak": 2,
+    "result_occupancy_sum": 2048,
+    "result_sha256": "509c8cd56e2d946704e0e3f9cf33ce8f7cde1698f98254caeca80a583a699199",
+    "used_slices": 8192
+  },
+  "mismatches": 0,
+  "mode": "first_fit",
+  "operations": 2048,
+  "preloaded_issue": 2,
+  "regime": "wide",
+  "revision": "optimization-v1",
+  "schema_version": 1,
+  "scope": "backend (predecoded, cycle model)",
+  "seed": 336170866003,
+  "source": "python_model",
+  "stall_every": 0,
+  "stalls": {
+    "credit": 0,
+    "ingress": 0,
+    "lane": 1023,
+    "output": 0,
+    "shift": 0
+  },
+  "status": "pass",
+  "target_mhz": null,
+  "tests": null,
+  "timing": null,
+  "unit": "instruction",
+  "width_histogram": [
+    0,
+    0,
+    0,
+    2048
+  ],
+  "work": 2048,
+  "workload": "full32",
+  "workload_id": "full32-208fd7e4",
+  "workload_sha256": "208fd7e4477f236d22d894460bd7d2ddf4ea385d0cd7c99338fd4b57bc317b7b"
+}

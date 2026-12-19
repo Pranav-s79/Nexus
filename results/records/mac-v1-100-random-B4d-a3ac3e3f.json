@@ -1,0 +1,66 @@
+{
+  "architecture": "B4d",
+  "artifacts": [
+    {
+      "path": "C:\\SideProjects\\Hardware\\Nexus\\fpga\\build\\mac-traces-01\\mac-v1-100-random.trace",
+      "role": "input trace",
+      "sha256": "673b893b4c9874d8890c4446bdb3e33a1955f26a1191c3f4e7d2644ab747d756"
+    },
+    {
+      "path": "C:\\SideProjects\\Hardware\\Nexus\\fpga\\build\\mac-traces-01\\mac-v1-100-random-B4d-a3ac3e3f.json",
+      "role": "record file",
+      "sha256": "fcc2b76417ea618e18bf033979f33d595664f6c3899b2c62cd11d24e70a72da4"
+    }
+  ],
+  "block": "MAC",
+  "bram": null,
+  "campaign": "mac-traces-01",
+  "clock_mhz": null,
+  "clock_policy": "cycle model",
+  "commit": "a3ac3e3f0af643833570f13c0a5f41532db67703",
+  "comparison_group": "mac-v1-100-random",
+  "compiler": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.4) 11.4.0",
+  "config": {
+    "arithmetic": "unsigned mod 2^32",
+    "contexts": 32,
+    "mac_mode": 7,
+    "ports": 4,
+    "stall_every": 0
+  },
+  "config_hash": "e9c788fde07687ed4365d673919a20e31582d7231ab2c02c761772cd02c226c5",
+  "cycles": 513,
+  "demo": false,
+  "dsp": null,
+  "evidence": "simulated",
+  "ff": null,
+  "id": "mac-v1-100-random-B4d-a3ac3e3f",
+  "kind": "benchmark",
+  "lut": null,
+  "mismatches": 0,
+  "notes": "Preloaded, first presentation through last drain. B4 uses legal prefix plans.",
+  "revision": "V1",
+  "schema_version": 1,
+  "scope": "Block",
+  "seed": 336170866003,
+  "source": "c_model",
+  "source_hashes": {
+    "benchmarks/mac.py": "0b014eaf8463f4bddee6f35f9332920ad43b40e419f56d25655854a1ac182af8",
+    "models/issue.c": "2a597d65c694bff69488789e9831c5b0ecbed7617fe15effe13e5967398539d4",
+    "models/reference.c": "cc01c35f4926fba8a2e65f0892b102e1b033231fc25f31ff699cc0ec2a55a395",
+    "models/reference.h": "199167135bfe2a048123b8030bd57c89546ebb908a437e08661a428b136774fc"
+  },
+  "stalls": {
+    "writeback": 0
+  },
+  "status": "pass",
+  "target_mhz": null,
+  "tests": 2080,
+  "timing": null,
+  "unit": "MAC",
+  "whs_ns": null,
+  "wns_ns": null,
+  "work": 2048,
+  "workload": "mac-v1-100-random",
+  "workload_hash": "673b893b4c9874d8890c4446bdb3e33a1955f26a1191c3f4e7d2644ab747d756",
+  "workload_id": "mac-v1-100-random"
+}

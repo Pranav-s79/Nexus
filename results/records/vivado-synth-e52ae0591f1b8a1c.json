@@ -1,0 +1,599 @@
+{
+  "architecture": "best_fit",
+  "artifacts": [
+    {
+      "path": "C:\\SideProjects\\Hardware\\Nexus\\fpga\\build\\prefix-trial\\utilization_synth.rpt",
+      "role": "utilization",
+      "sha256": "29f3257fce438aaedf1a4ec426564f9f70b535b06bf19891128efeec28987a9e"
+    },
+    {
+      "path": "C:\\SideProjects\\Hardware\\Nexus\\fpga\\build\\prefix-trial\\timing_synth.rpt",
+      "role": "timing summary",
+      "sha256": "4fe0fd25fd745c1a72a08d21f5f61b1971ef83f7da7cf0ab373436b0bb1f6d1c"
+    },
+    {
+      "path": "C:\\SideProjects\\Hardware\\Nexus\\fpga\\build\\prefix-trial\\summary.txt",
+      "role": "flow summary",
+      "sha256": "cf1fde481b3058ed336dc2ea6278f836ed10ad6cc5d71738d750876031020515"
+    },
+    {
+      "path": "C:\\SideProjects\\Hardware\\Nexus\\fpga\\build\\prefix-trial\\synth.dcp",
+      "role": "checkpoint",
+      "sha256": "67cd18aabd6f02a1d8674a4f7f23beffe0932a10d425e84f4a846021e2877a1b"
+    }
+  ],
+  "block": "nexus_backend",
+  "bram": 0.0,
+  "campaign": "prefix-trial",
+  "carry4": 260,
+  "check_timing": {
+    "constant_clock": 0,
+    "generated_clocks": 0,
+    "latch_loops": 0,
+    "loops": 0,
+    "multiple_clock": 0,
+    "no_clock": 0,
+    "no_input_delay": 0,
+    "no_output_delay": 0,
+    "partial_input_delay": 0,
+    "partial_output_delay": 0,
+    "pulse_width_clock": 0,
+    "unconstrained_internal_endpoints": 0
+  },
+  "clock_mhz": null,
+  "clock_policy": "fixed target",
+  "clocks": [
+    {
+      "mhz": 100.0,
+      "name": "nexus_clk",
+      "period_ns": 10.0
+    }
+  ],
+  "comparison_group": "vivado|nexus_backend|xc7a35tcpg236-1|100.0MHz|2026.1|synth",
+  "config": {
+    "fixed_slices": 2,
+    "input_ports": 2,
+    "issue_depth": 8,
+    "lanes": 2,
+    "mode": 0,
+    "output_ports": 2,
+    "result_depth": 8,
+    "slice_width": 8,
+    "tag_width": 16,
+    "threads": 8
+  },
+  "critical_logic_levels": 35,
+  "critical_route_pct": 80.83392226148409,
+  "demo": false,
+  "design_state": "Synthesized",
+  "drc": [],
+  "dsp": 0.0,
+  "evidence": "synthesized",
+  "failing_endpoints": 1774,
+  "ff": 2100.0,
+  "hold_failing_endpoints": null,
+  "id": "vivado-synth-e52ae0591f1b8a1c",
+  "kind": "implementation",
+  "lut": 7635.0,
+  "metrics": {
+    "routable_nets": null,
+    "routing_errors": null
+  },
+  "mismatches": null,
+  "notes": null,
+  "part": "xc7a35tcpg236-1",
+  "paths": [
+    {
+      "data_path_ns": 28.3,
+      "destination": "result_q_reg[2][value][31]/D",
+      "hops": [
+        {
+          "fanout": 82,
+          "incr_ns": 1.06,
+          "kind": "net",
+          "name": "issue_q_reg[0][length_n_0_][0]",
+          "path_ns": 2.489,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 6,
+          "incr_ns": 0.934,
+          "kind": "net",
+          "name": "result_q[6][value][22]_i_22_n_0",
+          "path_ns": 3.718,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 17,
+          "incr_ns": 0.958,
+          "kind": "net",
+          "name": "result_count[0]_i_47_n_0",
+          "path_ns": 4.8,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 7,
+          "incr_ns": 1.146,
+          "kind": "net",
+          "name": "result_count[0]_i_43_n_0",
+          "path_ns": 6.07,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 9,
+          "incr_ns": 0.943,
+          "kind": "net",
+          "name": "result_q[0][value][29]_i_66_n_0",
+          "path_ns": 7.137,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 6,
+          "incr_ns": 0.934,
+          "kind": "net",
+          "name": "result_q[6][value][19]_i_14_n_0",
+          "path_ns": 8.195,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 11,
+          "incr_ns": 0.948,
+          "kind": "net",
+          "name": "stall_cycles[0][3]_i_17_n_0",
+          "path_ns": 9.267,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 14,
+          "incr_ns": 0.953,
+          "kind": "net",
+          "name": "result_count[0]_i_56_n_0",
+          "path_ns": 10.344,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 1.122,
+          "kind": "net",
+          "name": "in_ready[1]_INST_0_i_78_n_0",
+          "path_ns": 11.59,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 9,
+          "incr_ns": 0.943,
+          "kind": "net",
+          "name": "in_ready[1]_INST_0_i_65_n_0",
+          "path_ns": 12.657,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 1.122,
+          "kind": "net",
+          "name": "used_slices[3]_i_114_n_0",
+          "path_ns": 13.903,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 13,
+          "incr_ns": 0.499,
+          "kind": "net",
+          "name": "result_count[0]_i_53_n_0",
+          "path_ns": 14.526,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 6,
+          "incr_ns": 0.934,
+          "kind": "net",
+          "name": "result_count[0]_i_35_n_0",
+          "path_ns": 15.584,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 12,
+          "incr_ns": 0.95,
+          "kind": "net",
+          "name": "result_count[0]_i_19_n_0",
+          "path_ns": 16.658,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 72,
+          "incr_ns": 0.54,
+          "kind": "net",
+          "name": "starts[7][0]",
+          "path_ns": 17.322,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 39,
+          "incr_ns": 0.978,
+          "kind": "net",
+          "name": "result_q[0][value][26]_i_21_n_0",
+          "path_ns": 18.424,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 19,
+          "incr_ns": 0.508,
+          "kind": "net",
+          "name": "result_q[0][value][7]_i_39_n_0",
+          "path_ns": 19.056,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 17,
+          "incr_ns": 1.167,
+          "kind": "net",
+          "name": "lane_op[0][0][0]",
+          "path_ns": 20.347,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.665,
+          "kind": "net",
+          "name": "result_q[0][value][3]_i_44_n_0",
+          "path_ns": 21.136,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.009,
+          "kind": "net",
+          "name": "result_q_reg[0][value][3]_i_31_n_0",
+          "path_ns": 21.782,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_q_reg[0][value][7]_i_36_n_0",
+          "path_ns": 21.899,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_q_reg[0][value][10]_i_64_n_0",
+          "path_ns": 22.016,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_q_reg[0][value][14]_i_91_n_0",
+          "path_ns": 22.133,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_q_reg[0][value][9]_i_36_n_0",
+          "path_ns": 22.25,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_q_reg[0][value][13]_i_44_n_0",
+          "path_ns": 22.367,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_q_reg[0][value][31]_i_77_n_0",
+          "path_ns": 22.484,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_q_reg[0][value][28]_i_46_n_0",
+          "path_ns": 22.601,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.942,
+          "kind": "net",
+          "name": "result_q_reg[0][value][31]_i_71_n_0",
+          "path_ns": 23.66,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 8,
+          "incr_ns": 0.487,
+          "kind": "net",
+          "name": "lane_carry[0][3]",
+          "path_ns": 24.271,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.449,
+          "kind": "net",
+          "name": "result_q[0][value][0]_i_38_n_0",
+          "path_ns": 24.844,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.46,
+          "kind": "net",
+          "name": "result_q[0][value][0]_i_23_n_0",
+          "path_ns": 25.428,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 6,
+          "incr_ns": 0.934,
+          "kind": "net",
+          "name": "result_q[0][value][30]_i_32_n_0",
+          "path_ns": 26.486,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.449,
+          "kind": "net",
+          "name": "result_q[0][value][31]_i_24_n_0",
+          "path_ns": 27.059,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 8,
+          "incr_ns": 0.94,
+          "kind": "net",
+          "name": "result_q[0][value][31]_i_8_n_0",
+          "path_ns": 28.123,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.902,
+          "kind": "net",
+          "name": "result_q[2][value][31]_i_2_n_0",
+          "path_ns": 29.149,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_next[2][value][31]",
+          "path_ns": 29.273,
+          "state": "unplaced"
+        }
+      ],
+      "level_mix": "CARRY4=9 LUT2=1 LUT3=2 LUT5=3 LUT6=20",
+      "logic_levels": 35,
+      "logic_ns": 5.424,
+      "requirement_ns": 10.0,
+      "route_ns": 22.876,
+      "slack_ns": -18.355,
+      "source": "issue_q_reg[0][length][0]/C"
+    }
+  ],
+  "primitives": {
+    "CARRY4": 260,
+    "FDRE": 2100,
+    "LUT1": 3,
+    "LUT2": 196,
+    "LUT3": 308,
+    "LUT4": 1658,
+    "LUT5": 1639,
+    "LUT6": 4191
+  },
+  "report_date": "Sun Dec 13 01:04:16 2026",
+  "resources": {
+    "BSCANE2": {
+      "available": 4.0,
+      "used": 0.0
+    },
+    "BUFGCTRL": {
+      "available": 32.0,
+      "used": 0.0
+    },
+    "BUFHCE": {
+      "available": 72.0,
+      "used": 0.0
+    },
+    "BUFIO": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "BUFMRCE": {
+      "available": 10.0,
+      "used": 0.0
+    },
+    "BUFR": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "Block RAM Tile": {
+      "available": 50.0,
+      "used": 0.0
+    },
+    "Bonded IOB": {
+      "available": 106.0,
+      "used": 0.0
+    },
+    "Bonded IPADs": {
+      "available": 10.0,
+      "used": 0.0
+    },
+    "Bonded OPADs": {
+      "available": 4.0,
+      "used": 0.0
+    },
+    "CAPTUREE2": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "DNA_PORT": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "DSPs": {
+      "available": 90.0,
+      "used": 0.0
+    },
+    "EFUSE_USR": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "F7 Muxes": {
+      "available": 16300.0,
+      "used": 0.0
+    },
+    "F8 Muxes": {
+      "available": 8150.0,
+      "used": 0.0
+    },
+    "FRAME_ECCE2": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "GTPE2_CHANNEL": {
+      "available": 2.0,
+      "used": 0.0
+    },
+    "IBUFDS": {
+      "available": 104.0,
+      "used": 0.0
+    },
+    "IBUFDS_GTE2": {
+      "available": 2.0,
+      "used": 0.0
+    },
+    "ICAPE2": {
+      "available": 2.0,
+      "used": 0.0
+    },
+    "IDELAYCTRL": {
+      "available": 5.0,
+      "used": 0.0
+    },
+    "IDELAYE2/IDELAYE2_FINEDELAY": {
+      "available": 250.0,
+      "used": 0.0
+    },
+    "ILOGIC": {
+      "available": 106.0,
+      "used": 0.0
+    },
+    "IN_FIFO": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "LUT as Logic": {
+      "available": 20800.0,
+      "used": 7635.0
+    },
+    "LUT as Memory": {
+      "available": 9600.0,
+      "used": 0.0
+    },
+    "MMCME2_ADV": {
+      "available": 5.0,
+      "used": 0.0
+    },
+    "OLOGIC": {
+      "available": 106.0,
+      "used": 0.0
+    },
+    "OUT_FIFO": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "PCIE_2_1": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "PHASER_IN/PHASER_IN_PHY": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "PHASER_OUT/PHASER_OUT_PHY": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "PHASER_REF": {
+      "available": 5.0,
+      "used": 0.0
+    },
+    "PHY_CONTROL": {
+      "available": 5.0,
+      "used": 0.0
+    },
+    "PLLE2_ADV": {
+      "available": 5.0,
+      "used": 0.0
+    },
+    "RAMB18": {
+      "available": 100.0,
+      "used": 0.0
+    },
+    "RAMB36/FIFO*": {
+      "available": 50.0,
+      "used": 0.0
+    },
+    "Register as Flip Flop": {
+      "available": 41600.0,
+      "used": 2100.0
+    },
+    "Register as Latch": {
+      "available": 41600.0,
+      "used": 0.0
+    },
+    "STARTUPE2": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "Slice LUTs*": {
+      "available": 20800.0,
+      "used": 7635.0
+    },
+    "Slice Registers": {
+      "available": 41600.0,
+      "used": 2100.0
+    },
+    "Unique Control Sets": {
+      "available": 8150.0,
+      "used": 5.0
+    },
+    "XADC": {
+      "available": 1.0,
+      "used": 0.0
+    }
+  },
+  "revision": "prefix-trial",
+  "rtl_sha256": null,
+  "rtl_snapshot": null,
+  "schema_version": 1,
+  "scope": "block (out-of-context)",
+  "source": "synthesis",
+  "status": "pass",
+  "target_mhz": 100.0,
+  "ths_ns": null,
+  "timing": "fail",
+  "tns_ns": -19368.99,
+  "tools": {
+    "vivado": "2026.1"
+  },
+  "unit": null,
+  "whs_ns": null,
+  "wns_ns": -18.355,
+  "workload": null
+}

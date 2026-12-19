@@ -1,0 +1,495 @@
+{
+  "architecture": "best_fit",
+  "artifacts": [
+    {
+      "path": "C:\\SideProjects\\Hardware\\Nexus\\fpga\\build\\alternate\\route\\utilization_synth.rpt",
+      "role": "utilization",
+      "sha256": "0d5e3fd4f4af162757d8b472d70a9595e8bb99502ff9e41cd14bdcaeac8ba859"
+    },
+    {
+      "path": "C:\\SideProjects\\Hardware\\Nexus\\fpga\\build\\alternate\\route\\timing_synth.rpt",
+      "role": "timing summary",
+      "sha256": "e4782b87e000084f9eb5d0f4e48230ca96c874dd3d15ea2fd556445c52de46ce"
+    },
+    {
+      "path": "C:\\SideProjects\\Hardware\\Nexus\\fpga\\build\\alternate\\route\\summary.txt",
+      "role": "flow summary",
+      "sha256": "53c1a7319dcad839cf571925ccaa3ad3fc94a05c5ebff7bc77d636cda81e4baa"
+    },
+    {
+      "path": "C:\\SideProjects\\Hardware\\Nexus\\fpga\\build\\alternate\\route\\synth.dcp",
+      "role": "checkpoint",
+      "sha256": "f32be5184e80943022d409d2f8b030c54621dd288a17b2ada2b96f5ad5ed1567"
+    }
+  ],
+  "block": "nexus_backend",
+  "bram": 0.0,
+  "campaign": "alternate",
+  "carry4": 218,
+  "check_timing": {
+    "constant_clock": 0,
+    "generated_clocks": 0,
+    "latch_loops": 0,
+    "loops": 0,
+    "multiple_clock": 0,
+    "no_clock": 0,
+    "no_input_delay": 0,
+    "no_output_delay": 0,
+    "partial_input_delay": 0,
+    "partial_output_delay": 0,
+    "pulse_width_clock": 0,
+    "unconstrained_internal_endpoints": 0
+  },
+  "clock_mhz": null,
+  "clock_policy": "fixed target",
+  "clocks": [
+    {
+      "mhz": 100.0,
+      "name": "nexus_clk",
+      "period_ns": 10.0
+    }
+  ],
+  "comparison_group": "vivado|nexus_backend|xc7a35tcpg236-1|100.0MHz|2026.1|synth",
+  "config": {
+    "fixed_slices": 2,
+    "input_ports": 3,
+    "issue_depth": 2,
+    "lanes": 1,
+    "mode": 0,
+    "output_ports": 1,
+    "result_depth": 2,
+    "slice_width": 16,
+    "tag_width": 5,
+    "threads": 3
+  },
+  "critical_logic_levels": 22,
+  "critical_route_pct": 62.08474826517053,
+  "demo": false,
+  "design_state": "Synthesized",
+  "drc": [],
+  "dsp": 0.0,
+  "evidence": "synthesized",
+  "failing_endpoints": 86,
+  "ff": 1078.0,
+  "hold_failing_endpoints": null,
+  "id": "vivado-synth-61adff98a462dec1",
+  "kind": "implementation",
+  "lut": 1036.0,
+  "metrics": {
+    "routable_nets": null,
+    "routing_errors": null
+  },
+  "mismatches": null,
+  "notes": null,
+  "part": "xc7a35tcpg236-1",
+  "paths": [
+    {
+      "data_path_ns": 13.546,
+      "destination": "result_q_reg[0][value][16]/D",
+      "hops": [
+        {
+          "fanout": 99,
+          "incr_ns": 0.84,
+          "kind": "net",
+          "name": "p_1_in[0]",
+          "path_ns": 2.269,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.46,
+          "kind": "net",
+          "name": "in_ready[0]_INST_0_i_7_n_0",
+          "path_ns": 3.024,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 47,
+          "incr_ns": 0.53,
+          "kind": "net",
+          "name": "in_ready[0]_INST_0_i_5_n_0",
+          "path_ns": 3.678,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 4,
+          "incr_ns": 0.473,
+          "kind": "net",
+          "name": "p_127_in",
+          "path_ns": 4.275,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 17,
+          "incr_ns": 0.958,
+          "kind": "net",
+          "name": "lane_op[0][0][0]",
+          "path_ns": 5.357,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 17,
+          "incr_ns": 0.505,
+          "kind": "net",
+          "name": "arithmetic_sum_i_35_n_0",
+          "path_ns": 5.986,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.665,
+          "kind": "net",
+          "name": "gen_slice[0].alu/result_q[0][value][3]_i_15_n_0",
+          "path_ns": 6.775,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.009,
+          "kind": "net",
+          "name": "result_q_reg[0][value][3]_i_9_n_0",
+          "path_ns": 7.421,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_q_reg[0][value][7]_i_9_n_0",
+          "path_ns": 7.538,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_21_n_0",
+          "path_ns": 7.655,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "arithmetic_sum_i_18_n_0",
+          "path_ns": 7.772,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.311,
+          "kind": "net",
+          "name": "arithmetic_sum_i_15_n_3",
+          "path_ns": 8.364,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 5,
+          "incr_ns": 0.477,
+          "kind": "net",
+          "name": "lane_carry[0][0]",
+          "path_ns": 9.208,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.665,
+          "kind": "net",
+          "name": "gen_slice[1].alu/arithmetic_sum_n_0",
+          "path_ns": 9.997,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.009,
+          "kind": "net",
+          "name": "result_q_reg[0][value][19]_i_9_n_0",
+          "path_ns": 10.643,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_q_reg[0][value][23]_i_9_n_0",
+          "path_ns": 10.76,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_q_reg[0][value][27]_i_9_n_0",
+          "path_ns": 10.877,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.618,
+          "kind": "net",
+          "name": "result_q_reg[0][value][31]_i_40_n_4",
+          "path_ns": 11.826,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 3,
+          "incr_ns": 0.467,
+          "kind": "net",
+          "name": "lane_result[0][1][15]",
+          "path_ns": 12.6,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.46,
+          "kind": "net",
+          "name": "result_q[0][value][15]_i_7_n_0",
+          "path_ns": 13.184,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 16,
+          "incr_ns": 0.503,
+          "kind": "net",
+          "name": "result_q[0][value][31]_i_15_n_0",
+          "path_ns": 13.811,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 2,
+          "incr_ns": 0.46,
+          "kind": "net",
+          "name": "result_q[0][value][16]_i_3_n_0",
+          "path_ns": 14.395,
+          "state": "unplaced"
+        },
+        {
+          "fanout": 1,
+          "incr_ns": 0.0,
+          "kind": "net",
+          "name": "result_next[0][value][16]",
+          "path_ns": 14.519,
+          "state": "unplaced"
+        }
+      ],
+      "level_mix": "CARRY4=9 LUT3=3 LUT4=1 LUT5=1 LUT6=8",
+      "logic_levels": 22,
+      "logic_ns": 5.136,
+      "requirement_ns": 10.0,
+      "route_ns": 8.41,
+      "slack_ns": -3.601,
+      "source": "result_count_reg[0]/C"
+    }
+  ],
+  "primitives": {
+    "CARRY4": 218,
+    "FDRE": 1078,
+    "LUT1": 2,
+    "LUT2": 26,
+    "LUT3": 25,
+    "LUT4": 148,
+    "LUT5": 310,
+    "LUT6": 587
+  },
+  "report_date": "Wed Dec  9 18:02:32 2026",
+  "resources": {
+    "BSCANE2": {
+      "available": 4.0,
+      "used": 0.0
+    },
+    "BUFGCTRL": {
+      "available": 32.0,
+      "used": 0.0
+    },
+    "BUFHCE": {
+      "available": 72.0,
+      "used": 0.0
+    },
+    "BUFIO": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "BUFMRCE": {
+      "available": 10.0,
+      "used": 0.0
+    },
+    "BUFR": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "Block RAM Tile": {
+      "available": 50.0,
+      "used": 0.0
+    },
+    "Bonded IOB": {
+      "available": 106.0,
+      "used": 0.0
+    },
+    "Bonded IPADs": {
+      "available": 10.0,
+      "used": 0.0
+    },
+    "Bonded OPADs": {
+      "available": 4.0,
+      "used": 0.0
+    },
+    "CAPTUREE2": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "DNA_PORT": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "DSPs": {
+      "available": 90.0,
+      "used": 0.0
+    },
+    "EFUSE_USR": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "F7 Muxes": {
+      "available": 16300.0,
+      "used": 0.0
+    },
+    "F8 Muxes": {
+      "available": 8150.0,
+      "used": 0.0
+    },
+    "FRAME_ECCE2": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "GTPE2_CHANNEL": {
+      "available": 2.0,
+      "used": 0.0
+    },
+    "IBUFDS": {
+      "available": 104.0,
+      "used": 0.0
+    },
+    "IBUFDS_GTE2": {
+      "available": 2.0,
+      "used": 0.0
+    },
+    "ICAPE2": {
+      "available": 2.0,
+      "used": 0.0
+    },
+    "IDELAYCTRL": {
+      "available": 5.0,
+      "used": 0.0
+    },
+    "IDELAYE2/IDELAYE2_FINEDELAY": {
+      "available": 250.0,
+      "used": 0.0
+    },
+    "ILOGIC": {
+      "available": 106.0,
+      "used": 0.0
+    },
+    "IN_FIFO": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "LUT as Logic": {
+      "available": 20800.0,
+      "used": 1036.0
+    },
+    "LUT as Memory": {
+      "available": 9600.0,
+      "used": 0.0
+    },
+    "MMCME2_ADV": {
+      "available": 5.0,
+      "used": 0.0
+    },
+    "OLOGIC": {
+      "available": 106.0,
+      "used": 0.0
+    },
+    "OUT_FIFO": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "PCIE_2_1": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "PHASER_IN/PHASER_IN_PHY": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "PHASER_OUT/PHASER_OUT_PHY": {
+      "available": 20.0,
+      "used": 0.0
+    },
+    "PHASER_REF": {
+      "available": 5.0,
+      "used": 0.0
+    },
+    "PHY_CONTROL": {
+      "available": 5.0,
+      "used": 0.0
+    },
+    "PLLE2_ADV": {
+      "available": 5.0,
+      "used": 0.0
+    },
+    "RAMB18": {
+      "available": 100.0,
+      "used": 0.0
+    },
+    "RAMB36/FIFO*": {
+      "available": 50.0,
+      "used": 0.0
+    },
+    "Register as Flip Flop": {
+      "available": 41600.0,
+      "used": 1078.0
+    },
+    "Register as Latch": {
+      "available": 41600.0,
+      "used": 0.0
+    },
+    "STARTUPE2": {
+      "available": 1.0,
+      "used": 0.0
+    },
+    "Slice LUTs*": {
+      "available": 20800.0,
+      "used": 1036.0
+    },
+    "Slice Registers": {
+      "available": 41600.0,
+      "used": 1078.0
+    },
+    "Unique Control Sets": {
+      "available": 8150.0,
+      "used": 4.0
+    },
+    "XADC": {
+      "available": 1.0,
+      "used": 0.0
+    }
+  },
+  "revision": "alternate",
+  "rtl_sha256": null,
+  "rtl_snapshot": null,
+  "schema_version": 1,
+  "scope": "block (out-of-context)",
+  "source": "synthesis",
+  "status": "pass",
+  "target_mhz": 100.0,
+  "ths_ns": null,
+  "timing": "fail",
+  "tns_ns": -188.59,
+  "tools": {
+    "vivado": "2026.1"
+  },
+  "unit": null,
+  "whs_ns": null,
+  "wns_ns": -3.601,
+  "workload": null
+}
