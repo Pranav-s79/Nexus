@@ -1,0 +1,731 @@
+{
+ "source": "specs/NEXUS_ARCHITECTURE.md rev 0.2; docs/V1_BACKEND.md; docs/MAC.md; docs/TRANSPORT.md",
+ "statuses": {
+  "verified": "RTL exists and passes its cocotb regression against the Python reference",
+  "rtl": "RTL exists; verification incomplete",
+  "modeled": "Behaviour exists only in the Python cycle model",
+  "proposed": "Working architecture in the specification; no model or RTL",
+  "deferred": "Conditional extension; only if measurements justify it"
+ },
+ "columns": [
+  "Host and memory",
+  "Frontend",
+  "Operands",
+  "Width and allocation",
+  "Execution",
+  "Completion",
+  "Accumulation"
+ ],
+ "components": [
+  {
+   "id": "host",
+   "name": "Host / dashboard",
+   "col": 0,
+   "row": 0,
+   "status": "verified",
+   "group": "host",
+   "summary": "Parses human-readable workloads, encodes protocol v1 frames, loads batches, starts runs and validates every response against the reference. Never sends precision or allocation in autonomous mode.",
+   "interfaces": [
+    "USB-UART 115200 8N1, 18-byte frames (protocol v1)",
+    "Schema-v1 result records"
+   ],
+   "decisions": [
+    "A35–A39",
+    "A44–A48"
+   ],
+   "files": [
+    "fpga/frames.py",
+    "dashboard/hardware.py",
+    "benchmarks/backend.py",
+    "benchmarks/mac.py"
+   ],
+   "blocks": []
+  },
+  {
+   "id": "transport",
+   "name": "UART framing + MAC lab controller",
+   "col": 0,
+   "row": 1,
+   "status": "verified",
+   "group": "host",
+   "summary": "Protocol v1: A5 01 0C command sequence payload[12] xor, little endian, one outstanding frame. RESET/LOAD/RUN/GET/NEXT over a 16-entry batch; RUN returns on-chip cycles. Simulated against the codec in test_lab.",
+   "interfaces": [
+    "RESET → build ID",
+    "LOAD ×≤16",
+    "RUN → cycles, completions",
+    "GET → result, tag, context, flags",
+    "NEXT"
+   ],
+   "decisions": [
+    "A35–A39"
+   ],
+   "files": [
+    "rtl/board/uart_frame.sv",
+    "rtl/board/mac_lab.sv",
+    "rtl/board/basys_mac.sv",
+    "docs/TRANSPORT.md"
+   ],
+   "blocks": [
+    "mac_lab",
+    "basys_mac"
+   ]
+  },
+  {
+   "id": "runctl",
+   "name": "Run control + counter snapshot",
+   "col": 0,
+   "row": 2,
+   "status": "rtl",
+   "group": "host",
+   "summary": "64-bit cycle and retired counters, slice usage, width histogram, stall and occupancy counters. Implemented inside the V1 backend; snapshot readout over UART is future work.",
+   "interfaces": [
+    "stats_clear",
+    "stats_enable",
+    "64-bit counters"
+   ],
+   "decisions": [
+    "A40–A43"
+   ],
+   "files": [
+    "rtl/execution/nexus_backend.sv"
+   ],
+   "blocks": [
+    "nexus_backend"
+   ]
+  },
+  {
+   "id": "imem",
+   "name": "Instruction BRAM",
+   "col": 0,
+   "row": 3,
+   "status": "proposed",
+   "group": "memory",
+   "summary": "Dual-port instruction memory shared by the two frontends. Host loads only while the core is halted. The MAC lab instead buffers a 16-entry batch.",
+   "interfaces": [
+    "2 read ports"
+   ],
+   "decisions": [
+    "A35–A39"
+   ],
+   "files": [],
+   "blocks": []
+  },
+  {
+   "id": "dmem",
+   "name": "Data BRAM (16 KiB)",
+   "col": 0,
+   "row": 4,
+   "status": "proposed",
+   "group": "memory",
+   "summary": "Shared 32-bit scratchpad with one LSU. Banking is a conditional extension that needs measured conflicts first.",
+   "interfaces": [
+    "32-bit words",
+    "aligned byte/half/word"
+   ],
+   "decisions": [
+    "A35–A39",
+    "A49–A51"
+   ],
+   "files": [],
+   "blocks": []
+  },
+  {
+   "id": "contexts",
+   "name": "8 thread contexts / PCs",
+   "col": 1,
+   "row": 0,
+   "status": "modeled",
+   "group": "frontend",
+   "summary": "Independent PCs and architectural state. The V1 backend models eight in-order contexts with one outstanding operation each.",
+   "interfaces": [
+    "thread ID (3 bits)"
+   ],
+   "decisions": [
+    "A35–A39"
+   ],
+   "files": [
+    "models/nexus.py"
+   ],
+   "blocks": []
+  },
+  {
+   "id": "frontend",
+   "name": "2 fetch/decode frontends",
+   "col": 1,
+   "row": 1,
+   "status": "proposed",
+   "group": "frontend",
+   "summary": "Single-issue interleaved frontends, four contexts each, ready-aware round robin. Together with two collectors they cap sustained input at two instructions per cycle.",
+   "interfaces": [
+    "RV32I decode"
+   ],
+   "decisions": [
+    "A01–A07",
+    "A35–A39"
+   ],
+   "files": [],
+   "blocks": []
+  },
+  {
+   "id": "iq",
+   "name": "Decoded instruction queue",
+   "col": 1,
+   "row": 2,
+   "status": "proposed",
+   "group": "frontend",
+   "summary": "Buffers decoded work between frontends and readiness control.",
+   "interfaces": [],
+   "decisions": [
+    "A15–A24"
+   ],
+   "files": [],
+   "blocks": []
+  },
+  {
+   "id": "dep",
+   "name": "Readiness / dependency control",
+   "col": 1,
+   "row": 3,
+   "status": "modeled",
+   "group": "frontend",
+   "summary": "In-order per thread, one in-flight instruction per thread initially. The backend enforces one outstanding operation per thread across both queues.",
+   "interfaces": [],
+   "decisions": [
+    "A15–A24"
+   ],
+   "files": [
+    "rtl/execution/nexus_backend.sv"
+   ],
+   "blocks": []
+  },
+  {
+   "id": "rf",
+   "name": "8 private register banks",
+   "col": 2,
+   "row": 0,
+   "status": "proposed",
+   "group": "operands",
+   "summary": "32×32-bit banks, 2R1W, x0 hard-wired to zero. LUTRAM target.",
+   "interfaces": [
+    "2R1W"
+   ],
+   "decisions": [
+    "A35–A39"
+   ],
+   "files": [],
+   "blocks": []
+  },
+  {
+   "id": "collect",
+   "name": "2 operand collectors",
+   "col": 2,
+   "row": 1,
+   "status": "proposed",
+   "group": "operands",
+   "summary": "Two operand-pair channels with staging, matched to frontend supply. Swept with frontend and writeback bandwidth.",
+   "interfaces": [],
+   "decisions": [
+    "A35–A39"
+   ],
+   "files": [],
+   "blocks": []
+  },
+  {
+   "id": "detect",
+   "name": "Lossless width detector",
+   "col": 2,
+   "row": 2,
+   "status": "verified",
+   "group": "operands",
+   "summary": "An operand fits a width when sign-extending its retained bits recreates the 32-bit value. A positive hint is a lower bound. Comparisons and failed proofs fall back to full width.",
+   "interfaces": [
+    "min_slices hint (0 = automatic)"
+   ],
+   "decisions": [
+    "A08–A10",
+    "A25–A32"
+   ],
+   "files": [
+    "rtl/execution/nexus_backend.sv"
+   ],
+   "blocks": [
+    "nexus_backend"
+   ]
+  },
+  {
+   "id": "window",
+   "name": "Issue queue / candidate window",
+   "col": 2,
+   "row": 3,
+   "status": "verified",
+   "group": "operands",
+   "summary": "Age-ordered issue queue (8 entries by default). A blocked request may be bypassed by a younger feasible request.",
+   "interfaces": [
+    "in_valid / in_ready per port"
+   ],
+   "decisions": [
+    "A15–A24",
+    "A33–A34"
+   ],
+   "files": [
+    "rtl/execution/nexus_backend.sv"
+   ],
+   "blocks": [
+    "nexus_backend"
+   ]
+  },
+  {
+   "id": "alloc",
+   "name": "Age-aware allocator",
+   "col": 3,
+   "row": 0,
+   "status": "verified",
+   "group": "allocation",
+   "summary": "Scans the age-ordered queue once per cycle. Best-fit chooses the tightest lane with room; first-fit the first. Placement is computed before result credits limit grants.",
+   "interfaces": [
+    "MODE 0 best-fit, 1 first-fit, 2 scalar, 3 fixed"
+   ],
+   "decisions": [
+    "A33–A34"
+   ],
+   "files": [
+    "rtl/execution/nexus_allocator.sv"
+   ],
+   "blocks": [
+    "nexus_backend"
+   ]
+  },
+  {
+   "id": "router",
+   "name": "Byte-granular operand router",
+   "col": 3,
+   "row": 1,
+   "status": "verified",
+   "group": "allocation",
+   "summary": "Global byte routing with disjoint one-hot enables; results keep thread and tag. Operations never cross lane boundaries.",
+   "interfaces": [],
+   "decisions": [
+    "A33–A34"
+   ],
+   "files": [
+    "rtl/execution/nexus_backend.sv"
+   ],
+   "blocks": [
+    "nexus_backend"
+   ]
+  },
+  {
+   "id": "maccmd",
+   "name": "MAC issue + width check",
+   "col": 3,
+   "row": 5,
+   "status": "verified",
+   "group": "mac",
+   "summary": "Up to four consecutive commands per cycle; the accepted prefix advances. B5 chooses the smallest legal width, B4 takes an explicit plan, B4d width hints only. One update per context per cycle preserves order.",
+   "interfaces": [
+    "action (accumulate/read/clear)",
+    "context = thread·4 + slot",
+    "signed",
+    "tag"
+   ],
+   "decisions": [
+    "A44–A48"
+   ],
+   "files": [
+    "rtl/execution/nexus_mac.sv",
+    "models/issue.c",
+    "docs/MAC.md"
+   ],
+   "blocks": [
+    "nexus_mac",
+    "MAC"
+   ]
+  },
+  {
+   "id": "lanes",
+   "name": "2 × 32-bit partitionable lanes",
+   "col": 4,
+   "row": 0,
+   "status": "verified",
+   "group": "execution",
+   "summary": "Four 8-bit slices per lane with independent operation control. One inferred adder per lane uses guard bits between slices to join, zero or one the carry.",
+   "interfaces": [
+    "per-slice opcode",
+    "join mask"
+   ],
+   "decisions": [
+    "A25–A32"
+   ],
+   "files": [
+    "rtl/execution/partitionable_lane.sv"
+   ],
+   "blocks": [
+    "partitionable_lane"
+   ]
+  },
+  {
+   "id": "slice",
+   "name": "ALU slice",
+   "col": 4,
+   "row": 1,
+   "status": "verified",
+   "group": "execution",
+   "summary": "WIDTH-bit ADD/SUB/AND/OR/XOR. SUB computes A + ~B + Cin; carry-out means no borrow. Reserved opcodes return zero.",
+   "interfaces": [
+    "a, b, opcode[2:0], carry_in → result, carry_out"
+   ],
+   "decisions": [
+    "A25–A32"
+   ],
+   "files": [
+    "rtl/execution/alu_slice.sv"
+   ],
+   "blocks": [
+    "alu_slice"
+   ]
+  },
+  {
+   "id": "shifter",
+   "name": "Shared 32-bit shifter",
+   "col": 4,
+   "row": 2,
+   "status": "verified",
+   "group": "execution",
+   "summary": "SLL/SRL/SRA on a shared right-shift datapath with bit reversal for SLL. Consumes no lane slices; the shift-pressure workload is bound by it.",
+   "interfaces": [],
+   "decisions": [
+    "A25–A32"
+   ],
+   "files": [
+    "rtl/execution/nexus_backend.sv"
+   ],
+   "blocks": [
+    "nexus_backend"
+   ]
+  },
+  {
+   "id": "branch",
+   "name": "Branch target / PC control",
+   "col": 4,
+   "row": 3,
+   "status": "proposed",
+   "group": "execution",
+   "summary": "Comparator reused from the ALU, separate target adder, per-thread branch pending, no speculation.",
+   "interfaces": [],
+   "decisions": [
+    "A35–A39"
+   ],
+   "files": [],
+   "blocks": []
+  },
+  {
+   "id": "lsu",
+   "name": "Shared load-store unit",
+   "col": 4,
+   "row": 4,
+   "status": "proposed",
+   "group": "execution",
+   "summary": "One LSU, aligned accesses, explicit faults, no cache.",
+   "interfaces": [],
+   "decisions": [
+    "A35–A39"
+   ],
+   "files": [],
+   "blocks": []
+  },
+  {
+   "id": "tiles",
+   "name": "4 × 4×4 multiplier tiles",
+   "col": 4,
+   "row": 5,
+   "status": "verified",
+   "group": "mac",
+   "summary": "Four independent 4×4 products or one combined 8×8 product. Signed mode uses a signed high nibble and unsigned low nibble; exhaustively verified in both domains.",
+   "interfaces": [],
+   "decisions": [
+    "A44–A48"
+   ],
+   "files": [
+    "rtl/execution/mac_tiles.sv"
+   ],
+   "blocks": [
+    "mac_tiles"
+   ]
+  },
+  {
+   "id": "complete",
+   "name": "Tagged completion / result queue",
+   "col": 5,
+   "row": 0,
+   "status": "verified",
+   "group": "completion",
+   "summary": "Shared result FIFO in grant order. The oldest results appear as a contiguous out_valid prefix; one out_ready acknowledges it.",
+   "interfaces": [
+    "out_valid prefix",
+    "out_ready"
+   ],
+   "decisions": [
+    "A11–A14"
+   ],
+   "files": [
+    "rtl/execution/nexus_backend.sv"
+   ],
+   "blocks": [
+    "nexus_backend"
+   ]
+  },
+  {
+   "id": "wb",
+   "name": "Reconstruct, writeback, retire",
+   "col": 5,
+   "row": 1,
+   "status": "verified",
+   "group": "completion",
+   "summary": "Narrow ADD/SUB results are extended with the first omitted bit, so 127 + 1 = 128 stays exact. Full-width execution keeps RV32I modular results.",
+   "interfaces": [
+    "32-bit result",
+    "error bit"
+   ],
+   "decisions": [
+    "A11–A14",
+    "A25–A32"
+   ],
+   "files": [
+    "rtl/execution/nexus_backend.sv"
+   ],
+   "blocks": [
+    "nexus_backend"
+   ]
+  },
+  {
+   "id": "combine",
+   "name": "Partial-product combiner",
+   "col": 5,
+   "row": 5,
+   "status": "verified",
+   "group": "mac",
+   "summary": "Shift-add reduction for combined mode: (AH·BH ≪ 8) + (AH·BL ≪ 4) + (AL·BH ≪ 4) + AL·BL.",
+   "interfaces": [],
+   "decisions": [
+    "A44–A48"
+   ],
+   "files": [
+    "rtl/execution/mac_tiles.sv"
+   ],
+   "blocks": [
+    "mac_tiles"
+   ]
+  },
+  {
+   "id": "acc",
+   "name": "Accumulator state bank",
+   "col": 6,
+   "row": 5,
+   "status": "verified",
+   "group": "mac",
+   "summary": "32 contexts (8 threads × 4 slots) of 32-bit modulo-2^32 state, decoupled from the tiles. Returns post-action state. Registered storage; no DSP or BRAM in the routed builds.",
+   "interfaces": [],
+   "decisions": [
+    "A44–A48"
+   ],
+   "files": [
+    "rtl/execution/nexus_mac.sv",
+    "models/reference.c"
+   ],
+   "blocks": [
+    "nexus_mac",
+    "MAC"
+   ]
+  },
+  {
+   "id": "attn",
+   "name": "Attention control / KV cache",
+   "col": 6,
+   "row": 4,
+   "status": "deferred",
+   "group": "mac",
+   "summary": "FSM or software command sequence reusing the MAC engine. KV quantization is lossy and needs accuracy measurement. Not mandatory until experiments justify it.",
+   "interfaces": [],
+   "decisions": [
+    "A49–A51"
+   ],
+   "files": [],
+   "blocks": []
+  },
+  {
+   "id": "cref",
+   "name": "C arithmetic oracle + issue model",
+   "col": 0,
+   "row": 5,
+   "status": "verified",
+   "group": "host",
+   "summary": "Independent fixed-width C reference for ALU and MAC arithmetic, and an explicit/automatic block issue model. Built with sanitizers; cross-checked against the V1 Python model and co-simulated with the MAC RTL.",
+   "interfaces": [
+    "shared library (ctypes)"
+   ],
+   "decisions": [
+    "A44–A48"
+   ],
+   "files": [
+    "models/reference.c",
+    "models/issue.c",
+    "models/reference.h",
+    "tests/reference.c",
+    "sim/reference.sh"
+   ],
+   "blocks": [
+    "MAC"
+   ]
+  }
+ ],
+ "edges": [
+  [
+   "host",
+   "transport"
+  ],
+  [
+   "transport",
+   "runctl"
+  ],
+  [
+   "transport",
+   "imem"
+  ],
+  [
+   "transport",
+   "dmem"
+  ],
+  [
+   "contexts",
+   "frontend"
+  ],
+  [
+   "imem",
+   "frontend"
+  ],
+  [
+   "frontend",
+   "iq"
+  ],
+  [
+   "iq",
+   "dep"
+  ],
+  [
+   "rf",
+   "collect"
+  ],
+  [
+   "dep",
+   "collect"
+  ],
+  [
+   "collect",
+   "detect"
+  ],
+  [
+   "detect",
+   "window"
+  ],
+  [
+   "window",
+   "alloc"
+  ],
+  [
+   "alloc",
+   "router"
+  ],
+  [
+   "router",
+   "lanes"
+  ],
+  [
+   "lanes",
+   "slice"
+  ],
+  [
+   "router",
+   "shifter"
+  ],
+  [
+   "router",
+   "branch"
+  ],
+  [
+   "router",
+   "lsu"
+  ],
+  [
+   "lsu",
+   "dmem"
+  ],
+  [
+   "alloc",
+   "maccmd"
+  ],
+  [
+   "maccmd",
+   "tiles"
+  ],
+  [
+   "tiles",
+   "combine"
+  ],
+  [
+   "combine",
+   "acc"
+  ],
+  [
+   "acc",
+   "complete"
+  ],
+  [
+   "lanes",
+   "complete"
+  ],
+  [
+   "shifter",
+   "complete"
+  ],
+  [
+   "branch",
+   "complete"
+  ],
+  [
+   "lsu",
+   "complete"
+  ],
+  [
+   "complete",
+   "wb"
+  ],
+  [
+   "wb",
+   "rf"
+  ],
+  [
+   "wb",
+   "contexts"
+  ],
+  [
+   "wb",
+   "dep"
+  ],
+  [
+   "complete",
+   "alloc"
+  ],
+  [
+   "wb",
+   "runctl"
+  ],
+  [
+   "acc",
+   "attn"
+  ],
+  [
+   "cref",
+   "maccmd"
+  ]
+ ]
+}

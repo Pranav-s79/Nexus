@@ -1,0 +1,11 @@
+{
+  "scan_roots": ["fpga/build", "sim/sim_build", "results/incoming", "results/jobs"],
+  "results_dir": "results",
+  "research_dir": "research",
+  "vivado": "C:/AMDDesignTools/2026.1/Vivado/bin/vivado.bat",
+  "wsl_distro": "Ubuntu-22.04",
+  "wsl_venv": "~/.venvs/nexus",
+  "hwflow": "hwflow",
+  "hwflow_homes": [],
+  "max_parallel_jobs": 1
+}
