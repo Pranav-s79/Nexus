@@ -6,6 +6,10 @@ The human is learning hardware design and owns architectural decisions. Implemen
 
 ## Toolchain and workflow
 
+- For autonomous MAC research, start with [the experiment index](docs/MAC.md) and [the specification](specs/NEXUS_ARCHITECTURE.md). Preserve tag `basys-b5-verified-20261219`. Keep candidate RTL on named branches until the evidence supports adoption. Discuss changes to the architecture contract, hardware requirements or research scope with the owner.
+- Record source revision, workload identity, tool settings, raw artifact hashes, failed runs and decisions. Compare like evidence and timing boundaries. Keep machine-specific reports in backed-up build directories. Use the existing dashboard without requiring hwflow.
+- Checkpoint and push scoped changes incrementally. Keep private application notes under ignored `career/` and include them only in local backups.
+
 - SystemVerilog synthesizable RTL; portable inference preferred over vendor-specific primitives unless justified by measured results.
 - Verilator 5.040 and cocotb 2.0.1; existing Python venv: `~/.venvs/nexus`.
 - Vivado for synthesis, implementation, timing and Basys 3 board deployment. Do not claim measurements that were not run.

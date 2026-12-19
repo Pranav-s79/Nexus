@@ -1,5 +1,13 @@
 # First block experiment
 
+## Experiment index
+
+- [Verified B5 baseline, UART recovery and physical checks](UART_DEBUG.md)
+- [Board evidence, tool versions and artifact hashes](../results/evidence/b5-20261219/manifest.json)
+- [Tile routing experiments, fixed-width controls and study exercises](MAC_ROUTING.md)
+
+## Execution contract
+
 [Revision 0.2](../specs/NEXUS_ARCHITECTURE.md) extends the [V1 backend](V1_BACKEND.md).
 Keep V1 timing, queues and workloads as controls. The new C issue experiment
 uses a single four-byte ALU lane or four multiplier tiles and a one-entry
