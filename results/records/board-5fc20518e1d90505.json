@@ -1,0 +1,54 @@
+{
+  "architecture": "B5",
+  "artifacts": [
+    {
+      "path": "results/evidence/b5-20261219/wide.json",
+      "role": "UART transcript",
+      "sha256": "ef2121c6af4c5811f1a7c247ae042a01d18dcd7cbe13b33b76212273d0d27759"
+    }
+  ],
+  "batches": [
+    {
+      "completions": 16,
+      "cycles": 17,
+      "entries": 16,
+      "first": 0
+    },
+    {
+      "completions": 16,
+      "cycles": 17,
+      "entries": 16,
+      "first": 16
+    }
+  ],
+  "bitstream_sha256": "f2f88324755a4bd99281c9068f331714d752f76d85bce2a9137f1df7570484f0",
+  "block": "basys_mac",
+  "build_id": "0x00000001",
+  "campaign": "Basys B5 December 2026",
+  "clock_basis": "100 MHz board oscillator divided by 8; configured frequency",
+  "clock_mhz": 12.5,
+  "clock_policy": "board clock as recorded",
+  "commit": "ea6d4d477dce999d0fbd35780ccaf375b7e87402",
+  "comparison_group": "board-mac|8bc6715e76c6",
+  "cycles": 34,
+  "demo": false,
+  "evidence": "measured",
+  "id": "board-5fc20518e1d90505",
+  "kind": "board",
+  "linked_implementation": null,
+  "measured_at": "2026-12-19T18:56:49+00:00",
+  "mismatches": 0,
+  "notes": "Cycles are counted on chip from first presentation to final completion; serial time excluded.",
+  "schema_version": 1,
+  "scope": "board (MAC lab)",
+  "source": "board",
+  "status": "pass",
+  "target_mhz": null,
+  "tests": 32,
+  "timing": null,
+  "unit": "MAC",
+  "work": 32,
+  "workload": "b5-lab-wide",
+  "workload_id": "8bc6715e76c6",
+  "workload_sha256": "8bc6715e76c671a74f8514cfc9194941cd04dd6f17312e62d4217c15749fa9b8"
+}

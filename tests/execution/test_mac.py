@@ -1,6 +1,8 @@
 import ctypes as c
+import json
 import os
 from itertools import product
+from pathlib import Path
 from random import Random
 
 import cocotb
@@ -59,6 +61,33 @@ async def compare(dut) -> None:
     await step([],False)
     await step([(19,35,0,0,4,5,8,0)])
     await step([],False,True)
+    if mode == 5 and size == 32:
+        # Replay the same batches on RTL and C. NEXT drains without resetting state.
+        captures = Path(__file__).resolve().parents[2] / "results/evidence/b5-20261219"
+        for name in ("wide", "mixed", "narrow", "chain", "signed"):
+            capture = json.loads((captures / f"{name}.json").read_text())
+            workload, measured = capture["workload"], capture["result"]
+            signed = int(workload["signedness"] == "signed")
+            await step([], reset=True)
+            pos = 0
+            for batch in measured["batches"]:
+                assert batch["first"] == pos
+                end = pos + batch["entries"]
+                cycles = 0
+                while pos < end:
+                    rows = [(op["a"], op["b"], 0, signed, 4*op["thread"]+op["acc"], op["tag"], 4, 0)
+                            for op in workload["operations"][pos:min(pos+4, end)]]
+                    issued = await step(rows)
+                    assert issued > 0, (name, pos)
+                    for j, row in enumerate(expected):
+                        reply = measured["responses"][pos+j]
+                        assert row == tuple(reply[k] for k in ("result","error","wide","context","tag"))
+                    pos += issued
+                    cycles += 1
+                await step([])
+                assert cycles + 1 == batch["cycles"], (name, batch, cycles)
+            assert pos == len(workload["operations"]) == len(measured["responses"])
+        await step([], reset=True)
     if mode == 5:
         # Include holes before wide operations and replay every blocked suffix.
         cases = [(3, 5, 0), (255, 17, 0), (0, 0, 1), (0, 0, 2), (256, 1, 0)]
