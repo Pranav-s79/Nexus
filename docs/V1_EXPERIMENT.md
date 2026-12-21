@@ -92,3 +92,66 @@ Yosys logs under the backend worktree in fpga/build/queue55.
     6BB43AB743D0A015554E79D3B75DA89180432826B09AB2CCD8D01F93A3B0FE8F  base.log
     7593F969D16B51ABCD06024D9B6079C7203222B62663C7E79311AAE66CF37BFB  new.log
     F02BA6E2E6FC850F93E34FCD357EA66AD0F19CD07CB72FC43D006439F980AC62  combined.log
+
+## Follow-up at f43fa1e · 20 December
+
+The source diff from 55c7e69 to f43fa1e is documentation only. Repeated
+the same default Vivado route with ISSUE_DEPTH 4 RESULT_DEPTH 4. Backend
+lint and four cocotb tests passed with those overrides. No routing errors.
+The path from issue slot 1 length bit 1 to result slot 1 value bit 26
+spent 12.295 ns in routing out of 16.125 ns total data delay.
+
+| Default route | LUT | FF | CARRY4 | Setup ns | Hold ns |
+|---|---:|---:|---:|---:|---:|
+| Depth 2 | 1321 | 1234 | 258 | −0.513 | −0.317 |
+| Depth 4 | 3080 | 1527 | 260 | −6.130 | −0.317 |
+
+Depth four recovers 101 cycles on the ready shift workload. Depth two
+needs a frequency ratio of 1357/1256 = 1.0804 to tie it on that workload.
+Depth four costs 2.33× as many LUTs. Prefer depth two for the next timing
+experiment. No achieved throughput follows from failing routes.
+
+### Basys 3 repeatability check
+
+COM6, 115200 8N1. The first python -m fpga.test_board timed out at RESET
+with 0/18 bytes. Checked Nexus.runs/impl_1/basys_mac.bit against the
+[B5 manifest](../results/evidence/b5-20261219/manifest.json) and reloaded
+that exact image through JTAG into volatile configuration. DONE=1. No
+flash write. The original timeout cause remains unknown. The same test
+then passed (build 1, 19 × 35 = 665, four parallel products, NEXT and RESET).
+
+Replayed the nine JSON files excluding manifest.json in filename order
+from results/evidence/b5-20261219. Each starts with RESET. Wrote each
+result.transcript tx frame, compared the 18-byte response byte for byte
+with rx and decoded command and sequence. All 830 matched, including
+390 GET and 25 RUN responses. No board claim for nexus_backend.
+
+| B5 trace | Completions | RUN cycles |
+|---|---:|---:|
+| chain | 32 | 34 |
+| narrow | 32 | 10 |
+| mixed | 32 | 29 |
+| signed | 6 | 6 |
+| wide | 32 | 34 |
+| matmul4-int4-ijk / ikj | 64 each | 56 / 20 |
+| matmul4-mixed-ijk / ikj | 64 each | 68 / 32 |
+
+Local SHA-256 under fpga/build/v1-q4-f43fa1e
+
+    EF2C944F9FD7B9AC951A30F8B68006A826ADF41D1847C3CC109815A7F1750FD0  drc_route.rpt
+    3A9673942E829E29309634368259AB075B00089CA3CD1CF770DEB11CD1BB9840  paths_route.rpt
+    79A8CB7BFF28FE7CF6F690E332CB576925270D939C82F9D40AB98DFD0EBC8374  route_status.rpt
+    8102FC137D5902B26CBC5F6F9150A70A3007545F2C14DD19E84E83FBFADBFD92  timing_route.rpt
+    59D05E999AC28F3B85797E98507835655DB36AFB73DF0E9BE108432F908EBF00  timing_synth.rpt
+    070E294F7946B8B0FFDE1488558DC52182DCBB40EAAC611BE51D5050F59815EA  utilization_route.rpt
+    5BB6E1D0B222C30D97AEF473FB4E7675D637F8C1F32B6CD0D77E79BE57641F16  utilization_synth.rpt
+    699211D672974FDD8422016934D16BF0334E414F5763272B3CEBA2E02ED6A1D5  board-retest.txt
+    B9F369CAEDFC48390E3485E64C23502F035BAA048CAAC89A88DB610690FEB8B8  board.txt
+    72ABD785464AE91D69D088C911DF86DAB7BCC7C6C04321E09E829F0BC5EA0BAA  clockInfo.txt
+    D04883A031D8397CC284165450827ACB00CBE6EACD9EC291AB8A6C0ECAC9B8A4  console.txt
+    1921F3F4540EB39CD62049B9671386E44615F7D3DF2BED37AA9B720EC46B6010  lint.txt
+    E2114B4EF56ECEC2187E2FADC4C75FA776EF431576427EFF63D86E5275B98815  program.txt
+    A0BEC6DAEF334ABABAED2411085807282BA1F3CB3865B21F7ADD6B9C854A3CEA  summary.txt
+    F354772FBDD51519A10087F5908C6CB8B666F0062B5A35A46EF39B64E30B5F3C  test.txt
+    764959E577B31F94DCE41731C09FA6BF05620E03CBF8688DD97E6976FFD18AC2  tight_setup_hold_pins.txt
+    6E2DD1CB3063393846B6DDD90EBE1CD5F72143C3A4EC062847F11C4431A0F095  replay.jsonl
