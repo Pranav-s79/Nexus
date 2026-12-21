@@ -25,6 +25,12 @@ make -C sim TARGET=lane SLICE_WIDTH=1 SLICES=2
 make -C sim lint TARGET=lane
 make -C sim TARGET=lane
 
+for target in imem dmem; do
+    for words in 2 1024 4096; do
+        make -C sim TARGET="$target" WORDS="$words" lint sim
+    done
+done
+
 run_backend() {
     make -C sim lint TARGET=backend "$@"
     make -C sim TARGET=backend "$@"

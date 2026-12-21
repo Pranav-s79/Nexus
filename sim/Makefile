@@ -2,7 +2,7 @@ SIM = verilator
 TOPLEVEL_LANG = verilog
 TARGET ?= alu
 BUILD_ROOT ?= sim_build
-export PYTHONPATH := $(abspath ../tests/execution):$(abspath ..)$(if $(PYTHONPATH),:$(PYTHONPATH))
+TEST_DIR = ../tests/execution
 
 ifeq ($(TARGET),alu)
 WIDTH ?= 8
@@ -43,6 +43,14 @@ VERILOG_SOURCES = $(abspath ../rtl/execution/mac_tiles.sv)
 COCOTB_TOPLEVEL = mac_tiles
 COCOTB_TEST_MODULES = test_tiles
 SIM_BUILD = $(BUILD_ROOT)/tiles
+else ifneq ($(filter imem dmem,$(TARGET)),)
+TEST_DIR = ../tests/memory
+export WORDS ?= $(if $(filter imem,$(TARGET)),1024,4096)
+VERILOG_SOURCES = $(abspath ../rtl/memory/nexus_$(TARGET).sv)
+COCOTB_TOPLEVEL = nexus_$(TARGET)
+COCOTB_TEST_MODULES = test_$(TARGET)
+SIM_BUILD = $(BUILD_ROOT)/$(TARGET)_$(WORDS)
+VERILATOR_FLAGS = -GWORDS=$(WORDS)
 else ifeq ($(TARGET),backend)
 MODE ?= 0
 LANES ?= 2
@@ -67,14 +75,15 @@ SIM_BUILD := $(subst $(space),,$(SIM_BUILD))
 VERILATOR_FLAGS = $(foreach p,$(CONFIG_PARAMETERS),-G$(p)=$($(p)))
 CUSTOM_SIM_DEPS += $(abspath ../models/nexus.py ../benchmarks/backend.py)
 else
-$(error Unknown TARGET '$(TARGET)'. Use alu, lane, backend, tiles, lab or mac)
+$(error Unknown TARGET '$(TARGET)'. Use alu, lane, backend, tiles, lab, mac, imem or dmem)
 endif
 
 COCOTB_RESULTS_FILE = $(SIM_BUILD)/results.xml
 VERILATOR_FLAGS += -Wall
 COMPILE_ARGS += $(VERILATOR_FLAGS)
 CUSTOM_COMPILE_DEPS += Makefile
-CUSTOM_SIM_DEPS += $(abspath ../tests/execution/$(COCOTB_TEST_MODULES).py)
+export PYTHONPATH := $(abspath $(TEST_DIR)):$(abspath ..)$(if $(PYTHONPATH),:$(PYTHONPATH))
+CUSTOM_SIM_DEPS += $(abspath $(TEST_DIR)/$(COCOTB_TEST_MODULES).py)
 
 include $(shell cocotb-config --makefiles)/Makefile.sim
 
