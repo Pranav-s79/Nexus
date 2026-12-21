@@ -31,6 +31,10 @@ for target in imem dmem; do
     done
 done
 
+for target in cpu cpu_lab; do
+    make -C sim TARGET="$target" lint sim
+done
+
 run_backend() {
     make -C sim lint TARGET=backend "$@"
     make -C sim TARGET=backend "$@"
