@@ -155,3 +155,23 @@ Local SHA-256 under fpga/build/v1-q4-f43fa1e
     F354772FBDD51519A10087F5908C6CB8B666F0062B5A35A46EF39B64E30B5F3C  test.txt
     764959E577B31F94DCE41731C09FA6BF05620E03CBF8688DD97E6976FFD18AC2  tight_setup_hold_pins.txt
     6E2DD1CB3063393846B6DDD90EBE1CD5F72143C3A4EC062847F11C4431A0F095  replay.jsonl
+
+### Alternate depth-two placement
+
+Reopened the original 55c7e69 depth-two synthesis checkpoint with Vivado
+2026.1 and four threads. Ran opt_design, place_design -directive Explore,
+phys_opt_design -directive AggressiveExplore and route_design -directive Explore.
+Zero routing errors. 1,482 LUTs, 1,237 FFs, 258 CARRY4. Setup −0.210 ns,
+overall hold −0.314 ns, internal hold +0.110 ns. Compared with the earlier
+post-route optimization this used 150 more LUTs and missed setup by another
+0.022 ns. Reject this strategy for area. Neither run closed timing.
+
+Local SHA-256 under fpga/build/v1-q2-place-f43fa1e
+
+    E0111A2BE6C786C43619F787B05DD500026AF1D762A445458CC62D5330F238AF  internal_hold.rpt
+    4610A7913E622E6D31B7CEC1666B7197BE76B33E9EF383FCDE5D4BF63F0EB5BD  internal_setup.rpt
+    2703C2E655A5DC85BFCB038C2468B449E7B1D2E8816FB69C33FECAF407EABB77  status_route.rpt
+    8B67CF970B168D0BA4CA9DBDB226C87A9B8D9CAC7B682FEE4093AD7014F76FBB  timing_route.rpt
+    89D929F8D8D62395D00C8EF5162173EFE96F0246A50EF6C2C01564870AB8FEDE  utilization_route.rpt
+    AFE8FFB81AB16C1A87B80D744E5529CA22501CB92E8FBF36B6B57FEBA310F879  place.tcl
+    5152A3EC4B811300F835F2E02F6302D26DF64CAF235D2FC55F3DE92039653282  synth.dcp
