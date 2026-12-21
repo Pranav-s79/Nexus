@@ -17,7 +17,7 @@ input,select{font:inherit;padding:6px;width:6em}output{display:block;font-weight
 <header><small>NEXUS &nbsp; / &nbsp; FPGA DESIGN NOTES &nbsp; / &nbsp; 20 DEC 2026</small>
 <h1>When does packing pay?</h1>
 <p>Two experiments on the Artix-7 explore the same question. Can sharing arithmetic deliver more useful work per second per LUT once scheduling, wires and storage count too?</p></header>
-<nav><a href="#map">01 Scope</a><a href="#alu">02 Arithmetic</a><a href="#issue">03 Issue</a><a href="#measure">04 Tradeoffs</a><a href="#mac">05 MAC</a><a href="#board">06 Board</a><a href="#prep">07 Interview</a></nav>
+<nav><a href="#map">01 Scope</a><a href="#frontend">Frontend</a><a href="#alu">02 Arithmetic</a><a href="#issue">03 Issue</a><a href="#measure">04 Tradeoffs</a><a href="#mac">05 MAC</a><a href="#board">06 Board</a><a href="#prep">07 Interview</a></nav>
 <section id="map"><h2>01 &nbsp; Draw the boundary first</h2>
 <p><strong>Thirty-second pitch.</strong> I built a predecoded execution backend that packs operations from independent threads into byte slices while preserving 32-bit results. I compared it with scalar and fixed-width controls. Two input and output ports hide most packing gains, so I measured the cost of the queues as well. In a separate FPGA experiment I tested how precision, accumulator conflicts and command order affect multiply-accumulate throughput.</p>
 <h3>What does “backend” mean here?</h3>
@@ -33,7 +33,21 @@ input,select{font:inherit;padding:6px;width:6em}output{display:block;font-weight
 <div class="flow"><span>2 inputs →</span><span>Width + busy check →</span><span>Issue queue →</span><span>Allocator →</span><span>2 lanes or shifter →</span><span>Result queue → 2 outputs</span></div>
 <b>Board lab &nbsp; / &nbsp; resident command batches</b>
 <div class="flow"><span>UART →</span><span>16 entries →</span><span>Prefix issue →</span><span>Products + state →</span><span>Bundle → GET</span></div>
-<p>The MAC lab uses its own scheduler. There is no V1-to-MAC pipeline here. Fetch, RV32I decode, thread register files, branch handling, an LSU and shared data memory remain integration targets. Ready inputs remove those bandwidth costs. See the <a href="architecture.html">system diagram</a>, <a href="ARCHITECTURE.md">working decisions</a> and <a href="../specs/NEXUS_ARCHITECTURE.md">research proposal</a>.</p></section>
+<p>The MAC lab uses its own scheduler. There is no V1-to-MAC pipeline here. A separate bring-up branch adds arithmetic decode, thread selection and register banks. Fetch, branch handling, an LSU and shared data memory remain integration targets. Ready inputs remove those bandwidth costs. See the <a href="architecture.html">system diagram</a>, <a href="ARCHITECTURE.md">working decisions</a> and <a href="../specs/NEXUS_ARCHITECTURE.md">research proposal</a>.</p></section>
+<section id="frontend"><h2>From instruction bits to operands</h2>
+<p>The <a href="FRONTEND.md">frontend experiment</a> supplies four independent streams of already fetched instruction words to a simulation harness. It demonstrates one collection channel. The processor proposal calls for two channels serving eight contexts. The harness deliberately leaves fetch and memory interfaces open.</p>
+<div class="flow"><span>Ready mask →</span><span>Round robin →</span><span>Decode →</span><span>Read bank →</span><span>V1 →</span><span>Write rd</span></div>
+<h3>Trace a dependent pair</h3>
+<pre>07f00093   ADDI x1, x0, 127     x1 ← 127
+00108093   ADDI x1, x1, 1       x1 ← 128</pre>
+<ol><li>The picker scans eligible contexts from its current priority. It rotates only when a request transfers. With all four ready, each wins once every four accepted picks.</li>
+<li>The decoder recognizes OP-IMM, extracts x1 as the destination and sign-extends the immediate. The first instruction reads x0, which always returns zero. No instruction asks the hardware for an 8-bit operation. V1 chooses the width.</li>
+<li>The harness uses the five-bit destination as the V1 tag. A busy mask keeps this context out of selection. Other contexts can proceed. The same x1 number in a different thread names different storage.</li>
+<li>When output ready is low, the result waits. The bank writes only on successful retirement. The next instruction can then read 127 and add one. Selecting it on the write edge without forwarding could capture the old value.</li></ol>
+<details><summary>Why no reset loop over the register bank?</summary><p>Only x0 has a fixed value. The test programs initialize every other register before reading it. Resetting all entries at once can prevent distributed RAM inference. Vivado used 48 memory LUTs inside the 113-LUT bank. The harness flushes pending work on reset while preserving committed data. This choice is local to the experiment.</p></details>
+<details><summary>How would you catch a decoder that mistakes MUL for ADD?</summary><p>Both use the same register opcode and funct3. Check funct7 as well. MUL sets it to one, so supported must be low. Test that no request enters the backend. An unsupported word still needs a future exception or dispatch policy.</p></details>
+<p>Four seeded programs retired 2,188 instructions under backpressure. A separate reset test discarded a stalled write of 9 and preserved the previously committed 7. These are RTL simulation results. The Basys board runs the separate MAC image.</p>
+</section>
 <section id="alu"><h2>02 &nbsp; From one bit to a full word</h2>
 <h3>One adder, two conventions</h3>
 <p>The combinational <a href="../rtl/execution/alu_slice.sv">ALU slice</a> widens both operands before adding. For ADD, seed carry with 0. For SUB, invert B and seed with 1. A continuation uses the prior carry in both cases. AND, OR and XOR ignore carry and clear carry-out. Slice encodings 5–7 return zero. The <a href="../rtl/execution/nexus_ops.sv">backend opcode space</a> is wider.</p>
@@ -104,7 +118,7 @@ input,select{font:inherit;padding:6px;width:6em}output{display:block;font-weight
 <section><h2>Which RTL changes earned their cost?</h2>
 <p>Each candidate starts from the same revision. These are Yosys mapping results. Compare rows only against their own control. A topological cell count has no units of time.</p>
 <div class="scroll"><table><tr><th>Experiment</th><th>Reasoning</th><th>Observed result</th></tr>
-<tr><td>ALU · 21f08e8</td><td>Only ADD and SUB consume the sum. Opcode bit zero can control B inversion even if logic opcodes toggle it.</td><td>16 LUT5 became LUT3 at width eight. Total stayed 25 LUTs. Switching power is unknown.</td></tr>
+<tr><td>ALU · 21f08e8</td><td>Only ADD and SUB consume the sum. Opcode bit zero can control B inversion even if logic opcodes toggle it.</td><td>16 LUT5 became LUT3 at width eight. Yosys stayed at 25 LUTs. Vivado independently mapped both versions to 18 LUTs and three CARRY4s. Keep the original.</td></tr>
 <tr><td>Allocator · faaf66b</td><td>Compare lane one occupancy directly against lane zero while checking whether lane zero fits.</td><td>332 → 315 standalone LUTs. Longest path fell from 26 to 24 cells. Worth routing in context.</td></tr>
 <tr><td>Queue logic · d845989</td><td>A surviving request cannot move backward or skip more entries than the result queue can accept. Only visible ports can retire.</td><td>8,024 → 8,200 estimated backend logic cells. Reject for area.</td></tr>
 <tr><td>Combined · 3c8a1c5</td><td>Test all three changes together with default queue sizes.</td><td>8,326 estimated backend logic cells. Local reductions did not add up.</td></tr></table></div>
