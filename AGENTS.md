@@ -11,6 +11,9 @@ The human is learning hardware design and owns architectural decisions. Implemen
 - Before anyone moves to a new block, another agent must review each block's RTL, tests and evidence. Record the reviewed revisions, findings and decision. Resolve findings and repeat review after changes. Keep unverified candidates experimental.
 - Require correctness first. Rank correct candidates by useful sustained throughput through drain, then timing, then area. Match workloads, interfaces, stalls and measurement boundaries. Distinguish modeled cycles from measured rates. Check routed setup and hold before claiming a usable clock. Record LUTs, FFs, BRAMs and DSPs.
 - Keep [the SVG architecture overview](docs/architecture.html), affected block pages and [review log](docs/blocks/results.html) current with each implementation or experiment. Explain the decision, alternatives, costs and evidence. Keep proposed connections distinct from tested paths and show where dynamic allocation wins, ties or loses.
+- Teach each block with a visual example. Trace real bit fields, values and clock edges in plain language before discussing hardware tradeoffs.
+- Keep all NEXUS work under the original Nexus directory. Use its ignored fpga/build/worktrees/ for additional checkouts, local sim_build/ or fpga/build/ for test outputs and local-backups/ for private backups. Exclude local-backups/ from its own backup inputs. Never create sibling test or backup directories under Hardware.
+- The first FPGA CPU uses eight threads, two fetch paths, one instruction in flight per thread, no speculation, 16 KiB shared data RAM and a separate MAC lab. Start with 4 KiB instruction RAM, per-thread start addresses, EBREAK for per-thread stop and an explicit fault mask.
 
 ## Toolchain and workflow
 
