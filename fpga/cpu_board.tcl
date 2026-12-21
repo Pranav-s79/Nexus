@@ -1,4 +1,4 @@
-﻿if {$argc != 1 || [file exists [lindex $argv 0]]} {
+if {$argc != 1 || [file exists [lindex $argv 0]]} {
     error "Supply a new directory for the CPU implementation"
 }
 set dir [file normalize [lindex $argv 0]]
