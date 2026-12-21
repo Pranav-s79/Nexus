@@ -176,3 +176,67 @@ Local SHA-256 under fpga/build/v1-q2-place-f43fa1e
     89D929F8D8D62395D00C8EF5162173EFE96F0246A50EF6C2C01564870AB8FEDE  utilization_route.rpt
     AFE8FFB81AB16C1A87B80D744E5529CA22501CB92E8FBF36B6B57FEBA310F879  place.tcl
     5152A3EC4B811300F835F2E02F6302D26DF64CAF235D2FC55F3DE92039653282  synth.dcp
+
+## Independent ALU and allocator review · 21 December 2026
+
+[Matched route table and decisions](blocks/results.html) · [Interactive allocator](blocks/allocator.html)
+
+Vivado 2026.1, xc7a35tcpg236-1, four threads, standalone nexus_backend,
+default counters, 10 ns clock and zero input/output delays. Use a fresh
+directory for each run. From each candidate source checkout run
+`vivado -mode batch -source fpga/implement_backend.tcl -tclargs OUTPUT MODE 2 route ISSUE_DEPTH D RESULT_DEPTH D`
+with the corresponding output directory, mode and depth below.
+
+| Candidate | Control | Mode | D | WNS ns | WHS ns | LUT | FF | Decision |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| 21f08e8 | 423ec08 | 2 | 2 | +0.359 | −0.317 | 987 | 1257 | Retain original scalar ALU |
+| faaf66b | 55c7e69 | 0 | 2 | −0.513 | −0.317 | 1321 | 1234 | Tie |
+| faaf66b | f43fa1e | 0 | 4 | −5.752 | −0.317 | 3067 | 1528 | Research only |
+
+The archived controls share execution RTL, Tcl and XDC. Both candidates
+preserve the operation schedule. The ALU loses 0.222 ns setup margin.
+The allocator gains 0.378 ns at depth four but still fails setup.
+All three routes have zero nets with routing errors, zero BRAM and zero
+DSPs. Each has partial port routing warnings and a CFGBVS-1 warning about
+missing configuration voltage properties. All fail overall hold. No
+hardware deployment, frequency sweep or physical throughput claim.
+
+Independent verification commit a14c599 on research/wave-test uses the
+same individual RTL files as the two candidates. Run `make -C sim lint sim`
+with WIDTH set to 1, 4, 8, 16, 32 or 65, or with TARGET=allocator,
+LANES set to 1, 2 or 3 and BEST_FIT set to 0 or 1. All 12 passed.
+Two preliminary shell quoting failures preceded simulation. Allocator
+coverage includes all four-request lengths 0 through 4 with 0 through 4
+credits plus 1,024 random cases per configuration (seed 0xA110C).
+
+On each candidate use `make -C sim TARGET=backend lint sim MODE=M ISSUE_DEPTH=D RESULT_DEPTH=D`
+with its table values and a distinct BUILD_ROOT. All three passed lint
+and 4/4 cocotb tests. In the arithmetic/backpressure test 3,167 operations
+retired in 4,021 cycles at depth two and 3,979 at depth four. The
+four-entry model replay never distinguished the two policies. The
+standalone allocator includes lengths 2, 3, 1, 2 with four credits to
+distinguish them. No change to the default RTL.
+
+Local report SHA-256 values
+
+    d116e90d0f5f69192e18baa3793f4f97b8555ab206a5368a6bd080c110aa5aa5  fpga/build/wave-21f08e8/summary.txt
+    8d0d28e6ea6fd94d3c9f0fcbe16627dec95a220eb0e5bd9bcc44b37a1e343286  fpga/build/wave-21f08e8/timing_route.rpt
+    847e8fd37385c8065c7ea948a33e0a80d8e2b704f3c754a25a7a05aa19df5e4b  fpga/build/wave-21f08e8/utilization_route.rpt
+    a6e2893cfbb4bdebfad947591533bd2608114ff30085d833eee7fc35fa88e631  fpga/build/wave-21f08e8/paths_route.rpt
+    11d8fa55855fd52c663f468f4e2ae778abe20ac7d74b1187c4d44e771520a2c0  fpga/build/wave-21f08e8/route_status.rpt
+    179731f6b30e7f569a501b04da32531e4eb4fda3b9dbd2abc7e50820b863f8e9  fpga/build/wave-21f08e8/drc_route.rpt
+    4effa6f87863aa27a8240eb58cb33f5fd72a3560829e2bebd4ad2f7986fcac7d  fpga/build/wave-21f08e8/vivado.log
+    4e610eec0ea7aefc508b09ea93f4b1331bf4aa24559045d795295e88cb99d60f  fpga/build/wave-faaf66b/summary.txt
+    2be7f5e8e8280abb67f79b7e0cfb6bb4388bee83b759b74ac1cd8e86f4f0fd11  fpga/build/wave-faaf66b/timing_route.rpt
+    0554a209a0ad23d48a4bacab0225243560ba9c7a6474946dc23de7508a32e4c3  fpga/build/wave-faaf66b/utilization_route.rpt
+    fb185859051e4b96464961c9121da747739d0b746e81e4db946acba9bf8e7092  fpga/build/wave-faaf66b/paths_route.rpt
+    4e4386b673eb50a8cdc0f67baac4f594fe50295000ac78fcbc043b6716c4725b  fpga/build/wave-faaf66b/route_status.rpt
+    dacc43ad9a2617d7f1f5277b02ee6467502519a54f4c5ebfa8327873b4fd4ee0  fpga/build/wave-faaf66b/drc_route.rpt
+    6b28dbc97ea2e9de422a68695a3a7290f6a4f6b9ef3f92c0eb433266d0f8d47a  fpga/build/wave-faaf66b/vivado.log
+    31fad66cd9e02003b5ec246846cfabeea6bde18a95dcdc0fcf7c2387c020981d  fpga/build/wave-q4-faaf66b/summary.txt
+    6de018102d271099bd8ad32ecbc7537342e21b3ec54f0b1f13c76d8b67883adf  fpga/build/wave-q4-faaf66b/timing_route.rpt
+    100dd745a089f468272aed5f351bc83ea4ec8d68268a37dba606621aead607d9  fpga/build/wave-q4-faaf66b/utilization_route.rpt
+    1cf05c4a8ea546cdc9a54be7288e90a9543d852ab884a46b558cea14324e63c2  fpga/build/wave-q4-faaf66b/paths_route.rpt
+    3b848da9001dfb71b5081ddff287f19db88c2d8eba3229e4ee9caddf39e25a94  fpga/build/wave-q4-faaf66b/route_status.rpt
+    6ac59d9358c03cfd6d7b838658c996dec7c3a2f52cb5a5f4e7715d3c8e0f147b  fpga/build/wave-q4-faaf66b/drc_route.rpt
+    a5a98eab50131afeecb80978817f0efdcb1b3f886f6b2356a5d758cf9c87743d  fpga/build/wave-q4-faaf66b/vivado.log

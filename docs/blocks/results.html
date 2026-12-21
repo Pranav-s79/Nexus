@@ -33,9 +33,11 @@
 <tr><td>Scalar · 2 · control</td><td>+0.581</td><td>−0.334</td><td>960</td><td>1,256</td></tr>
 <tr><td>Scalar · 2 · ALU</td><td>+0.359</td><td>−0.317</td><td>987</td><td>1,257</td></tr>
 <tr><td>Packed · 2 · control</td><td>−0.513</td><td>−0.317</td><td>1,321</td><td>1,234</td></tr>
-<tr><td>Packed · 2 · allocator</td><td>−0.513</td><td>−0.317</td><td>1,321</td><td>1,234</td></tr></table></div>
+<tr><td>Packed · 2 · allocator</td><td>−0.513</td><td>−0.317</td><td>1,321</td><td>1,234</td></tr>
+<tr><td>Packed · 4 · control</td><td>−6.130</td><td>−0.317</td><td>3,080</td><td>1,527</td></tr>
+<tr><td>Packed · 4 · allocator</td><td>−5.752</td><td>−0.317</td><td>3,067</td><td>1,528</td></tr></table></div>
 <p><strong>ALU 21f08e8</strong> · Keep the original. Same operation schedule, 0.222 ns less setup margin and 27 extra LUTs in the candidate. Both builds miss overall hold.</p>
-<p><strong>Allocator faaf66b</strong> · The two-entry backend ties. Two operations always have room in two lanes, so this window cannot expose the four-request fragmentation example.</p>
+<p><strong>Allocator faaf66b</strong> · The two-entry backend ties. Two arithmetic operations always have room in two lanes, so this window cannot expose the four-request fragmentation example. At depth four the candidate gains 0.378 ns of setup margin and saves 13 LUTs at a cost of one flip-flop. The critical path still runs from issue length to the result queue. Keep this candidate on its research branch. One route with negative slack cannot establish a throughput gain.</p>
 <p class="note">Vivado warned of incomplete port routing in these standalone runs. No integrated clock or board speed is claimed. These experiments preserve the V1 default and the verified B5 release.</p>
 <h2>Independent checks</h2>
 <p>Separate ALU and allocator reviewers inspected the candidates. A verification agent wrote tests on branch research/wave-test at a14c599. The two individual module sources match those in that test revision. The integration reviewer checked the inversion condition, strict tie handling, valid prefix, result credits and test expectations.</p>

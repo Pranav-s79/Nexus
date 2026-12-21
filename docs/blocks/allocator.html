@@ -42,7 +42,7 @@
 <p>In the starting example, first-fit strands two individual bytes. Best-fit puts C next to B, leaving two adjacent bytes for D. With three result credits both policies grant three. Try changing the sizes or credits to find ties. This example models one issue decision with four visible arithmetic requests.</p>
 <h2>Reduce the decision path</h2>
 <p>Precompute the last legal start as four minus length. For lane 1, the only possible earlier winner is lane 0. Candidate faaf66b compares occupancies directly while checking fit. Later lanes still compare with the current winner. A strict comparison preserves ties.</p>
-<p class="note">Standalone mapping went from 332 to 315 LUTs. Check the <a href="results.html">full route</a> before interpreting this as a speedup. On wide mixed traffic both policies finish in 676 cycles.</p>
+<p class="note">Standalone mapping went from 332 to 315 LUTs. The <a href="results.html">four-entry backend route</a> saves 13 LUTs but misses its setup target by 5.752 ns. On wide mixed traffic both policies finish in 676 cycles.</p>
 <h2>Inspect the evidence</h2>
 <p><a href="../../rtl/execution/nexus_allocator.sv">Allocator RTL</a> · <a href="../V1_EXPERIMENT.md">Experiment</a></p>
 </article></main>
