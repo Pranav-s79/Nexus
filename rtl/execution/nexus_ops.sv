@@ -10,8 +10,7 @@ package nexus_ops;
     localparam logic [3:0] SRL  = 4'd8;
     localparam logic [3:0] SRA  = 4'd9;
 
-    localparam int DYNAMIC = 0;
-    localparam int FIRST_FIT = 1;
-    localparam int SCALAR = 2;
-    localparam int FIXED = 3;
+    typedef enum int {
+        DYNAMIC = 0, FIRST_FIT = 1, SCALAR = 2, FIXED = 3
+    } allocation_mode_t;
 endpackage
