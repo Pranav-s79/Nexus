@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review log · NEXUS</title>
+<link rel="stylesheet" href="../blocks/guide.css"></head>
+<body><header><a href="../architecture.html">NEXUS</a>
+<a href="../architecture.html#system">Block diagram</a><a href="../blocks/results.html">Evidence</a><a href="../project-guide.html">Lab guide ↗</a></header>
+<main class="layout">
+<aside aria-label="Block index"><a href="frontend.html">01 &nbsp;Thread picker</a>
+<a href="decode.html">02 &nbsp;Decoder</a>
+<a href="registers.html">03 &nbsp;Register bank</a>
+<a href="width.html">04 &nbsp;Width detector</a>
+<a href="queues.html">05 &nbsp;Issue queue</a>
+<a href="allocator.html">06 &nbsp;Allocator</a>
+<a href="lanes.html">07 &nbsp;Arithmetic lanes</a>
+<a href="shifter.html">08 &nbsp;Shifter</a>
+<a href="retire.html">09 &nbsp;Result queue</a>
+<a href="memory.html">10 &nbsp;Memory plan</a>
+<a href="transport.html">11 &nbsp;UART and buffers</a>
+<a href="mac.html">12 &nbsp;MAC scheduler</a>
+<a href="tiles.html">13 &nbsp;MAC tiles</a>
+<a href="accumulators.html">14 &nbsp;Accumulators</a>
+<a aria-current="page" href="results.html">15 &nbsp;Review log</a>
+</aside>
+<article><small>15 &nbsp; / &nbsp; 21 December 2026 · FPGA</small>
+<h1>Which changes earned their cost?</h1>
+<p class="lead">Compare the same useful work first. Use post-route setup and hold to judge the clock, then compare area. A positive setup number alone cannot establish throughput.</p>
+
+<h2>Two independent RTL candidates</h2>
+<p>Vivado 2026.1, xc7a35tcpg236-1, four threads, 10 ns clock, counters on. Each pair has matching issue and result depths, two input and output ports, eight threads and two lanes. Slack is in nanoseconds. Each route used zero BRAM and DSP blocks.</p>
+<div class="scroll"><table>
+<tr><th>Backend · depth</th><th>Setup</th><th>Hold</th><th>LUTs</th><th>FFs</th></tr>
+<tr><td>Scalar · 2 · control</td><td>+0.581</td><td>−0.334</td><td>960</td><td>1,256</td></tr>
+<tr><td>Scalar · 2 · ALU</td><td>+0.359</td><td>−0.317</td><td>987</td><td>1,257</td></tr>
+<tr><td>Packed · 2 · control</td><td>−0.513</td><td>−0.317</td><td>1,321</td><td>1,234</td></tr>
+<tr><td>Packed · 2 · allocator</td><td>−0.513</td><td>−0.317</td><td>1,321</td><td>1,234</td></tr></table></div>
+<p><strong>ALU 21f08e8</strong> · Keep the original. Same operation schedule, 0.222 ns less setup margin and 27 extra LUTs in the candidate. Both builds miss overall hold.</p>
+<p><strong>Allocator faaf66b</strong> · The two-entry backend ties. Two operations always have room in two lanes, so this window cannot expose the four-request fragmentation example.</p>
+<p class="note">Vivado warned of incomplete port routing in these standalone runs. No integrated clock or board speed is claimed. These experiments preserve the V1 default and the verified B5 release.</p>
+<h2>Independent checks</h2>
+<p>Separate ALU and allocator reviewers inspected the candidates. A verification agent wrote tests on branch research/wave-test at a14c599. The two individual module sources match those in that test revision. The integration reviewer checked the inversion condition, strict tie handling, valid prefix, result credits and test expectations.</p>
+<p>Verilator and cocotb passed at ALU widths 1, 4, 8, 16, 32 and 65. Each of six allocator configurations (one to three lanes × two policies) passed 3,125 exhaustive four-request cases with credits and 1,024 seeded cases including invalid tails. The tests exercise the modules independently.</p>
+<p>All four backend tests passed on each routed candidate configuration. The four-entry backend suite never distinguished first-fit from best-fit in a model replay. The standalone tests cover that gap. The interactive example also matched the Python model for all 2,560 combinations of widths, credits and policy.</p>
+<h2>Earlier routing experiments</h2>
+<p>The V1 fit-limit and guarded-adder changes reduced eight-entry setup failure from 26.102 to 16.744 ns and saved 314 LUTs. A separate two-entry experiment routed operands before grants. It gained 0.212 ns of setup margin at a cost of 62 LUTs and still missed setup. Across 14 matched cases, scalar and packed took exactly the same cycles. See the <a href="../project-guide.html">lab guide</a> for the equivalence checks.</p>
+<h2>What remains open?</h2>
+<p>Full processor integration, realistic interface timing, memory bandwidth and a matched physical clock for wide issue remain open. The board-tested MAC rates are a separate experiment. ASIC work follows FPGA review.</p>
+<h2>Inspect the evidence</h2>
+<p><a href="../V1_EXPERIMENT.md">V1 measurement record</a> · <a href="../MAC_ABLATION.md">MAC study</a> · <a href="../V1_BACKEND.md">Simulation contract</a></p>
+</article></main>
+<footer><a href="../architecture.html">← System map</a><a href="frontend.html">Thread picker →</a></footer></body></html>

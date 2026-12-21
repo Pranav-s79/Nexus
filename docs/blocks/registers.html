@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Register bank · NEXUS</title>
+<link rel="stylesheet" href="../blocks/guide.css"></head>
+<body><header><a href="../architecture.html">NEXUS</a>
+<a href="../architecture.html#system">Block diagram</a><a href="../blocks/results.html">Evidence</a><a href="../project-guide.html">Lab guide ↗</a></header>
+<main class="layout">
+<aside aria-label="Block index"><a href="frontend.html">01 &nbsp;Thread picker</a>
+<a href="decode.html">02 &nbsp;Decoder</a>
+<a aria-current="page" href="registers.html">03 &nbsp;Register bank</a>
+<a href="width.html">04 &nbsp;Width detector</a>
+<a href="queues.html">05 &nbsp;Issue queue</a>
+<a href="allocator.html">06 &nbsp;Allocator</a>
+<a href="lanes.html">07 &nbsp;Arithmetic lanes</a>
+<a href="shifter.html">08 &nbsp;Shifter</a>
+<a href="retire.html">09 &nbsp;Result queue</a>
+<a href="memory.html">10 &nbsp;Memory plan</a>
+<a href="transport.html">11 &nbsp;UART and buffers</a>
+<a href="mac.html">12 &nbsp;MAC scheduler</a>
+<a href="tiles.html">13 &nbsp;MAC tiles</a>
+<a href="accumulators.html">14 &nbsp;Accumulators</a>
+<a href="results.html">15 &nbsp;Review log</a>
+</aside>
+<article><small>03 &nbsp; / &nbsp; Frontend branch · simulated</small>
+<h1>Why give each thread a bank?</h1>
+<p class="lead">A private bank keeps register 5 in one context independent of register 5 in every other context.</p>
+
+<h2>Two reads and one write</h2>
+<p>Each 32 × 32-bit array reads two addresses combinationally and updates one at the rising edge. Reading a destination around that edge returns the old value before it and the new value after settling. Register x0 always reads zero. Software initializes the others.</p>
+<h2>Pay for ports or wait a cycle</h2>
+<p>Two immediate reads suit distributed RAM. The standalone bank mapped to 113 LUTs including 48 memory LUTs. Synchronous block RAM would change when operands arrive and could require replication. Eight logical banks would store 1 KiB before replication.</p>
+<p class="note">The four-thread harness stalls a dependent read on the retirement edge. Forwarding could remove that wait at the cost of another selection path. All address pairs were tested.</p>
+<h2>Inspect the evidence</h2>
+<p><a href="../FRONTEND.md">Frontend tests and RTL</a></p>
+</article></main>
+<footer><a href="../architecture.html">← System map</a><a href="width.html">Width detector →</a></footer></body></html>

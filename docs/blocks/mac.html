@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAC scheduler · NEXUS</title>
+<link rel="stylesheet" href="../blocks/guide.css"></head>
+<body><header><a href="../architecture.html">NEXUS</a>
+<a href="../architecture.html#system">Block diagram</a><a href="../blocks/results.html">Evidence</a><a href="../project-guide.html">Lab guide ↗</a></header>
+<main class="layout">
+<aside aria-label="Block index"><a href="frontend.html">01 &nbsp;Thread picker</a>
+<a href="decode.html">02 &nbsp;Decoder</a>
+<a href="registers.html">03 &nbsp;Register bank</a>
+<a href="width.html">04 &nbsp;Width detector</a>
+<a href="queues.html">05 &nbsp;Issue queue</a>
+<a href="allocator.html">06 &nbsp;Allocator</a>
+<a href="lanes.html">07 &nbsp;Arithmetic lanes</a>
+<a href="shifter.html">08 &nbsp;Shifter</a>
+<a href="retire.html">09 &nbsp;Result queue</a>
+<a href="memory.html">10 &nbsp;Memory plan</a>
+<a href="transport.html">11 &nbsp;UART and buffers</a>
+<a aria-current="page" href="mac.html">12 &nbsp;MAC scheduler</a>
+<a href="tiles.html">13 &nbsp;MAC tiles</a>
+<a href="accumulators.html">14 &nbsp;Accumulators</a>
+<a href="results.html">15 &nbsp;Review log</a>
+</aside>
+<article><small>12 &nbsp; / &nbsp; Basys 3 · separate experiment</small>
+<h1>When do four fixed multipliers win?</h1>
+<p class="lead">The MAC lab asks whether combining small multipliers for wider work is worth the routing and scheduling it needs.</p>
+
+<h2>Choose what a tile can do</h2>
+<p>Dynamic B5 can use four nibble tiles independently or combine them for one byte product. Hybrid gives port zero a byte multiplier and keeps three nibble multipliers. Direct8 gives all four ports a byte multiplier. It can run narrow inputs too.</p>
+<h2>Keep updates ordered</h2>
+<p>Accept the oldest conflict-free prefix and retry the suffix. Two commands for the same accumulator cannot issue together. A stalled completion blocks new work until output space returns. This interface differs from the V1 queue, where younger work can pass a blocked entry.</p>
+<h2>Compare 384 useful MACs through drain</h2>
+<div class="scroll"><table>
+<tr><th>Board</th><th>MHz</th><th>Original cycles</th><th>Scheduled cycles</th></tr>
+<tr><td>B5 LVT</td><td>25</td><td>283</td><td>211</td></tr>
+<tr><td>Hybrid LVT</td><td>25</td><td>266</td><td>206</td></tr>
+<tr><td>Direct8 LVT</td><td>25</td><td>216</td><td>144</td></tr>
+<tr><td>Hybrid LVT</td><td>75</td><td>266</td><td>206</td></tr>
+<tr><td>Direct8 LVT</td><td>75</td><td>216</td><td>144</td></tr></table></div>
+<p>At 75 MHz, Direct8 moves from 133.33 to 200 MMAC/s when the host reorders independent chains within batches. Only two matrix streams change. The hardware is identical. Hybrid uses 307 fewer LUTs at this clock but reaches 139.81 MMAC/s scheduled.</p>
+<p>Adding a product register costs one drain cycle per batch. Across 24 batches, 144 becomes 168 cycles at unchanged issue spacing. It takes 87.5 MHz to tie the scheduled 75 MHz single-stage result. That is a break-even calculation.</p>
+<p class="note">The verified release remains B5 at 12.5 MHz. The LVT designs are research builds. Direct8 missed setup at 100 MHz by 2.528 ns. R01 direct tile binding was rejected and R02 early products remains experimental.</p>
+<h2>Inspect the evidence</h2>
+<p><a href="../MAC.md">MAC contract</a> · <a href="../MAC_ABLATION.md">Board comparisons</a> · <a href="../MAC_ROUTING.md">Tile routing</a> · <a href="../../benchmarks/mac_dse.py">Scheduling model</a></p>
+</article></main>
+<footer><a href="../architecture.html">← System map</a><a href="tiles.html">MAC tiles →</a></footer></body></html>

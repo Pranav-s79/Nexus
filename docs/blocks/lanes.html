@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arithmetic lanes · NEXUS</title>
+<link rel="stylesheet" href="../blocks/guide.css"></head>
+<body><header><a href="../architecture.html">NEXUS</a>
+<a href="../architecture.html#system">Block diagram</a><a href="../blocks/results.html">Evidence</a><a href="../project-guide.html">Lab guide ↗</a></header>
+<main class="layout">
+<aside aria-label="Block index"><a href="frontend.html">01 &nbsp;Thread picker</a>
+<a href="decode.html">02 &nbsp;Decoder</a>
+<a href="registers.html">03 &nbsp;Register bank</a>
+<a href="width.html">04 &nbsp;Width detector</a>
+<a href="queues.html">05 &nbsp;Issue queue</a>
+<a href="allocator.html">06 &nbsp;Allocator</a>
+<a aria-current="page" href="lanes.html">07 &nbsp;Arithmetic lanes</a>
+<a href="shifter.html">08 &nbsp;Shifter</a>
+<a href="retire.html">09 &nbsp;Result queue</a>
+<a href="memory.html">10 &nbsp;Memory plan</a>
+<a href="transport.html">11 &nbsp;UART and buffers</a>
+<a href="mac.html">12 &nbsp;MAC scheduler</a>
+<a href="tiles.html">13 &nbsp;MAC tiles</a>
+<a href="accumulators.html">14 &nbsp;Accumulators</a>
+<a href="results.html">15 &nbsp;Review log</a>
+</aside>
+<article><small>07 &nbsp; / &nbsp; V1 · implemented</small>
+<h1>How can adjacent sums stay independent?</h1>
+<p class="lead">Each packed lane has four byte slices. Guard bits control which byte boundaries pass a carry, letting the FPGA infer one wide adder.</p>
+
+<h2>Try 0xff + 1 in the low byte</h2>
+<p>The low byte becomes zero. For a separate operation above it, the next byte must ignore that carry. For a joined 16-bit operation, the upper byte must receive it. Guard operands select the behavior at each boundary.</p>
+<div class="scroll"><table>
+<tr><th>Guard pair</th><th>Effect</th><th>Use</th></tr>
+<tr><td>00</td><td>Clear carry</td><td>New addition</td></tr>
+<tr><td>10</td><td>Pass carry</td><td>Joined arithmetic</td></tr>
+<tr><td>11</td><td>Set carry</td><td>New subtraction</td></tr></table></div>
+<h2>Why share hardware?</h2>
+<p>Subtraction inverts B and seeds one. Carry out means no borrow. Logic operations ignore carry. Full-width comparisons reuse subtraction. Guard bits add width but avoid a separate chain of carry selectors between byte adders.</p>
+<h2>Scalar control</h2>
+<p>The scalar backend instantiates a 32-bit ALU. Candidate 21f08e8 uses opcode bit zero to invert B. Only ADD and SUB select the sum, so OR and reserved odd opcodes must remain independent of that inversion. Eight-bit synthesis tied at 18 LUTs and three CARRY4s per version.</p>
+<p class="note">Shifts leave the lanes and use a <a href="shifter.html">shared barrel shifter</a>.</p>
+<h2>Inspect the evidence</h2>
+<p><a href="../../rtl/execution/partitionable_lane.sv">Packed RTL</a> · <a href="../../rtl/execution/alu_slice.sv">Scalar RTL</a> · <a href="../v1-walkthrough.html#carry">Carry diagram</a></p>
+</article></main>
+<footer><a href="../architecture.html">← System map</a><a href="shifter.html">Shifter →</a></footer></body></html>

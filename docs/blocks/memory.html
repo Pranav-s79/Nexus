@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memory plan · NEXUS</title>
+<link rel="stylesheet" href="../blocks/guide.css"></head>
+<body><header><a href="../architecture.html">NEXUS</a>
+<a href="../architecture.html#system">Block diagram</a><a href="../blocks/results.html">Evidence</a><a href="../project-guide.html">Lab guide ↗</a></header>
+<main class="layout">
+<aside aria-label="Block index"><a href="frontend.html">01 &nbsp;Thread picker</a>
+<a href="decode.html">02 &nbsp;Decoder</a>
+<a href="registers.html">03 &nbsp;Register bank</a>
+<a href="width.html">04 &nbsp;Width detector</a>
+<a href="queues.html">05 &nbsp;Issue queue</a>
+<a href="allocator.html">06 &nbsp;Allocator</a>
+<a href="lanes.html">07 &nbsp;Arithmetic lanes</a>
+<a href="shifter.html">08 &nbsp;Shifter</a>
+<a href="retire.html">09 &nbsp;Result queue</a>
+<a aria-current="page" href="memory.html">10 &nbsp;Memory plan</a>
+<a href="transport.html">11 &nbsp;UART and buffers</a>
+<a href="mac.html">12 &nbsp;MAC scheduler</a>
+<a href="tiles.html">13 &nbsp;MAC tiles</a>
+<a href="accumulators.html">14 &nbsp;Accumulators</a>
+<a href="results.html">15 &nbsp;Review log</a>
+</aside>
+<article><small>10 &nbsp; / &nbsp; FPGA resources · integration planned</small>
+<h1>Where do the bits live?</h1>
+<p class="lead">SRAM describes the storage technology. On this FPGA, distributed RAM uses memory-capable LUTs and block RAM uses dedicated tiles. Flip-flops are useful for small state with many simultaneous accesses.</p>
+
+<h2>Budget ports before bytes</h2>
+<p>Write down depth, width, reads and writes per cycle, read latency, reset behavior and what happens on an address collision. Then describe those semantics as an RTL array. Vivado infers compatible hardware. Inspect utilization and timing after routing to see what it actually built.</p>
+<div class="scroll"><table>
+<tr><th>Storage</th><th>Logical size</th><th>Implementation</th></tr>
+<tr><td>V1 queues</td><td>8 + 8 entries</td><td>Register arrays with compaction</td></tr>
+<tr><td>Frontend bank</td><td>32 × 32 bits</td><td>Distributed RAM per context</td></tr>
+<tr><td>MAC commands</td><td>16 × 88 bits</td><td>Four read positions</td></tr>
+<tr><td>MAC replies</td><td>16 × 64 bits</td><td>Four write positions</td></tr>
+<tr><td>B5 accumulators</td><td>32 × 32 bits</td><td>Resettable registers</td></tr>
+<tr><td>LVT candidate</td><td>32 × 32 logical bits</td><td>Replicated distributed RAM</td></tr></table></div>
+<p>The B5 board report counts 240 distributed RAM LUTs and zero block RAM tiles across the design. The Direct8 LVT board at 75 MHz uses 496 memory LUTs and zero block RAM tiles. These totals describe separate builds.</p>
+<h2>How would we allocate instruction RAM?</h2>
+<p>The Basys 3 has 50 tiles of 36 Kibit, or 225 KiB of nominal storage including parity bits. As a sizing example, 1,024 instructions × 32 bits need 4 KiB of payload. A 1,024 × 36 configuration fits one tile with four unused bits per word. For aligned byte addresses, bits 11 through 2 select the word. A separate range check must prevent aliasing.</p>
+<p>Fetch would present an address before a clock edge and consume the synchronous read afterward. A second client such as a loader needs a port or arbitration. A load/store path must define write enables and collision behavior. No address map or tile reservation has been approved.</p>
+<h2>When do more banks help?</h2>
+<p>Four independent 32-bit reads in one cycle need 128 bits of useful bandwidth. Four single-read banks can supply that if addresses land in different banks. With bank = word index modulo four, words 0, 4, 8 and 12 collide. Replication helps reads but makes writes more expensive. See the <a href="accumulators.html">latest-writer design</a>.</p>
+<p class="note"><a href="https://docs.amd.com/r/en-US/ug901-vivado-synthesis/Choosing-Between-Distributed-RAM-and-Dedicated-Block-RAM">AMD’s inference guide</a> explains why read timing matters. Instruction and data BRAM, an LSU and a banked scratchpad remain future work. An ASIC would need SRAM macros with compatible ports and latency. FPGA timing and resource counts cannot predict that layout.</p>
+<h2>Inspect the evidence</h2>
+<p><a href="../../specs/NEXUS_ARCHITECTURE.md">Part budget</a> · <a href="../../rtl/board/mac_lab.sv">Board buffers</a> · <a href="../MAC_ABLATION.md">Accumulator study</a></p>
+</article></main>
+<footer><a href="../architecture.html">← System map</a><a href="transport.html">UART and buffers →</a></footer></body></html>

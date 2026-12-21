@@ -10,6 +10,7 @@ The human is learning hardware design and owns architectural decisions. Implemen
 - Work on independent FPGA blocks concurrently. Assign different agents to write RTL and verification for each block. Derive expected behavior from the approved contract independently of the implementation.
 - Before anyone moves to a new block, another agent must review each block's RTL, tests and evidence. Record the reviewed revisions, findings and decision. Resolve findings and repeat review after changes. Keep unverified candidates experimental.
 - Require correctness first. Rank correct candidates by useful sustained throughput through drain, then timing, then area. Match workloads, interfaces, stalls and measurement boundaries. Distinguish modeled cycles from measured rates. Check routed setup and hold before claiming a usable clock. Record LUTs, FFs, BRAMs and DSPs.
+- Keep [the SVG architecture overview](docs/architecture.html), affected block pages and [review log](docs/blocks/results.html) current with each implementation or experiment. Explain the decision, alternatives, costs and evidence. Keep proposed connections distinct from tested paths and show where dynamic allocation wins, ties or loses.
 
 ## Toolchain and workflow
 

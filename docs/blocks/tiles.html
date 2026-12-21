@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAC tiles · NEXUS</title>
+<link rel="stylesheet" href="../blocks/guide.css"></head>
+<body><header><a href="../architecture.html">NEXUS</a>
+<a href="../architecture.html#system">Block diagram</a><a href="../blocks/results.html">Evidence</a><a href="../project-guide.html">Lab guide ↗</a></header>
+<main class="layout">
+<aside aria-label="Block index"><a href="frontend.html">01 &nbsp;Thread picker</a>
+<a href="decode.html">02 &nbsp;Decoder</a>
+<a href="registers.html">03 &nbsp;Register bank</a>
+<a href="width.html">04 &nbsp;Width detector</a>
+<a href="queues.html">05 &nbsp;Issue queue</a>
+<a href="allocator.html">06 &nbsp;Allocator</a>
+<a href="lanes.html">07 &nbsp;Arithmetic lanes</a>
+<a href="shifter.html">08 &nbsp;Shifter</a>
+<a href="retire.html">09 &nbsp;Result queue</a>
+<a href="memory.html">10 &nbsp;Memory plan</a>
+<a href="transport.html">11 &nbsp;UART and buffers</a>
+<a href="mac.html">12 &nbsp;MAC scheduler</a>
+<a aria-current="page" href="tiles.html">13 &nbsp;MAC tiles</a>
+<a href="accumulators.html">14 &nbsp;Accumulators</a>
+<a href="results.html">15 &nbsp;Review log</a>
+</aside>
+<article><small>13 &nbsp; / &nbsp; B5 · board tested</small>
+<h1>How do four small multipliers form one large product?</h1>
+<p class="lead">One tile multiplies two four-bit values. In narrow mode the four tiles work independently. In wide mode they compute four pieces of a single byte multiplication.</p>
+
+<h2>Split each byte in two</h2>
+<p>Write A as 16 × H + L and B as 16 × J + K. Multiplying gives four terms. The low term L × K stays in place. Shift the cross terms L × J and H × K left four bits, and shift H × J left eight bits. Sum all four into product zero.</p>
+<h2>Try 0x23 × 0x14</h2>
+<p>The bytes represent 35 and 20. The low term gives 3 × 4 = 12. The cross terms give (3 × 1 + 2 × 4) × 16 = 176. The high term gives 2 × 1 × 256 = 512. The sum is 700.</p>
+<h2>Keep the low nibble unsigned</h2>
+<p>For a signed byte, only its upper nibble carries the sign. For example, 0xFF is (−1 × 16) + 15. Treating the lower 15 as −1 would give −17. The RTL corrects unsigned partial products before reconstruction.</p>
+<p class="note">The B5 reconstruction cut used 446 LUTs. Four direct byte multipliers used 348 in the same synthesis study. Reusing small multipliers adds selection and addition logic. See the <a href="mac.html">whole-board comparison</a> before choosing.</p>
+<h2>Inspect the evidence</h2>
+<p><a href="../../rtl/execution/mac_tiles.sv">Tile RTL</a> · <a href="../MAC_ABLATION.md">Synthesis study</a></p>
+</article></main>
+<footer><a href="../architecture.html">← System map</a><a href="accumulators.html">Accumulators →</a></footer></body></html>

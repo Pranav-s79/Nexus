@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Decoder · NEXUS</title>
+<link rel="stylesheet" href="../blocks/guide.css"></head>
+<body><header><a href="../architecture.html">NEXUS</a>
+<a href="../architecture.html#system">Block diagram</a><a href="../blocks/results.html">Evidence</a><a href="../project-guide.html">Lab guide ↗</a></header>
+<main class="layout">
+<aside aria-label="Block index"><a href="frontend.html">01 &nbsp;Thread picker</a>
+<a aria-current="page" href="decode.html">02 &nbsp;Decoder</a>
+<a href="registers.html">03 &nbsp;Register bank</a>
+<a href="width.html">04 &nbsp;Width detector</a>
+<a href="queues.html">05 &nbsp;Issue queue</a>
+<a href="allocator.html">06 &nbsp;Allocator</a>
+<a href="lanes.html">07 &nbsp;Arithmetic lanes</a>
+<a href="shifter.html">08 &nbsp;Shifter</a>
+<a href="retire.html">09 &nbsp;Result queue</a>
+<a href="memory.html">10 &nbsp;Memory plan</a>
+<a href="transport.html">11 &nbsp;UART and buffers</a>
+<a href="mac.html">12 &nbsp;MAC scheduler</a>
+<a href="tiles.html">13 &nbsp;MAC tiles</a>
+<a href="accumulators.html">14 &nbsp;Accumulators</a>
+<a href="results.html">15 &nbsp;Review log</a>
+</aside>
+<article><small>02 &nbsp; / &nbsp; Frontend branch · simulated</small>
+<h1>Which instructions can enter?</h1>
+<p class="lead">The decoder turns a subset of RV32I into the same operation codes used by the predecoded backend.</p>
+
+<h2>Separate legality from the opcode</h2>
+<p>An unsupported word clears the output fields. Zero is also the code for ADD. Gating admission with <code>supported</code> prevents an illegal instruction from silently performing arithmetic. Trap handling belongs to future processor integration.</p>
+<h2>Choose the second operand</h2>
+<p>OP reads rs2. OP-IMM normally sign-extends 12 bits, even for SLTIU, where the comparison itself is unsigned. Immediate shifts check the upper encoding before using the low five bits. This keeps invalid shift patterns out of execution.</p>
+<p class="note">10,368 instruction words checked. Standalone Vivado synthesis used 41 LUTs. A decoder area count tells us little about the final fetch-to-issue delay.</p>
+<h2>Inspect the evidence</h2>
+<p><a href="../FRONTEND.md">Frontend tests and RTL</a></p>
+</article></main>
+<footer><a href="../architecture.html">← System map</a><a href="registers.html">Register bank →</a></footer></body></html>

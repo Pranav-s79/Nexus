@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accumulators · NEXUS</title>
+<link rel="stylesheet" href="../blocks/guide.css"></head>
+<body><header><a href="../architecture.html">NEXUS</a>
+<a href="../architecture.html#system">Block diagram</a><a href="../blocks/results.html">Evidence</a><a href="../project-guide.html">Lab guide ↗</a></header>
+<main class="layout">
+<aside aria-label="Block index"><a href="frontend.html">01 &nbsp;Thread picker</a>
+<a href="decode.html">02 &nbsp;Decoder</a>
+<a href="registers.html">03 &nbsp;Register bank</a>
+<a href="width.html">04 &nbsp;Width detector</a>
+<a href="queues.html">05 &nbsp;Issue queue</a>
+<a href="allocator.html">06 &nbsp;Allocator</a>
+<a href="lanes.html">07 &nbsp;Arithmetic lanes</a>
+<a href="shifter.html">08 &nbsp;Shifter</a>
+<a href="retire.html">09 &nbsp;Result queue</a>
+<a href="memory.html">10 &nbsp;Memory plan</a>
+<a href="transport.html">11 &nbsp;UART and buffers</a>
+<a href="mac.html">12 &nbsp;MAC scheduler</a>
+<a href="tiles.html">13 &nbsp;MAC tiles</a>
+<a aria-current="page" href="accumulators.html">14 &nbsp;Accumulators</a>
+<a href="results.html">15 &nbsp;Review log</a>
+</aside>
+<article><small>14 &nbsp; / &nbsp; MAC lab · research candidate</small>
+<h1>How do four writers share 128 bytes?</h1>
+<p class="lead">Eight threads each own four 32-bit accumulator slots. The difficulty is serving four simultaneous accesses while preserving the newest value.</p>
+
+<h2>Start with the simple bank</h2>
+<p>The verified B5 array resets every word to zero. With four possible writers, each word needs selection logic. The independent 32-context accumulator cut used 3,892 LUTs and 1,247 flip-flops including completion registers.</p>
+<h2>Remember the latest writer</h2>
+<p>The live value table (LVT) gives each port its own distributed RAM. A valid bit and two owner bits per context select the most recent copy. Port 2 writes 7 to context 6. Port 0 reads that copy, adds 5 and writes 12 to its own bank. Owner 6 now points to port 0.</p>
+<p>Reset clears validity so old RAM data cannot leak. The scheduler forbids two writers to the same context in a group. The equivalent cut used 1,287 LUTs and 319 flip-flops, including 256 memory LUTs within that LUT total.</p>
+<h2>Why avoid simple striping?</h2>
+<p>Four modulo banks can match the LVT on the matrix suite. A stride-four stream repeatedly hits one bank. For 4,096 byte updates the model takes 4,352 cycles with four banks and 1,280 with the LVT. The LVT spends replication and selection logic to avoid those conflicts.</p>
+<h2>Inspect the evidence</h2>
+<p><a href="../MAC.md">MAC contract</a> · <a href="../MAC_ABLATION.md">Board comparisons</a> · <a href="../../rtl/execution/nexus_mac.sv">Baseline accumulator</a></p>
+</article></main>
+<footer><a href="../architecture.html">← System map</a><a href="results.html">Review log →</a></footer></body></html>

@@ -15,7 +15,8 @@ below should not be added together.
 | research/backend-queues d845989 | An unissued entry only moves toward the head and by at most the number of result slots. Only visible results release busy bits. | Whole backend estimated logic cells 8,024 → 8,200. Reject for area. |
 | research/v1-combined 3c8a1c5 | All three changes together | Whole backend 8,326 estimated logic cells. Reject for area. |
 
-No candidate above was routed. ALU lint, cocotb and combinational equivalence
+The initial screen preceded the [ALU and allocator routes](blocks/results.html).
+ALU lint, cocotb and combinational equivalence
 passed for widths 1, 4, 8, 16, 32 and 65. The isolated Yosys 0.9 synth_xilinx
 comparison required equivalent syntax conversion on both inputs after parser
 and ABC path failures. Allocator default equivalence passed 126/126, lint

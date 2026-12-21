@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shifter · NEXUS</title>
+<link rel="stylesheet" href="../blocks/guide.css"></head>
+<body><header><a href="../architecture.html">NEXUS</a>
+<a href="../architecture.html#system">Block diagram</a><a href="../blocks/results.html">Evidence</a><a href="../project-guide.html">Lab guide ↗</a></header>
+<main class="layout">
+<aside aria-label="Block index"><a href="frontend.html">01 &nbsp;Thread picker</a>
+<a href="decode.html">02 &nbsp;Decoder</a>
+<a href="registers.html">03 &nbsp;Register bank</a>
+<a href="width.html">04 &nbsp;Width detector</a>
+<a href="queues.html">05 &nbsp;Issue queue</a>
+<a href="allocator.html">06 &nbsp;Allocator</a>
+<a href="lanes.html">07 &nbsp;Arithmetic lanes</a>
+<a aria-current="page" href="shifter.html">08 &nbsp;Shifter</a>
+<a href="retire.html">09 &nbsp;Result queue</a>
+<a href="memory.html">10 &nbsp;Memory plan</a>
+<a href="transport.html">11 &nbsp;UART and buffers</a>
+<a href="mac.html">12 &nbsp;MAC scheduler</a>
+<a href="tiles.html">13 &nbsp;MAC tiles</a>
+<a href="accumulators.html">14 &nbsp;Accumulators</a>
+<a href="results.html">15 &nbsp;Review log</a>
+</aside>
+<article><small>08 &nbsp; / &nbsp; V1 · implemented</small>
+<h1>Why do shifts stall a nearly empty lane?</h1>
+<p class="lead">A shift can move a bit across every byte boundary. A shared full-width shifter handles that movement separately from the packed adders.</p>
+
+<h2>One winner per cycle</h2>
+<p>Length zero requests the shifter. The oldest eligible shift can take it. A second shift waits, even if every arithmetic slice is free. Younger arithmetic can still issue with available result credits.</p>
+<h2>Would another unit help?</h2>
+<p>In the two-port model, shift pressure takes 1,241 cycles with one unit and 1,026 with two. That saves 215 cycles. The second unit adds routing and result selection, so its attainable clock matters.</p>
+<p class="note">Only the single-shifter design is in the V1 RTL. The second unit remains a model experiment.</p>
+<h2>Inspect the evidence</h2>
+<p><a href="../../rtl/execution/nexus_backend.sv">Backend RTL</a> · <a href="../V1_BACKEND.md">V1 results</a></p>
+</article></main>
+<footer><a href="../architecture.html">← System map</a><a href="retire.html">Result queue →</a></footer></body></html>
