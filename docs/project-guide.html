@@ -14,10 +14,10 @@ input,select{font:inherit;padding:6px;width:6em}output{display:block;font-weight
 @media print{nav{display:none}details,table,aside{break-inside:avoid}main{padding:0}body{font-size:11pt}pre{white-space:pre-wrap}}
 </style>
 <main>
-<header><small>NEXUS &nbsp; / &nbsp; FPGA DESIGN NOTES &nbsp; / &nbsp; 20 DEC 2026</small>
+<header><small>NEXUS &nbsp; / &nbsp; FPGA DESIGN NOTES &nbsp; / &nbsp; 21 DEC 2026</small>
 <h1>When does packing pay?</h1>
 <p>Two experiments on the Artix-7 explore the same question. Can sharing arithmetic deliver more useful work per second per LUT once scheduling, wires and storage count too?</p></header>
-<nav><a href="#map">01 Scope</a><a href="#frontend">Frontend</a><a href="#alu">02 Arithmetic</a><a href="#issue">03 Issue</a><a href="#measure">04 Tradeoffs</a><a href="#mac">05 MAC</a><a href="#board">06 Board</a><a href="#prep">07 Interview</a></nav>
+<nav><a href="#audit">Latest experiment</a><a href="#map">01 Scope</a><a href="#frontend">Frontend</a><a href="#alu">02 Arithmetic</a><a href="#issue">03 Issue</a><a href="#measure">04 Tradeoffs</a><a href="#mac">05 MAC</a><a href="#board">06 Board</a><a href="#prep">07 Interview</a></nav>
 <section id="map"><h2>01 &nbsp; Draw the boundary first</h2>
 <p><strong>Thirty-second pitch.</strong> I built a predecoded execution backend that packs operations from independent threads into byte slices while preserving 32-bit results. I compared it with scalar and fixed-width controls. Two input and output ports hide most packing gains, so I measured the cost of the queues as well. In a separate FPGA experiment I tested how precision, accumulator conflicts and command order affect multiply-accumulate throughput.</p>
 <h3>What does “backend” mean here?</h3>
@@ -123,6 +123,111 @@ input,select{font:inherit;padding:6px;width:6em}output{display:block;font-weight
 <tr><td>Queue logic · d845989</td><td>A surviving request cannot move backward or skip more entries than the result queue can accept. Only visible ports can retire.</td><td>8,024 → 8,200 estimated backend logic cells. Reject for area.</td></tr>
 <tr><td>Combined · 3c8a1c5</td><td>Test all three changes together with default queue sizes.</td><td>8,326 estimated backend logic cells. Local reductions did not add up.</td></tr></table></div>
 <p>Separate queue capacity from queue logic. The 1,321-LUT result uses unmodified RTL with smaller parameter values. The three source changes have no Vivado timing result. See the <a href="V1_EXPERIMENT.md">experiment record</a> for tools and checks.</p></section>
+<section id="audit"><h2>21 December · Does packing earn its area?</h2>
+<aside><strong>Interview answer.</strong> In a two-entry queue with two 32-bit lanes, there is room for every possible pair of ordinary ALU operations even at full width. Both designs still share one shifter. Across 14 matched cases the scalar control retired the same work in exactly the same cycles, using 361 fewer LUTs than the original packed design. That makes scalar the area choice for this interface if LUTs are scarce. The packed design uses 22 fewer FFs and remains useful for studying wider issue.</aside>
+<h3>One change, one prediction</h3>
+<p>The original packed path waited for a grant before routing operands. Its timing report showed a control net driving 111 loads ahead of the adder. In the <a href="https://github.com/Pranav-s79/Nexus/commit/ad70d3c">candidate RTL</a>, a packed issue window no deeper than the lane count routes assigned slices immediately. Every earlier operation occupies at most one lane, so there is always a free lane for the next legal request. Placements are disjoint. A speculative tail can toggle logic, but only a grant can write the result queue. Power was not measured.</p>
+<p><b>Prediction</b> Removing a control dependency should shorten the logic path. The data delay fell from 10.458 to 10.248 ns. Logic fell from 3.419 to 3.067 ns while routing rose from 7.039 to 7.181 ns. These are the worst paths of separate placements, ending at different result registers. One run per design cannot establish how robust the difference is across placements.</p>
+<h3>Matched Vivado routes</h3>
+<p>Vivado 2026.1, xc7a35tcpg236-1, four threads, 10 ns constraint, counters included. Both queues have two entries. All rows used two inputs, two outputs, two lanes, eight thread contexts and 258 CARRY4s. Each completed default route reported zero routing errors. Setup and hold columns are worst slack in ns. Internal hold restricts both endpoints to registers.</p>
+<div class="scroll"><table><tr><th>Default route</th><th>LUTs</th><th>FFs</th><th>Setup</th><th>Setup failures</th><th>Hold</th><th>Internal hold</th></tr>
+<tr><td>Original packed</td><td>1321</td><td>1234</td><td>-0.513</td><td>53</td><td>-0.317</td><td>+0.110</td></tr>
+<tr><td>Early packed</td><td>1383</td><td>1234</td><td>-0.301</td><td>13</td><td>-0.317</td><td>+0.164</td></tr>
+<tr><td>Scalar</td><td>960</td><td>1256</td><td>0.581</td><td>0</td><td>-0.334</td><td>+0.169</td></tr>
+</table></div>
+<p>The original packed row is the archived 55c7e69 route. Its RTL, clock constraints and Tcl flow match 423ec08. Scalar used 423ec08 and early routing used ad70d3c. The candidate improved setup slack by 0.212 ns and cost 62 LUTs. Scalar met the setup constraint. All three failed the overall hold check. The scalar hold path starts at stats_enable. Vivado warns that out-of-context port routing is partial. A lower clock alone cannot repair hold. No 100 MHz board throughput is claimed.</p>
+<p>Post-route check. Vivado terminated with EXCEPTION_ACCESS_VIOLATION during <code>phys_opt_design -directive AggressiveExplore</code>. Its intermediate result is excluded. Reopening the same checkpoint and running <code>phys_opt_design -placement_opt</code> gave −0.263 ns setup, −0.317 ns hold and +0.164 ns internal hold at 1,383 LUTs with zero routing errors. The earlier original packed result with AggressiveExplore was smaller and closer to setup closure (1,332 LUTs, −0.188 ns). The strategies differ. Keep early routing experimental. No default or board image changed.</p>
+<h3>What would change the decision?</h3>
+<p>At equal clock and equal cycle count, throughput per LUT scales inversely with LUT count. The scalar control has 1,321 / 960 = 1.376× the original packed throughput per LUT under that assumption. This is a conditional comparison. The rates below use your hypothetical clocks and the measured cycle counts. Select shift pressure to see how a shared resource limits both designs.</p>
+<aside>
+<label>Traffic <select id="traffic" style="width:auto"><option value="1026">Mixed · ready</option><option value="1357">Shift · ready</option><option value="1538">Mixed · periodic</option><option value="1697">Shift · periodic</option></select></label>
+<label>Scalar MHz <input type="number" id="scalarMHz" value="75" min="1" max="500"></label>
+<label>Packed MHz <input type="number" id="packedMHz" value="75" min="1" max="500"></label>
+<output id="efficiency" aria-live="polite"></output>
+</aside>
+<details><summary>How did we check 57,344 retired instructions?</summary>
+<p>The <a href="https://github.com/Pranav-s79/Nexus/blob/9172d5f/tests/execution/test_shallow_suite.py">full-length test</a> replays seven frozen workloads, each containing 2,048 instructions, in two modes and with two output-ready patterns. Period 3 blocks every third cycle. Each workload and Python result digest must match the <a href="../benchmarks/v1_manifest.json">manifest</a>. The cocotb harness checks RTL admission, visible results, tags, errors, idle state and counters against the model on every edge. Results below include drain.</p>
+<div class="scroll"><table><tr><th>Cycles</th><th>Scalar ready</th><th>Early ready</th><th>Scalar period 3</th><th>Early period 3</th></tr>
+<tr><td>narrow8</td><td>1026</td><td>1026</td><td>1538</td><td>1538</td></tr>
+<tr><td>narrow16</td><td>1026</td><td>1026</td><td>1538</td><td>1538</td></tr>
+<tr><td>full32</td><td>1026</td><td>1026</td><td>1538</td><td>1538</td></tr>
+<tr><td>mixed</td><td>1026</td><td>1026</td><td>1538</td><td>1538</td></tr>
+<tr><td>fragmentation</td><td>1026</td><td>1026</td><td>1538</td><td>1538</td></tr>
+<tr><td>shift</td><td>1357</td><td>1357</td><td>1697</td><td>1697</td></tr>
+<tr><td>dependent</td><td>1026</td><td>1026</td><td>1538</td><td>1538</td></tr>
+</table></div>
+<p>The shorter regression also passed 32/32 tests across eight configurations. The candidate source was used for both full-length RTL runs. The optimization is disabled in scalar mode. A separate scalar equivalence check confirmed agreement with the source used for its physical route.</p></details>
+<details><summary>Did the proof test the right thing?</summary>
+<p>Yosys 0.71+230 with slang elaborated both designs. The first comparison left 198 internal bits unproven because the speculative lane wires can differ. Exposing every wire also produced a counterexample on these signals. The <a href="https://github.com/Pranav-s79/Nexus/blob/9172d5f/sim/shallow_step.ys">final check</a> cuts only the flip-flops, shares inputs and current state, then asks whether any primary output or next register value can differ. SAT found no such assignment for the two-entry default packed and scalar cases. Equal starting states therefore stay equal under common inputs in the two-state model. This proves preservation of the original behavior for these configurations. It cannot establish ISA correctness, analog timing or equivalence for arbitrary parameter values.</p>
+<p><strong>Negative control.</strong> A temporary copy changed the lane destination comparison from equality to inequality. The same proof returned a counterexample and exited 1. The mutation was never committed. An initial source extraction from the Windows worktree also failed under WSL Git. The run used a verified copy of the baseline file instead.</p></details>
+<details><summary>Reproduce the simulation and formal comparison</summary>
+<p>Use a Linux checkout of research/shallow-route at 9172d5f with Git history, Verilator 5.040, cocotb 2.0.1 and Yosys f144d5186 with slang on PATH. Keep a separate output directory for the longer tests.</p>
+<pre>source ~/.venvs/nexus/bin/activate
+mkdir -p sim/sim_build
+git show 423ec08:rtl/execution/nexus_backend.sv &gt; sim/sim_build/gold.sv
+yosys -m slang -s sim/shallow_step.ys
+sed 's/-G ISSUE_DEPTH=2/-G MODE=2 -G ISSUE_DEPTH=2/g' sim/shallow_step.ys &gt; sim/sim_build/scalar.ys
+yosys -m slang -s sim/sim_build/scalar.ys
+for mode in 0 2; do
+  make -B -C sim TARGET=backend MODE=$mode ISSUE_DEPTH=2 RESULT_DEPTH=2 \
+    BUILD_ROOT=sim_build/frozen COCOTB_TEST_MODULES=test_shallow_suite
+done</pre>
+<p>Short regression commands</p><pre>set -eu
+source ~/.venvs/nexus/bin/activate
+export BUILD_ROOT=sim_build/short
+run_case() {
+ make -C sim TARGET=backend &quot;$@&quot; lint
+ make -C sim TARGET=backend &quot;$@&quot; -j5
+}
+for mode in 0 1 2 3; do run_case MODE=$mode ISSUE_DEPTH=2 RESULT_DEPTH=2; done
+run_case ISSUE_DEPTH=2 RESULT_DEPTH=1 OUTPUT_PORTS=1
+run_case ISSUE_DEPTH=3 RESULT_DEPTH=2 LANES=3 THREADS=5 SLICE_WIDTH=4
+run_case ISSUE_DEPTH=1 RESULT_DEPTH=1 INPUT_PORTS=1 OUTPUT_PORTS=1 LANES=1 THREADS=1 SLICE_WIDTH=32
+run_case
+</pre>
+</details>
+<details><summary>Reproduce the physical comparison</summary>
+<p>Run from a new output directory for each revision and mode. Set the source path to the corresponding checkout. Use mode 0 for original and candidate packed, 2 for scalar. The Tcl script loads the XDC from its own checkout.</p>
+<pre>vivado -mode batch -nojournal -source "$repo/fpga/implement_backend.tcl" \
+  -tclargs . "$mode" 2 route ISSUE_DEPTH 2 RESULT_DEPTH 2</pre>
+<p>In a fresh Vivado Tcl session for each route, check the minimum internal delay separately.</p>
+<pre>open_checkpoint route.dcp
+report_timing -delay_type min -from [all_registers] -to [all_registers] -file internal_hold.rpt</pre>
+<p>Inspect timing_route.rpt, utilization_route.rpt and route_status.rpt together. The archived raw files remain in local build directories. The guide passed local link and ID validation, 16 rate calculations, an invalid clock check and 262,144 arithmetic cases in Node. Browser rendering was not inspected. Report headers can differ between reruns. Use the hashes below to identify the exact original files, and compare the numerical fields when rebuilding.</p>
+<pre>22db26158e7e5e7bb7868e3d87ea51037df81f5208058175d3b8429306fab6b8  benchmarks/v1_manifest.json
+4e610eec0ea7aefc508b09ea93f4b1331bf4aa24559045d795295e88cb99d60f  fpga/build/v1-q2-55c7e69/summary.txt
+f3b12a987dfd2190ed0e45732218ee0ec5daa1237bd20018cbf246143df708a8  fpga/build/v1-q2-55c7e69/utilization_route.rpt
+6f0d5381d996757f61a8055a425102242d95f71649888382392fafea1873edf6  fpga/build/v1-q2-55c7e69/timing_route.rpt
+4e4386b673eb50a8cdc0f67baac4f594fe50295000ac78fcbc043b6716c4725b  fpga/build/v1-q2-55c7e69/route_status.rpt
+a723dd750faefba53fb0600af0c32edb3302354bb79b0326768b0eb16722b840  fpga/build/v1-q2-55c7e69/internal_hold.rpt
+8f5058c024c0a8fc31a39c3b70d55e064f52fffdb072c6af6f830e1793105d1d  fpga/build/v1-q2-55c7e69/paths_route.rpt
+6a4a2f8d8c3e9f3c561aa7f5247165b8af39f0abbe8b5c1837d0786487cb739c  ../Nexus-shift/fpga/build/early-q2-ad70d3c/summary.txt
+b4755bcdbae6956a2fb2d01ca0fc9e0fa4d442869347d1902c375fac5a55f334  ../Nexus-shift/fpga/build/early-q2-ad70d3c/utilization_route.rpt
+c9aa03c4d37c573f0f775919af19289b054bb656bc69cc3c579379b255590d2b  ../Nexus-shift/fpga/build/early-q2-ad70d3c/timing_route.rpt
+4986e4ad87cce7a753e538220e4c696b983c1908a8a0561fa886544ca2be64f3  ../Nexus-shift/fpga/build/early-q2-ad70d3c/route_status.rpt
+f81f92d388a13b5245d3a4faebd05da69e665d941eb967e11d598a952e31b7ca  ../Nexus-shift/fpga/build/early-q2-ad70d3c/internal_hold.rpt
+78e7ab0c9c80ccba7de445afd86e9353e4f828ebe9cd69a4e40c710f0d6eb5d7  ../Nexus-shift/fpga/build/early-q2-ad70d3c/paths_route.rpt
+f25531a8265573e421dc54b81be7bc39f7d4a1fa6c7766df7eaecada83200026  fpga/build/scalar-q2-423ec08/summary.txt
+c523f02f43784ed90c00051ed2c23b0a4f2130ef59bb6fd5441d5def0a48b6ec  fpga/build/scalar-q2-423ec08/utilization_route.rpt
+8ab3e602255f32485e9fa0a8969fb217b7198a292a1190bc7a51995b14fb94e5  fpga/build/scalar-q2-423ec08/timing_route.rpt
+2d4a9c0aa96aa8423e374f0d0ebe17e64dc966268980db68f31587304c274f74  fpga/build/scalar-q2-423ec08/route_status.rpt
+46b5d545433f275113d4028dcaaa70f453ff75c7789b042f9767ac9a0d497cc1  fpga/build/scalar-q2-423ec08/internal_hold.rpt
+2e01bce08d30d5ff7e29970725fabb13985c8267fda4d6cd9b978e658d834240  fpga/build/scalar-q2-423ec08/paths_route.rpt
+34cb0ff1a679e20bd66beb755789c569796699b9d85a06a6a06010945740a3cb  ../Nexus-shift/fpga/build/early-q2-ad70d3c/dynamic.log
+707a67b552a78434fa254f71ba86e002384c45bde6e32b5c84d216dd79172bb3  ../Nexus-shift/fpga/build/early-q2-ad70d3c/scalar.log
+31f714a3f865f7cf0af04516f1a5f207cfbec156e7d23427c08b39f05300f8d9  ../Nexus-shift/fpga/build/early-q2-ad70d3c/regression.log
+4863a8b67348e96246eb682fd96bbd4b2440369affe6cc4de60b5fe7853207d5  ../Nexus-shift/fpga/build/early-q2-ad70d3c/proof.log
+8c3451e645ad177eae4f871cf35607ba1651f02394f4c273d03dbd99be9de66a  ../Nexus-shift/fpga/build/early-q2-ad70d3c/scalar-proof.log
+1076eab794ecad859c55440e808a52d4bbaa925eb94ee73d589bca113a609ad0  ../Nexus-shift/fpga/build/early-q2-ad70d3c/negative.log
+f3ac56647e09131790252501d40e17a2cd07750bc9402a9ec233b93279714293  ../Nexus-shift/fpga/build/early-q2-ad70d3c/equiv.log
+3310095537a26dcb9dd8c75499b94f20c0c53db49e0c6886c8b3957d5e972181  ../Nexus-shift/fpga/build/early-q2-ad70d3c/step.log
+efa1ae9eb48c7d7e000cd8d345b94ea58aaa348305ad61e2b20540c468de6b8f  ../Nexus-shift/fpga/build/early-q2-ad70d3c/phys.log
+56867003ffe4329f75e1c0c57c49327bd32d993927d770f6f36aaaa2d7765f73  ../Nexus-shift/fpga/build/early-q2-ad70d3c/hs_err_pid19580.log
+d5d9692f46066171ec4ddd5d8a7678823796302636111bb4b15a419653315a00  ../Nexus-shift/fpga/build/early-q2-ad70d3c/placement/timing_phys.rpt
+8ef9b45ecd67483bc9e480db8a03a88d874326d5d1c41fa685029530cfe9674e  ../Nexus-shift/fpga/build/early-q2-ad70d3c/placement/utilization_phys.rpt
+4986e4ad87cce7a753e538220e4c696b983c1908a8a0561fa886544ca2be64f3  ../Nexus-shift/fpga/build/early-q2-ad70d3c/placement/status_phys.rpt
+37a54b67d756a63733107390246ce205821b651fe3bc22a479739714e100e6a9  ../Nexus-shift/fpga/build/early-q2-ad70d3c/placement/internal_hold_phys.rpt</pre></details>
+</section>
 <section id="mac"><h2>05 &nbsp; The separate MAC experiment</h2>
 <h3>Four small products or one large one</h3>
 <p>The <a href="../rtl/execution/mac_tiles.sv">tile array</a> has four unsigned 4×4 cores. For signed nibble patterns x and y, subtract 16 from each negative pattern. Expanding (x − 16sx)(y − 16sy) gives xy − 16(sx·y + sy·x) + 256sx·sy. This correction lets the cores serve both signs. For a signed byte, only the high nibble carries a sign.</p>
@@ -192,6 +297,23 @@ function update() {
     ' · unsigned ' + byte + ' · signed ' + (byte >= 128 ? byte-256 : byte) +
     ' · carry ' + carry + (sub ? (carry ? ' (no borrow)' : ' (borrow)') : '');
 }
+function compareRates() {
+  const scalar = field('scalarMHz').valueAsNumber;
+  const packed = field('packedMHz').valueAsNumber;
+  const cycles = Number(field('traffic').value);
+  const out = field('efficiency');
+  if (![scalar,packed].every(x => Number.isFinite(x) && x >= 1 && x <= 500)) {
+    out.textContent = 'Enter both clock assumptions between 1 and 500 MHz.';
+    return;
+  }
+  const rate = mhz => 2048 * mhz / cycles;
+  const describe = (mhz,luts) => rate(mhz).toFixed(2) + ' M instructions/s, ' +
+    (rate(mhz)*1000/luts).toFixed(2) + ' k instructions/s per LUT';
+  out.textContent = 'Scalar · ' + describe(scalar,960) + ' | Original packed · ' +
+    describe(packed,1321) + ' | Early packed · ' + describe(packed,1383);
+}
+document.addEventListener('input', compareRates);
+compareRates();
 document.addEventListener('input', update);
 update();
 </script></html>
