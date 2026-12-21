@@ -30,6 +30,8 @@ Implement and evaluate the execution backend independently before integrating a 
 
 ### Execution backend
 
+[Study the project guide, optimization evidence and interview questions](project-guide.html).
+
 [Open the processor block diagram, V1 backend walkthrough, and performance guide](architecture.html).
 
 Predecoded operations and operands → width/operand preparation → packing allocator and router → partitionable lanes → result extraction/reconstruction → tagged writeback.

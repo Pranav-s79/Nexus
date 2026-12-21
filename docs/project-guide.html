@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXUS · Engineering field guide</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:1rem}body{margin:0;background:#f6f5ef;color:#152d36;font:17px/1.58 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:4vw}header{background:#112e38;color:white;padding:clamp(22px,5vw,64px);border-radius:16px}
+h1,h2,h3{line-height:1.12;letter-spacing:-.035em}h1{font-size:clamp(42px,7vw,84px);margin:.28em 0}h2{font-size:clamp(28px,4vw,42px)}h3{font-size:23px;margin-top:1.6em}
+small,nav,b,label{font:700 14px/1.6 ui-monospace,monospace}small{color:#a6e3ca;letter-spacing:.12em}b,a,summary{color:#00675d}a{text-underline-offset:4px}
+nav,.flow{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}nav a,.flow span{padding:8px 14px;background:#dbeae3;border-radius:6px;text-decoration:none}
+section{border-top:1px solid #afc2bb;padding:1em 0 2em}p,li{max-width:82ch}aside,details{background:white;border-left:4px solid #dc773c;padding:16px 22px;margin:14px 0}
+summary{cursor:pointer;font-weight:700}pre,.scroll{overflow:auto}pre{background:#112e38;color:#c5f8dd;padding:18px;border-radius:8px;font-size:15px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:16px}th,td{text-align:left;padding:10px;border-bottom:1px solid #c3d0ca}th{background:#dbeae3}
+input,select{font:inherit;padding:6px;width:6em}output{display:block;font-weight:700;margin-top:12px}code{overflow-wrap:anywhere}
+@media print{nav{display:none}details,table,aside{break-inside:avoid}main{padding:0}body{font-size:11pt}pre{white-space:pre-wrap}}
+</style>
+<main>
+<header><small>NEXUS &nbsp; / &nbsp; FPGA DESIGN NOTES &nbsp; / &nbsp; 20 DEC 2026</small>
+<h1>When does packing pay?</h1>
+<p>Two experiments on the Artix-7 explore the same question. Can sharing arithmetic deliver more useful work per second per LUT once scheduling, wires and storage count too?</p></header>
+<nav><a href="#map">01 Scope</a><a href="#alu">02 Arithmetic</a><a href="#issue">03 Issue</a><a href="#measure">04 Tradeoffs</a><a href="#mac">05 MAC</a><a href="#board">06 Board</a><a href="#prep">07 Interview</a></nav>
+<section id="map"><h2>01 &nbsp; Draw the boundary first</h2>
+<p><strong>Thirty-second pitch.</strong> I built a predecoded execution backend that packs operations from independent threads into byte slices while preserving 32-bit results. I compared it with scalar and fixed-width controls. Two input and output ports hide most packing gains, so I measured the cost of the queues as well. In a separate FPGA experiment I tested how precision, accumulator conflicts and command order affect multiply-accumulate throughput.</p>
+<b>V1 &nbsp; / &nbsp; ready operands to tagged retirement</b>
+<div class="flow"><span>2 inputs →</span><span>Width + busy check →</span><span>Issue queue →</span><span>Allocator →</span><span>2 lanes or shifter →</span><span>Result queue → 2 outputs</span></div>
+<b>Board lab &nbsp; / &nbsp; resident command batches</b>
+<div class="flow"><span>UART →</span><span>16 entries →</span><span>Prefix issue →</span><span>Products + state →</span><span>Bundle → GET</span></div>
+<p>The MAC lab uses its own scheduler. There is no V1-to-MAC pipeline here. Fetch, RV32I decode, thread register files, branch handling, an LSU and shared data memory remain integration targets. Ready inputs remove those bandwidth costs. See the <a href="architecture.html">system diagram</a>, <a href="ARCHITECTURE.md">working decisions</a> and <a href="../specs/NEXUS_ARCHITECTURE.md">research proposal</a>.</p></section>
+<section id="alu"><h2>02 &nbsp; From one bit to a full word</h2>
+<h3>One adder, two conventions</h3>
+<p>The combinational <a href="../rtl/execution/alu_slice.sv">ALU slice</a> widens both operands before adding. For ADD, seed carry with 0. For SUB, invert B and seed with 1. A continuation uses the prior carry in both cases. AND, OR and XOR ignore carry and clear carry-out. Slice encodings 5–7 return zero. The <a href="../rtl/execution/nexus_ops.sv">backend opcode space</a> is wider.</p>
+<aside><b>Try an 8-bit slice</b><p>Enter unsigned byte patterns. Change the carry to simulate a continuation.</p>
+<label>A <input id="a" type="number" min="0" max="255" value="0"></label>
+<select id="op" aria-label="Operation"><option>SUB</option><option>ADD</option></select>
+<label>B <input id="b" type="number" min="0" max="255" value="1"></label>
+<label>Cin <select id="cin"><option>1</option><option>0</option></select></label>
+<output id="answer" aria-live="polite"></output></aside>
+<p>For 0 − 1 the sum is 0 + 254 + 1 = 255. No ninth bit means a borrow. For 1 − 1 the sum is 256, so the low byte is zero and carry means no borrow. Unsigned carry and signed overflow answer different questions.</p>
+<h3>Who lets carry through?</h3>
+<p>The <a href="../rtl/execution/partitionable_lane.sv">packed lane</a> infers a wider adder. A guard bit sits below each data slice. Its operand pair controls the carry entering the slice. This avoids a separate carry-select mux at every byte boundary but consumes extra adder positions. Optimizing the standalone slice alone cannot prove a faster packed lane.</p>
+<table><tr><th>Guard pair</th><th>Incoming 0 / 1 gives</th><th>Use</th></tr>
+<tr><td>00</td><td>0 / 0</td><td>Start ADD</td></tr><tr><td>10</td><td>0 / 1</td><td>Continue arithmetic</td></tr><tr><td>11</td><td>1 / 1</td><td>Start SUB</td></tr></table>
+<p>Read the guard sum XOR the pass bit to recover the previous carry. Try 0x00FF + 1 across two joined bytes. The result is 0x0100. Split the same bytes into independent additions and the upper byte stays zero.</p>
+<h3>Why 127 + 1 survives narrowing</h3>
+<p>Test each operand by sign-extending the candidate low bytes back to 32 bits. Both must round-trip. A positive hint sets a minimum size. Dynamic mode tries 8, 16, 24 and 32 bits. Fixed mode tries its one size then falls back to 32. Even unsigned 128 fails the signed byte test. This conservatism simplifies reconstruction.</p>
+<pre>  01111111   +127
++ 00000001     +1
+  --------
+  10000000   low byte, carry 0
+  next bit = 0 XOR 0 XOR 0 = 0
+  RV32 result = 0x00000080</pre>
+<p>Two signed w-bit numbers need at most w+1 bits for their sum or difference. Above the retained bits the operands repeat their signs, so the next sum bit is sign A XOR effective sign B XOR carry. Invert B’s sign for subtraction. Replicate that new bit upward. Sign-extending the low byte alone would give −128. Bitwise results can extend their own sign because the same Boolean operation repeats above it. At 32 bits discard overflow.</p></section>
+<section id="issue"><h2>03 &nbsp; Follow a request through V1</h2>
+<ol>
+<li><strong>Edge N · admission.</strong> Drive valid independently of ready. A handshake copies operands, opcode, minimum width, thread and opaque tag. Low ports are older. A busy bit prevents two live operations from one thread, including simultaneous requests. A retiring thread may re-enter on that edge.</li>
+<li><strong>N+1 · earliest execution.</strong> Scan the age-ordered queue. Each grant reserves a contiguous region in one lane, or the shared shift unit. A younger operation can pass an older one that cannot fit. Count result space including this edge’s retirements. Only grant work with a destination.</li>
+<li><strong>N+2 · earliest retirement.</strong> The result FIFO presents a contiguous prefix in completion order. One ready signal consumes all visible entries. When blocked, preserve pending results. Synchronous reset flushes work, busy flags and counters. A bad opcode or oversized width returns a tagged zero with error.</li>
+</ol>
+<h3>Best-fit versus first-fit</h3>
+<p>Draw two four-byte lanes. Present lengths 3, 2, 2, 1. The first two leave one and two free bytes. The next two fill both lanes. Now try 3, 2, 3, 1. Three free bytes cannot serve the third request across a lane boundary. The last request can bypass it. Best-fit chooses the tightest available lane, first-fit stops at the lowest eligible index. Both respect age among feasible requests.</p>
+<p>To see them diverge, try 2, 3, 1, 2. First-fit puts the byte in lane zero, leaving two isolated bytes. Best-fit fills lane one and preserves a two-byte region. The extra comparisons cost logic and can lengthen the serial placement path. The <a href="../rtl/execution/nexus_allocator.sv">allocator</a> precomputes the last legal start S − L. One-hot routing moves operands in and selected slices back out. A wrong offset can corrupt a tag even when every adder is correct.</p>
+<h3>Operations that escape the byte packing rule</h3>
+<p>SLTU uses the inverse of full-width subtraction carry. For SLT, differing signs make the negative operand smaller, otherwise use the unsigned comparison. SLL reverses bits before and after a shared right shift. SRL fills zeros and SRA copies the sign. Only B[4:0] selects distance. Shifts use no lane slots but compete for one shifter and a result slot. Inspect the <a href="../rtl/execution/nexus_backend.sv">backend</a> alongside its <a href="../models/nexus.py">cycle model</a>.</p>
+</section>
+<section id="measure"><h2>04 &nbsp; Measure the bottleneck</h2>
+<p>Retired IPC = completed operations / cycles through drain. Multiply IPC by a validated clock for operations per second, then divide by LUT count for area efficiency. Track FFs, carry chains, DSPs and memory separately. A design using more DSPs can look deceptively cheap per LUT.</p>
+<h3>Why eight slices do not give eight sustained IPC</h3>
+<p>With eight contexts and one operation per context in flight for at least two edges, sustained throughput is at most four per cycle. Two input or output ports lower that bound to two. Each row below retires 2,048 operations in the <a href="V1_BACKEND.md">V1 model</a>. Wide uses eight inputs, eight outputs and depth eight.</p>
+<div class="scroll"><table><tr><th>Cycles</th><th>2×2 best</th><th>Wide scalar</th><th>Wide fixed 8</th><th>Wide first</th><th>Wide best</th></tr>
+<tr><td>Narrow 8</td><td>1,026</td><td>1,026</td><td>513</td><td>513</td><td>513</td></tr>
+<tr><td>Mixed</td><td>1,026</td><td>958</td><td>839</td><td>676</td><td>676</td></tr>
+<tr><td>Shift</td><td>1,241</td><td>1,231</td><td>1,232</td><td>1,235</td><td>1,235</td></tr></table></div>
+<p>Mixed benefits from bandwidth and packing together. Shift traffic barely responds. A modeled second shifter brought the two-port shift run to 1,026 cycles. Its routing and area cost remain open. Never multiply wide IPC by a clock measured on the smaller interface.</p>
+<h3>Queue experiment · 20 December</h3>
+<p>Keep two ports each way and change both depths together. Each cell shows drained cycles / ingress stall cycles. “Periodic” deasserts ready every third cycle. The six grouped workloads are narrow8, narrow16, full32, mixed, fragmentation and dependent. Each produced the same pair within its group.</p>
+<div class="scroll"><table><tr><th>Traffic</th><th>Depth 8</th><th>Depth 4</th><th>Depth 2</th></tr>
+<tr><td>Six · ready</td><td>1026 / 0</td><td>1026 / 0</td><td>1026 / 0</td></tr>
+<tr><td>Shift · ready</td><td>1241 / 0</td><td>1256 / 456</td><td>1357 / 662</td></tr>
+<tr><td>Six · periodic</td><td>1538 / 0</td><td>1538 / 0</td><td>1538 / 511</td></tr>
+<tr><td>Shift · periodic</td><td>1543 / 0</td><td>1555 / 382</td><td>1697 / 1025</td></tr></table></div>
+<aside><strong>Decision rule.</strong> At equal frequency a smaller window loses on shifts. To tie depth eight on ready shifts, depth two needs 1357 / 1241 = 1.0935× the clock. Depth four needs only 1.0121×. The 511 extra stall cycles elsewhere show upstream pressure even when total elapsed cycles match. These event counters can overlap.</aside>
+<p>All 42 runs matched the <a href="../benchmarks/v1_manifest.json">frozen workload and result hashes</a> at revision 55c7e69. Repeat with <code>python -m benchmarks.backend --workload shift --issue-depth 2 --result-depth 2 --stall-every 3</code>. Change both depths to 4 or 8 and the stall interval to 0 for the ready case.</p>
+<h3>Physical cost of the queue window</h3>
+<p>Vivado 2026.1, xc7a35tcpg236-1, standalone best-fit, counters enabled, 10 ns target. Negative worst setup slack (WNS) means the target failed. An approximate period from target minus WNS describes one implementation. Only rerouting and checking setup and hold at the intended constraint can validate a new operating point.</p>
+<div class="scroll"><table><tr><th>Post-route</th><th>LUT</th><th>FF</th><th>CARRY4</th><th>WNS (ns)</th></tr>
+<tr><td>Original V1</td><td>7,707</td><td>2,129</td><td>266</td><td>−26.102</td></tr>
+<tr><td>Fit limit · depth 8</td><td>7,393</td><td>2,100</td><td>260</td><td>−16.744</td></tr>
+<tr><td>Fit limit · depth 2</td><td>1,321</td><td>1,234</td><td>258</td><td>−0.513</td></tr>
+</table></div>
+<aside><strong>82.1% fewer LUTs, 41.2% fewer registers.</strong> The two-entry configuration is the strongest area candidate in this comparison. Its critical path moved to issue length → result value. Routing still takes 7.039 of 10.458 ns. Internal hold slack was +0.110 ns but overall hold was −0.317 ns from input B to the issue queue. Vivado warned about partial port routing. Keep the default unchanged until the interface and clock pass together.</aside>
+<p><strong>Post-route follow-up.</strong> AggressiveExplore spent 11 extra LUTs (1,332 total) to improve setup to −0.188 ns. Hold stayed unchanged. This is still short of 100 MHz closure.</p>
+<p>The depth-eight critical path ran from issue count to the result queue. Routing accounted for 20.980 of 26.689 ns in data delay. Shrinking the queue reduces the number of possible sources for selection and the number of destinations driven by control. A faster adder alone may leave that path unchanged.</p>
+</section>
+<section><h2>Which RTL changes earned their cost?</h2>
+<p>Each candidate starts from the same revision. These are Yosys mapping results. Compare rows only against their own control. A topological cell count has no units of time.</p>
+<div class="scroll"><table><tr><th>Experiment</th><th>Reasoning</th><th>Observed result</th></tr>
+<tr><td>ALU · 21f08e8</td><td>Only ADD and SUB consume the sum. Opcode bit zero can control B inversion even if logic opcodes toggle it.</td><td>16 LUT5 became LUT3 at width eight. Total stayed 25 LUTs. Switching power is unknown.</td></tr>
+<tr><td>Allocator · faaf66b</td><td>Compare lane one occupancy directly against lane zero while checking whether lane zero fits.</td><td>332 → 315 standalone LUTs. Longest path fell from 26 to 24 cells. Worth routing in context.</td></tr>
+<tr><td>Queue logic · d845989</td><td>A surviving request cannot move backward or skip more entries than the result queue can accept. Only visible ports can retire.</td><td>8,024 → 8,200 estimated backend logic cells. Reject for area.</td></tr>
+<tr><td>Combined · 3c8a1c5</td><td>Test all three changes together with default queue sizes.</td><td>8,326 estimated backend logic cells. Local reductions did not add up.</td></tr></table></div>
+<p>Separate queue capacity from queue logic. The 1,321-LUT result uses unmodified RTL with smaller parameter values. The three source changes have no Vivado timing result. See the <a href="V1_EXPERIMENT.md">experiment record</a> for tools and checks.</p></section>
+<section id="mac"><h2>05 &nbsp; The separate MAC experiment</h2>
+<h3>Four small products or one large one</h3>
+<p>The <a href="../rtl/execution/mac_tiles.sv">tile array</a> has four unsigned 4×4 cores. For signed nibble patterns x and y, subtract 16 from each negative pattern. Expanding (x − 16sx)(y − 16sy) gives xy − 16(sx·y + sy·x) + 256sx·sy. This correction lets the cores serve both signs. For a signed byte, only the high nibble carries a sign.</p>
+<pre>A = 16Ah + Al       B = 16Bh + Bl
+AB = Al·Bl + 16(Al·Bh + Ah·Bl) + 256Ah·Bh
+
+−13 × 6     A = 0xF3, Ah = −1, Al = 3
+            3 × 6 + 16(−1 × 6) = −78</pre>
+<p>The <a href="../rtl/execution/nexus_mac.sv">MAC engine</a> accumulates modulo 2³². Context = 4 × thread + slot. Each of 32 contexts supports accumulate, read and clear, returning post-action state. Errors return zero without updating state. A registered completion bundle can be replaced on the edge it retires. A stalled full bundle blocks intake.</p>
+<p>Present up to four commands. Advance only by the accepted prefix. For contexts [0, 1, 0, 2] the second access to 0 blocks the suffix. Retry [0, 2] together. At ready output that takes two issue edges and a final drain edge. This differs from V1 bypass. Tags identify results, and duplicate tags need bundle and port identity for debugging.</p>
+<div class="scroll"><table><tr><th>Control</th><th>What changes</th><th>What it isolates</th></tr>
+<tr><td>B2 / B3 / B3b</td><td>Narrow only / one wide / four wide</td><td>Width support and replication</td></tr>
+<tr><td>B4 / B4d</td><td>Explicit width and offset / width only</td><td>Cost of finding a tile</td></tr>
+<tr><td>B5</td><td>Detect minimum legal width</td><td>Adaptive sharing, one byte consumes all four tiles</td></tr>
+<tr><td>Hybrid</td><td>One byte-capable port plus three nibble ports</td><td>Lower area, sensitive to command order</td></tr>
+<tr><td>Direct8</td><td>Four byte multipliers</td><td>Avoid ganging even on wide traffic</td></tr></table></div>
+<h3>Where does the latest sum live?</h3>
+<p>A flip-flop array pays for multiport selection. The experimental live value table gives each writer distributed RAM and tracks the latest owner for each context. If port 2 wrote 7 to context 6, port 0 reads bank 2, adds 5, writes 12 to bank 0 and becomes owner. Reset clears validity. This saves register selection logic at the price of replicated reads, an owner mux and dependence on conflict checks. See the <a href="MAC_ABLATION.md">matched board comparisons</a>.</p>
+</section>
+<section id="board"><h2>06 &nbsp; From RTL to the Basys 3</h2>
+<p>The <a href="../rtl/board/basys_mac.sv">board top</a> connects the clock and reset to the <a href="../rtl/board/uart_frame.sv">frame controller</a> and <a href="../rtl/board/mac_lab.sv">batch controller</a>. The verified B5 build divides 100 MHz by eight. At 12.5 MHz it used 7,987 placed LUTs and 2,671 registers, with zero DSPs and BRAM tiles. Routed setup and hold slack were +8.161 and +0.101 ns. The <a href="MAC_ROUTING.md">recorded board runs</a> matched all 134 completions. Preserve <code>basys-b5-verified-20261219</code> and check the <a href="../results/evidence/b5-20261219/manifest.json">bitstream hash</a> because build ID 1 alone is ambiguous.</p>
+<pre>RESET → LOAD × 16 → RUN → GET × 16 → NEXT
+Core edge       1      2      3      4      5
+Issue           0–3    4–7    8–11   12–15  —
+Retire          —      0–3    4–7    8–11   12–15</pre>
+<p>Independent narrow inputs give 16 / 5 = 3.2 MACs per cycle or 40 MMAC/s at 12.5 MHz during RUN. NEXT keeps sums. RESET clears them. An 18-byte 8N1 frame uses 180 wire bits, about 1.56 ms at 115200 baud in one direction. Those five compute cycles take 0.4 µs. Never quote the compute rate as host throughput.</p>
+<p><strong>Debug story.</strong> RESET initially returned no bytes. Check the serial device identity, UART pins, baud divisor, reset and activity LEDs before changing arithmetic. Reprogramming the existing bitstream restored communication. That observation does not establish the original cause. A timeout after RUN may hide a completed update, so restart from RESET to avoid double accumulation. See the <a href="UART_DEBUG.md">investigation</a> and <a href="TRANSPORT.md">wire format</a>.</p>
+<h3>Change the order before buying another multiplier</h3>
+<p>For C[i,j] += A[i,k] × B[k,j], an inner k loop repeatedly writes one context. An inner j loop spreads updates across outputs while preserving each sum’s k order. The recorded signed INT4 4×4 case fell from 56 to 20 RUN cycles. That is a 2.8× speedup for this kernel. It assumes inputs are already available.</p>
+<p>The earlier scheduling study totals 384 MACs over 24 batches. Direct8 at 75 MHz used 5,555 LUTs and 1,749 FFs. Original order took 216 cycles (133.33 MMAC/s). An offline 16-entry schedule prioritizing long independent chains took 144 (200 MMAC/s). Hybrid at 75 MHz used 5,248 LUTs and took 206 scheduled cycles (139.81 MMAC/s). The host did the reordering. An on-chip scheduler would need its own area and timing budget. Compare <a href="../benchmarks/mac_dse.py">the experiment driver</a> and <a href="../dashboard/README.md">dashboard</a>.</p>
+<p>For four ports and drain cost D, an independent batch needs at least ceil(N / 4) + D edges. A chain of C updates spaced G cycles needs at least 1 + (C − 1)G + D. Take the larger bound and account for wide operations and bank conflicts. A deeper pipeline raising D from one to two needs 90 MHz to tie 75 MHz on independent 16-entry batches, since six edges must fit into the previous five.</p>
+</section>
+<section id="prep"><h2>07 &nbsp; Defend the design</h2>
+<p>Practice on paper first. Draw the two timing boundaries, trace one subtraction and one blocked bundle, then open each answer to check your explanation.</p>
+<details><summary>How would you verify an optimization without trusting the same mistake twice?</summary>
+<p>Start with integer arithmetic independent of carry wiring. Exhaust small widths over every opcode and both carries, then use directed sign boundaries and seeded random vectors. Let combinational outputs settle. Compare accepted requests, per-edge ready, result tags, errors and counters against the Python model, including resets while full and simultaneous retire and refill. Check workload and ordered-result digests separately. Use the C reference for MAC arithmetic and prefix checks, then compare raw board replies. Equivalence on one parameter set does not prove every width.</p></details>
+<details><summary>What would break if you simply cleared carry at each byte?</summary>
+<p>0x0100 − 1 would fail to propagate the low-byte borrow. The upper byte of a joined subtraction must receive zero in this example. A new independent subtraction must instead start with one. Test both arrangements with identical data to isolate control.</p></details>
+<details><summary>What can make a smaller allocator lose overall?</summary>
+<p>Standalone logic counts omit surrounding fanout, shared decoding and routing. A changed expression can prevent the mapper from sharing logic elsewhere. Compare the full flattened backend, then route with the same constraints. Report uncertainty across placements when results are close.</p></details>
+<details><summary>How do you choose a point on the Pareto frontier?</summary>
+<p>First discard incorrect designs and those missing required timing. Compare identical workloads and interface boundaries. A point is dominated if another is at least as good on rate, latency and every constrained resource and better on one. Prefer the smallest design meeting the actual service target. A workload dominated by shifts may justify a different choice than one dominated by independent byte adds.</p></details>
+<details><summary>What would you do before calling the backend finished?</summary>
+<p>Reproduce setup and hold with realistic registered boundaries. Inspect a second placement and replay the shift-heavy and backpressured cases. Check the depth-four compromise against depth two. A pipeline cut changes latency, busy time and result credits, so review that contract first. Keep the verified MAC release separate from any new backend claim.</p></details>
+<h3>Reproduce the checks</h3>
+<pre>source ~/.venvs/nexus/bin/activate
+make -C sim TARGET=backend ISSUE_DEPTH=2 RESULT_DEPTH=2 lint
+make -C sim TARGET=backend ISSUE_DEPTH=2 RESULT_DEPTH=2
+python -m benchmarks.backend --suite
+python -m benchmarks.backend --workload shift --issue-depth 2 --result-depth 2 --stall-every 3</pre>
+<p>Read the <a href="../sim/regression.sh">regression matrix</a>, <a href="../models/reference.c">C reference</a>, <a href="../models/issue.c">issue model</a>, <a href="../fpga/implement_backend.tcl">implementation flow</a> and <a href="FIRST_LAB.md">first lab</a>. Use the <a href="V1_EXPERIMENT.md">experiment record</a> for candidate revisions, failures and report fingerprints.</p>
+</section></main>
+<script>
+const field = id => document.getElementById(id);
+function update() {
+  const a = field('a').valueAsNumber, b = field('b').valueAsNumber;
+  const sub = field('op').value === 'SUB', cin = Number(field('cin').value);
+  const answer = field('answer');
+  if (![a,b].every(x => Number.isInteger(x) && x >= 0 && x <= 255)) {
+    answer.textContent = 'Enter whole numbers from 0 to 255.';
+    return;
+  }
+  const sum = a + (sub ? 255-b : b) + cin;
+  const byte = sum & 255, carry = sum >> 8;
+  answer.textContent = '0x' + byte.toString(16).padStart(2,'0').toUpperCase() +
+    ' · unsigned ' + byte + ' · signed ' + (byte >= 128 ? byte-256 : byte) +
+    ' · carry ' + carry + (sub ? (carry ? ' (no borrow)' : ' (borrow)') : '');
+}
+document.addEventListener('input', update);
+update();
+</script></html>
