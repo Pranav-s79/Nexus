@@ -24,7 +24,7 @@ units, compared each with a plain one, and kept whichever won.
 | Question | Measured answer | Used in the final chip |
 |---|---|---|
 | Should an ALU pack several small additions into one wide adder? | 11% more LUTs for the same cycle count. Two fetch paths cannot supply more than two operations per cycle. | Two plain ALUs |
-| Should multipliers split and join to match operand width? | On one matrix program at 75 MHz, four plain 8-bit multipliers did 200 million multiply-adds per second. The best adaptive design did 140, at similar size. | Four plain multipliers |
+| Should multipliers split and join to match operand width? | On one matrix program at 75 MHz, four plain 8-bit multipliers did 200 million multiply-adds per second. The best adaptive design did 140, with 6% fewer LUTs. | Four plain multipliers |
 
 Packing does win when many operations arrive at once. In the cycle model with eight input ports,
 it cuts a mixed workload from 958 to 676 cycles.
