@@ -1,4 +1,4 @@
-// Memory-mapped access to four signed INT8 MACs. See docs/INTEGRATION.md.
+// Memory-mapped access to four signed INT8 MACs. The README lists the addresses.
 // The CPU checks the address, access size and direction before asserting en.
 module mac_bridge (
     input  logic        clk, reset, en, write,

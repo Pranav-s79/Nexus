@@ -1,31 +1,26 @@
-# Vivado generated
+# Vivado
+/Nexus.*
 /clockInfo.txt
 /tight_setup_hold_pins.txt
-*.cache/
-*.hw/
-*.ip_user_files/
-*.sim/
-*.runs/
 .Xil/
 *.jou
 *.log
 *.str
 *.wdb
 *.vcd
-# Python / cocotb
+fpga/build/
+
+# Python and simulation
 __pycache__/
 sim_build/
 results.xml
-fpga/build/
-# Dashboard: raw job outputs and machine-specific settings (records stay tracked)
-results/jobs/
-dashboard/config.local.json
-# Local notes, never published
+
+# Kept on this computer only
+/docs/
+/AGENTS.md
+/CLAUDE.md
 /career/
 /local-backups/
-/docs/guide.html
-/docs/guide/
-/docs/img/vivado/
 [Rr]esume*
 [Ii]nterview*
 [Pp]ortfolio*

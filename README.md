@@ -1,9 +1,11 @@
 # NEXUS
 
+[![tests](https://github.com/Pranav-s79/Nexus/actions/workflows/tests.yml/badge.svg)](https://github.com/Pranav-s79/Nexus/actions/workflows/tests.yml)
+
 An eight-thread RISC-V processor with an 8-bit multiply-accumulate (MAC) unit, written from
 scratch in SystemVerilog. It runs on a Basys 3 FPGA board and reads handwritten digits.
 
-![A drawn 3, the 14 by 14 picture sent to the FPGA, ten score bars with 3 the longest, and the answer 3](docs/img/digit-demo.png)
+![A drawn 3, the 14 by 14 picture sent to the FPGA, ten score bars with 3 the longest, and the answer 3](assets/digit-demo.png)
 
 *Draw a digit on the PC. The FPGA receives 196 pixels, runs a small neural network on eight
 threads, and sends back ten scores. Screenshot taken with the board connected.*
@@ -24,24 +26,32 @@ units, compared each with a plain one, and kept whichever won.
 | Question | Measured answer | Used in the final chip |
 |---|---|---|
 | Should an ALU pack several small additions into one wide adder? | 11% more LUTs for the same cycle count. Two fetch paths cannot supply more than two operations per cycle. | Two plain ALUs |
-| Should multipliers split and join to match operand width? | On one matrix program at 75 MHz, four plain 8-bit multipliers did 200 million multiply-adds per second. The best adaptive design did 140, with 6% fewer LUTs. | Four plain multipliers |
+| Should multipliers split and join to match operand width? | Over eight test workloads at 75 MHz, four plain 8-bit multipliers did 200 million multiply-adds per second. The best adaptive design did 140, with 6% fewer LUTs. | Four plain multipliers |
 
 Packing does win when many operations arrive at once. In the cycle model with eight input ports,
 it cuts a mixed workload from 958 to 676 cycles.
 
 ## Architecture
 
-![Block diagram: PC, serial link, instruction memory, fetch, registers, ALUs, load/store unit, data memory and MAC unit](docs/img/architecture.svg)
+![Block diagram: PC, serial link, instruction memory, fetch, registers, ALUs, load/store unit, data memory and MAC unit](assets/architecture.svg)
 
 - **Eight threads, two fetch paths.** A thread waits for its instruction to finish while others
   use the hardware. No branch prediction or forwarding is needed.
 - **RV32I integer instructions.** Arithmetic, branches, jumps, loads and stores. Unsupported
   instructions stop only the thread that issued them.
 - **MAC unit in the memory map.** Programs reach four 8-bit multipliers with ordinary loads and
-  stores at `0x4000`. Each thread has its own four running sums.
-- **Serial link.** The PC loads the program and data and reads results in 18-byte checked frames.
+  stores. Each thread has its own four running sums.
+- **Serial link.** The PC loads the program and data and reads results in 18-byte checked frames
+  at 115,200 baud.
 
-More detail: [development guide](docs/DEVELOPMENT.md), [CPU](docs/CPU.md) and [CPU-to-MAC design note](docs/INTEGRATION.md).
+A program drives the MAC unit through these word addresses:
+
+| Address | Access | Effect |
+|---|---|---|
+| `0x4000` | write | Hold four signed bytes, `A[0..3]` |
+| `0x4004` | write | Take four signed bytes `B[0..3]` and add `A[i] * B[i]` to `SUM[i]` |
+| `0x4008` | write | Clear this thread's four sums |
+| `0x4010` to `0x401C` | read | `SUM[0]` to `SUM[3]` |
 
 ## Results
 
@@ -70,9 +80,10 @@ python -m benchmarks.draw_digit
 
 ```bash
 pip install cocotb==2.0.1 numpy
-python -m unittest discover -s tests          # Python models and tools
+python -m unittest discover -s tests          # reference models and PC tools
 make -C sim TARGET=cpu MODE=2 lint sim        # CPU programs, including the classifier
 make -C sim TARGET=cpu_lab lint sim           # whole design, driven over its serial port
+bash sim/regression.sh                        # every block and size, takes much longer
 ```
 
 **On a Basys 3.** Vivado 2026.1 builds the image. Load it with the Hardware Manager, then run the
@@ -90,6 +101,8 @@ python -m benchmarks.digits COM6 --images 100
 - Each block is compared with an independent Python or C model, using directed edge cases and
   seeded random tests.
 - The whole design, serial port included, runs the classifier in simulation.
+- GitHub repeats these tests on a clean machine after every push. The badge at the top shows the
+  latest result.
 - Board runs compare every value with the reference, not only the final digit.
 - Synthesis is tested too. Simulation passed while Vivado had built one array as constant zero,
   so the board returned wrong sums. Simulating the synthesized netlist found it, and
@@ -104,17 +117,21 @@ Not done: the RISC-V compliance suite, a power measurement, and a netlist simula
 | [`rtl/`](rtl) | SystemVerilog: `cpu`, `frontend`, `execution`, `memory`, `board` |
 | [`tests/`](tests), [`sim/`](sim) | cocotb and Python tests, Verilator makefile |
 | [`models/`](models) | Reference models, digit network training and weights |
-| [`benchmarks/`](benchmarks) | CPU programs, drawing window, experiment runners |
+| [`benchmarks/`](benchmarks) | Programs for the CPU, drawing window, cycle-model workloads |
 | [`fpga/`](fpga) | Vivado scripts, constraints, board checks |
-| [`results/`](results) | Measurement records behind the comparisons |
-| [`dashboard/`](dashboard) | Local web page for browsing those records |
-| [`docs/`](docs) | Design documents and lab notes |
 
 New here? Read [`rtl/cpu/nexus_cpu.sv`](rtl/cpu/nexus_cpu.sv), then
 [`benchmarks/digits.py`](benchmarks/digits.py), the program it runs.
+
+The full research record, with raw measurements, lab notes and failed experiments, is kept in the
+history at [`023ab62`](https://github.com/Pranav-s79/Nexus/tree/023ab62).
 
 ## Next steps
 
 1. Give the MAC its own memory port, since loads are now the main limit.
 2. Add a register between the CPU and the MAC, then route a faster clock.
 3. Show the digit on the board's own display.
+
+## License
+
+[MIT](LICENSE)

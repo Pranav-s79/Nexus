@@ -62,8 +62,8 @@ async def compare(dut) -> None:
     await step([(19,35,0,0,4,5,8,0)])
     await step([],False,True)
     if mode == 5 and size == 32:
-        # Replay the same batches on RTL and C. NEXT drains without resetting state.
-        captures = Path(__file__).resolve().parents[2] / "results/evidence/b5-20261219"
+        # Replay recorded Basys 3 runs on RTL and C. NEXT drains without resetting state.
+        captures = Path(__file__).parent / "captures"
         for name in ("wide", "mixed", "narrow", "chain", "signed",
                      "matmul4-int4-ijk", "matmul4-int4-ikj",
                      "matmul4-mixed-ijk", "matmul4-mixed-ikj"):
