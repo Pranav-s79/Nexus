@@ -90,7 +90,7 @@ async def compare(dut) -> None:
                 assert cycles + 1 == batch["cycles"], (name, batch, cycles)
             assert pos == len(workload["operations"]) == len(measured["responses"])
         await step([], reset=True)
-    if mode == 5:
+    if mode in (3, 5, 6, 8, 9):
         # Include holes before wide operations and replay every blocked suffix.
         cases = [(3, 5, 0), (255, 17, 0), (0, 0, 1), (0, 0, 2), (256, 1, 0)]
         for bundle in product(cases, repeat=4):

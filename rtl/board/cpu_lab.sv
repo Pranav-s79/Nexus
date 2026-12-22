@@ -1,4 +1,5 @@
-module cpu_lab #(parameter int DIV = 109) (
+// Two plain ALUs (mode 2) run the CPU's workloads in the same cycles as packing with less area.
+module cpu_lab #(parameter int DIV = 109, parameter int MODE = 2) (
     input logic clk, reset, rx,
     output logic tx
 );
@@ -39,7 +40,7 @@ module cpu_lab #(parameter int DIV = 109) (
     end
     assign accept = !reset && valid && legal;
 
-    nexus_cpu cpu(
+    nexus_cpu #(.MODE(MODE)) cpu(
         .clk, .reset(reset || (accept && command == CLEAR)),
         .start(accept && command == RUN), .start_mask(payload[7:0]), .start_pcs,
         .host_en(accept && (command == WRITE_I || command == WRITE_D || command == READ_D)),

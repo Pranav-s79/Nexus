@@ -55,6 +55,7 @@ else ifneq ($(filter cpu cpu_lab,$(TARGET)),)
 TEST_DIR = ../tests/cpu
 COCOTB_TEST_MODULES = test_$(TARGET)
 VERILOG_SOURCES = $(addprefix $(abspath ../rtl/execution)/,nexus_ops.sv alu_slice.sv partitionable_lane.sv nexus_allocator.sv nexus_backend.sv)
+VERILOG_SOURCES += $(addprefix $(abspath ../rtl/execution)/,mac_tiles.sv nexus_mac.sv)
 VERILOG_SOURCES += $(abspath $(wildcard ../rtl/frontend/*.sv ../rtl/memory/*.sv ../rtl/cpu/*.sv))
 ifeq ($(TARGET),cpu)
 MODE ?= 0
@@ -67,7 +68,7 @@ export DIV ?= 8
 VERILOG_SOURCES += $(addprefix $(abspath ../rtl/board)/,uart_frame.sv cpu_lab.sv)
 COCOTB_TOPLEVEL = cpu_lab
 SIM_BUILD = $(BUILD_ROOT)/cpu_lab_$(DIV)
-CUSTOM_SIM_DEPS += $(abspath ../fpga/cpu_smoke.py ../fpga/frames.py)
+CUSTOM_SIM_DEPS += $(abspath ../fpga/cpu_smoke.py ../fpga/frames.py ../benchmarks/cpu_dot.py)
 VERILATOR_FLAGS = -GDIV=$(DIV)
 endif
 else ifeq ($(TARGET),backend)

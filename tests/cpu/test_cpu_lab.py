@@ -8,6 +8,7 @@ from cocotb.clock import Clock
 from cocotb.handle import HierarchyObject
 from cocotb.triggers import ClockCycles, FallingEdge, Timer, with_timeout
 
+from benchmarks.cpu_dot import run_program as dot
 from fpga.cpu_smoke import run_program
 
 
@@ -86,14 +87,16 @@ async def serial_cpu(dut: HierarchyObject) -> None:
     assert await send(0x17) == 0
 
     if div != 109:
-        test = run_program()
-        packet = next(test)
-        while True:
-            reply = await exchange(packet)
-            try:
-                packet = test.send(reply)
-            except StopIteration as completed:
-                cycles, retired = completed.value
-                assert retired == 40
-                dut._log.info("Host replay: %d cycles, %d retired", cycles, retired)
-                break
+        for name, test, expected in (
+                ("smoke", run_program(), 40), ("software dot", dot(False), 26565),
+                ("MAC dot", dot(True), 1152), ("MAC lanes", dot(True, lanes=True), 1144)):
+            packet = next(test)
+            while True:
+                reply = await exchange(packet)
+                try:
+                    packet = test.send(reply)
+                except StopIteration as completed:
+                    cycles, retired = completed.value
+                    assert retired == expected, (name, retired)
+                    dut._log.info("%s: %d cycles, %d retired", name, cycles, retired)
+                    break

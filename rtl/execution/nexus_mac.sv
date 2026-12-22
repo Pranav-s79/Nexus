@@ -17,10 +17,12 @@ module nexus_mac #(
 );
     initial begin
         if (CONTEXTS < 2 || (CONTEXTS & (CONTEXTS-1)) != 0) $fatal(1,"Use power of two contexts");
-        if (MODE < 2 || MODE > 7) $fatal(1,"Unknown MAC mode");
+        if (MODE < 2 || MODE > 9) $fatal(1,"Unknown MAC mode");
     end
 
-    logic [31:0] acc [CONTEXTS];
+    logic [CONTEXTS-1:0] valid;
+    logic [1:0] owner [CONTEXTS];
+    logic [3:0][3:0][31:0] reads;
     logic [3:0] bad, wide, enable_op;
     logic [3:0][1:0] slot;
     logic [3:0][31:0] products, updated;
@@ -38,18 +40,22 @@ module nexus_mac #(
                     b[i][31:4] == {28{signs[i] && b[i][3]}};
             fits8 = a[i][31:8] == {24{signs[i] && a[i][7]}} &&
                     b[i][31:8] == {24{signs[i] && b[i][7]}};
-            wide[i] = action[i] == 0 && (MODE == 5 ? !fits4 :
-                      MODE == 4 || MODE == 7 ? wide_hint[i] : MODE == 3 || MODE == 6);
+            wide[i] = action[i] == 0 && (MODE == 9 || (MODE == 8 && (i == 0 || !fits4)) ||
+                      (MODE == 5 ? !fits4 :
+                      MODE == 4 || MODE == 7 ? wide_hint[i] : MODE == 3 || MODE == 6));
             bad[i] = action[i] == 3 || (action[i] == 0 && !(wide[i] ? fits8 : fits4));
             for (int j=0; j<i; j++) begin
                 if (ctx[i] == ctx[j]) stop = 1;
                 if (tag[i] == tag[j]) bad[i] = 1;
             end
             slot[i] = MODE == 4 ? offset[i] : 0;
-            if (MODE != 4 && (!wide[i] || MODE == 6))
+            if (MODE == 8 || MODE == 9) slot[i] = 2'(i);
+            else if (MODE != 4 && (!wide[i] || MODE == 6))
                 for (int t=3; t>=0; t--)
                     if (!used[t]) slot[i] = 2'(t);
-            mask = wide[i] && MODE != 6 ? 4'hf : 4'b1 << slot[i];
+            // Hybrid port zero accepts any legal MAC. Replay later wide requests there.
+            if (MODE == 8 && i != 0 && wide[i] && !bad[i]) stop = 1;
+            mask = wide[i] && MODE < 8 && MODE != 6 ? 4'hf : 4'b1 << slot[i];
             if (action[i] == 0 && !bad[i] && ((mask & used) != 0 ||
                 (wide[i] && MODE == 4 && slot[i] != 0))) begin
                 if (MODE == 4) bad[i] = 1;
@@ -63,7 +69,15 @@ module nexus_mac #(
         end
     end
 
-    if (MODE == 3 || MODE == 6) begin : fixed_wide
+    if (MODE == 8 || MODE == 9) begin : dedicated
+        for (genvar i=0; i<4; i++) begin : port_mac
+            localparam int W = MODE == 9 || i == 0 ? 8 : 4;
+            logic signed [W:0] x, y;
+            assign x = {signs[i] && a[i][W-1], a[i][W-1:0]};
+            assign y = {signs[i] && b[i][W-1], b[i][W-1:0]};
+            assign products[i] = 32'(x * y);
+        end
+    end else if (MODE == 3 || MODE == 6) begin : fixed_wide
         for (genvar t=0; t<4; t++) begin : unit_slot
             if (MODE == 6 || t == 0) begin : multiplier
                 logic signed [8:0] x, y;
@@ -109,15 +123,29 @@ module nexus_mac #(
                         .high_a, .high_b, .products);
     end
 
+    // A writer owns one single-write memory. The schedule excludes duplicate
+    // contexts, so at most one writer changes the owner of each context.
+    for (genvar w=0; w<4; w++) begin : writer
+        logic [31:0] bank [CONTEXTS];
+        always_ff @(posedge clk)
+            if (enable_op[w] && !bad[w] && action[w] != 1)
+                bank[ctx[w]] <= updated[w];
+        for (genvar r=0; r<4; r++) begin : reader
+            assign reads[r][w] = bank[ctx[r]];
+        end
+    end
+
     for (genvar i=0; i<4; i++) begin : accumulate
+        logic [31:0] previous;
+        assign previous = valid[ctx[i]] ? reads[i][owner[ctx[i]]] : 0;
         assign updated[i] = bad[i] || action[i] == 2 ? 0 :
-            acc[ctx[i]] + (action[i] == 0 ? products[slot[i]] : 0);
+            previous + (action[i] == 0 ? products[slot[i]] : 0);
     end
 
     always_ff @(posedge clk) begin
         if (reset) begin
             out_count <= 0;
-            for (int i=0; i<CONTEXTS; i++) acc[i] <= 0;
+            valid <= '0;
         end else if (out_count == 0 || out_ready) begin
             out_count <= accepted;
             result <= updated;
@@ -126,8 +154,10 @@ module nexus_mac #(
             error <= bad;
             out_wide <= wide & ~bad;
             for (int i=0; i<4; i++)
-                if (enable_op[i] && !bad[i] && action[i] != 1)
-                    acc[ctx[i]] <= updated[i];
+                if (enable_op[i] && !bad[i] && action[i] != 1) begin
+                    owner[ctx[i]] <= 2'(i);
+                    valid[ctx[i]] <= 1;
+                end
         end
     end
 endmodule

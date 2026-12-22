@@ -8,7 +8,7 @@ for target in tiles lab; do
     make -C sim TARGET="$target" lint
     make -C sim TARGET="$target"
 done
-for mode in 2 3 4 5 6 7; do
+for mode in 2 3 4 5 6 7 8 9; do
     make -C sim TARGET=mac MODE="$mode" lint
     make -C sim TARGET=mac MODE="$mode"
 done
@@ -31,9 +31,11 @@ for target in imem dmem; do
     done
 done
 
-for target in cpu cpu_lab; do
-    make -C sim TARGET="$target" lint sim
+# The board image uses CPU MODE=2.
+for mode in 0 2; do
+    make -C sim TARGET=cpu MODE="$mode" lint sim
 done
+make -C sim TARGET=cpu_lab lint sim
 
 run_backend() {
     make -C sim lint TARGET=backend "$@"

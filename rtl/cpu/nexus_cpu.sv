@@ -40,12 +40,12 @@ module nexus_cpu #(
     logic [1:0][2:0] result_tid;
     logic [1:0][31:0] result;
 
-    logic [1:0] lsu_req, store;
+    logic [1:0] lsu_req, store, mac_access;
     logic [1:0][13:0] address;
     logic [1:0][31:0] source;
-    logic turn, winner, transfer, load_pending;
+    logic turn, winner, transfer, load_pending, load_mac;
     logic [3:0] strobes;
-    logic [31:0] store_data, shifted, load_data;
+    logic [31:0] store_data, shifted, load_data, mac_rdata;
     logic [2:0] load_op, load_tid;
     logic [1:0] load_offset;
     logic [4:0] load_rd;
@@ -70,7 +70,7 @@ module nexus_cpu #(
         logic [4:0] alu_rs1, alu_rs2, rd;
         logic [31:0] imm, insn, a, b, here, offset, target;
         logic [2:0] f;
-        logic is_load, is_store, branch, jump, indirect, upper, relative;
+        logic is_load, is_store, branch, jump, indirect, upper, relative, bad_access;
 
         assign pick[p][2] = 1'(p);
         thread_picker picker (
@@ -124,11 +124,16 @@ module nexus_cpu #(
         end
         assign address[p] = target[13:0];
         assign next_pc[p] = jump ? target : here + 4;
+        // 0x4000-0x401f is the MAC window, words only. Writes: 0x00, 0x04, 0x08.
+        // Reads: 0x10 to 0x1c.
+        assign mac_access[p] = target[31:5] == 27'h200;
+        assign bad_access = mac_access[p]
+            ? f != 2 || |target[1:0] || (is_store ? target[4] || &target[3:2] : !target[4])
+            : |target[31:14] || (f[1:0] == 1 && target[0]) || (f[1:0] == 2 && |target[1:0]);
         assign illegal[p] = invalid_fetch ||
             !(supported || branch || jump || upper || is_load || is_store || insn == 32'h00100073) ||
             (jump && bad_pc(target)) ||
-            ((is_load || is_store) && (|target[31:14] ||
-                (f[1:0] == 1 && target[0]) || (f[1:0] == 2 && |target[1:0])));
+            ((is_load || is_store) && bad_access);
         assign stop[p] = illegal[p] || insn == 32'h00100073;
         assign lsu_req[p] = valid[p] && !reset && !stop[p] && (is_load || is_store);
         assign alu_valid[p] = valid[p] && !reset && !stop[p] && !is_load && !is_store;
@@ -192,10 +197,15 @@ module nexus_cpu #(
         store_data = source[winner] << {address[winner][1:0], 3'b000};
     end
     nexus_dmem dmem (
-        .clk, .en(data_access || transfer),
+        .clk, .en(data_access || (transfer && !mac_access[winner])),
         .addr(data_access ? host_addr : address[winner][13:2]),
         .wstrb(data_access ? {4{host_write}} : (store[winner] ? strobes : 4'b0)),
         .wdata(data_access ? host_wdata : store_data), .rdata(host_rdata)
+    );
+    mac_bridge mac (
+        .clk, .reset(reset || launch), .en(transfer && mac_access[winner]),
+        .write(store[winner]), .thread_id(tid[winner]), .index(address[winner][3:2]),
+        .wdata(source[winner]), .rdata(mac_rdata)
     );
     always_ff @(posedge clk) begin
         if (reset || launch) begin
@@ -205,6 +215,7 @@ module nexus_cpu #(
             load_pending <= transfer && !store[winner];
             if (transfer) begin
                 turn <= !winner;
+                load_mac <= mac_access[winner];
                 load_offset <= address[winner][1:0];
                 load_op <= word[winner][14:12];
                 load_tid <= tid[winner];
@@ -219,7 +230,7 @@ module nexus_cpu #(
             1: load_data = {{16{shifted[15]}}, shifted[15:0]};
             4: load_data = {24'b0, shifted[7:0]};
             5: load_data = {16'b0, shifted[15:0]};
-            default: load_data = shifted;
+            default: load_data = load_mac ? mac_rdata : shifted;
         endcase
     end
 

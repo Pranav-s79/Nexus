@@ -9,7 +9,8 @@ foreach src {
     execution/nexus_ops execution/alu_slice execution/partitionable_lane
     execution/nexus_allocator execution/nexus_backend frontend/thread_picker
     frontend/rv32_alu_decode frontend/rv32_register_bank memory/nexus_imem
-    memory/nexus_dmem cpu/nexus_cpu board/uart_frame board/cpu_lab board/basys_cpu
+    memory/nexus_dmem execution/mac_tiles execution/nexus_mac cpu/mac_bridge
+    cpu/nexus_cpu board/uart_frame board/cpu_lab board/basys_cpu
 } {
     read_verilog -sv [file join $root rtl $src.sv]
 }

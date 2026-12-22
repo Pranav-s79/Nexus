@@ -247,3 +247,83 @@ async def lock_and_cancel(dut: HierarchyObject) -> None:
     assert not int(dut.running.value)
     assert int(dut.retired.value) == 21 and int(dut.fault.value) == 0
     assert await cpu.host(0) == 88
+
+
+def packed(values: list[int]) -> int:
+    return sum((v & 255) << (8 * i) for i, v in enumerate(values))
+
+
+@cocotb.test()
+async def mac_window(dut: HierarchyObject) -> None:
+    """Eight threads interleave random MAC commands. Each launch starts from zero."""
+    cpu = Core(dut)
+    await cpu.reset()
+    rng = Random(0x3AC)
+    for batch in range(24):
+        expected: dict[int, int] = {}
+        count = 0
+        for thread in range(8):
+            base = 1024 * thread
+            code = [0x4F37, imm(31, 0, base) if base < 2048 else (base + 2048) >> 12 << 12 | 0xFB7]
+            if base >= 2048:
+                code.append(imm(31, 31, ((base + 2048) & 4095) - 2048))
+            held, acc, slot = [0] * 4, [0] * 4, 0
+            while len(code) < 112:
+                kind = rng.choice(("a", "b", "b", "read", "read", "clear"))
+                if kind == "read":
+                    lane = rng.randrange(4)
+                    code += [imm(1, 30, 16 + 4 * lane, 2, 3), store(1, 31, 512 + 4 * slot)]
+                    expected[base + 512 + 4 * slot] = acc[lane] & MASK
+                else:
+                    values = [rng.choice((-128, -1, 0, 1, 127, rng.randrange(-128, 128)))
+                              for _ in range(4)]
+                    await cpu.host(base + 4 * slot, packed(values))
+                    code += [imm(2, 31, 4 * slot, 2, 3),
+                             store(2, 30, {"a": 0, "b": 4, "clear": 8}[kind])]
+                    if kind == "a":
+                        held = values
+                    elif kind == "b":
+                        acc = [s + x * y for s, x, y in zip(acc, held, values)]
+                    else:
+                        acc = [0] * 4
+                slot += 1
+            count += len(code)
+            await cpu.program(512 * thread, code + [STOP])
+        await cpu.run({t: 512 * t for t in range(8)}, count)
+        for address, value in expected.items():
+            assert await cpu.host(address) == value, (batch, address, value)
+
+
+@cocotb.test()
+async def mac_faults(dut: HierarchyObject) -> None:
+    """Every access near the window either works or faults. Data RAM never aliases it."""
+    cpu = Core(dut)
+    await cpu.reset()
+    pattern = {4 * i: 0xA5000000 + i for i in range(12)}
+    for address, value in pattern.items():
+        await cpu.host(address, value)
+    # A stopped load must leave x3 alone. This program saves x3 for the check.
+    await cpu.program(64, [store(3, 0, 256), STOP])
+
+    async def access(page: int, word: int, legal: bool) -> None:
+        await cpu.program(0, [page | 0xF37, imm(3, 0, 77), word, STOP])
+        await cpu.run({6: 0}, 3 if legal else 2, 0 if legal else 64)
+        if not legal:
+            await cpu.run({6: 64}, 1)
+            assert await cpu.host(256) == 77
+
+    # Offsets that are legal at 0x4000 must fault when any higher address bit is set.
+    for bit in range(15, 32):
+        for word in ([store(3, 30, o) for o in (0, 4, 8)] +
+                     [imm(3, 30, o, 2, 3) for o in (16, 20, 24, 28)]):
+            await access(0x4000 | 1 << bit, word, False)
+    for offset in range(-4, 40):
+        for is_store in (False, True):
+            for fn in ((0, 1, 2) if is_store else (0, 1, 2, 4, 5)):
+                word = store(0, 30, offset, fn) if is_store else imm(3, 30, offset, fn, 3)
+                size = 1 << (fn & 3)
+                ram = offset < 0 and offset % size == 0
+                legal = ram or (fn == 2 and offset in ((0, 4, 8) if is_store else (16, 20, 24, 28)))
+                await access(0x4000, word, legal)
+    for address, value in pattern.items():
+        assert await cpu.host(address) == value

@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 enum action { MAC, READ_ACC, CLEAR_ACC };
-enum design { FIXED4 = 2, FIXED8, EXPLICIT, AUTO, PARALLEL8, METADATA };
+enum design { FIXED4 = 2, FIXED8, EXPLICIT, AUTO, PARALLEL8, METADATA, HYBRID, DIRECT8 };
 typedef struct {
     uint32_t a, b, op, sign, context, tag, width, offset;
 } request;

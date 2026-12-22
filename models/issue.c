@@ -22,9 +22,14 @@ unsigned issue(machine *m, const request *q, unsigned count, response *r,
             if (mode == EXPLICIT || mode == METADATA) w = x.width;
             if (mode == FIXED4) w = 4;
             if (mode == FIXED8 || mode == PARALLEL8) w = 8;
+            if (is_mac && (mode == DIRECT8 || (mode == HYBRID && i == 0))) w = 8;
             bad = w < width || w > max || w % (is_mac ? 4 : 8) ||
                   !fits(x.a,w,sign) || !fits(x.b,w,sign);
-            if (!bad) {
+            if (!bad && is_mac && (mode == HYBRID || mode == DIRECT8)) {
+                if (mode == HYBRID && i != 0 && w > 4) break;
+                r[i].width = w;
+                r[i].offset = i;
+            } else if (!bad) {
                 unsigned n = is_mac ? (w == 8 && mode != PARALLEL8 ? 4 : 1) : w/8;
                 unsigned start = mode == EXPLICIT ? x.offset : 0;
                 unsigned mask = (1u << n) - 1;
