@@ -1,19 +1,27 @@
 import os
+from collections.abc import Awaitable, Callable
 from functools import reduce
 from operator import xor
 from struct import pack
 
 import cocotb
+import numpy as np
 from cocotb.clock import Clock
 from cocotb.handle import HierarchyObject
+from cocotb.task import bridge, resume
 from cocotb.triggers import ClockCycles, FallingEdge, Timer, with_timeout
 
 from benchmarks.cpu_dot import run_program as dot
+from benchmarks.digits import Board
+from benchmarks.draw_digit import prepare
 from fpga.cpu_smoke import run_program
+from models.digits import load
+
+Exchange = Callable[[bytes], Awaitable[bytes]]
 
 
-@cocotb.test()
-async def serial_cpu(dut: HierarchyObject) -> None:
+async def start(dut: HierarchyObject) -> Exchange:
+    """Reset, then return a function that sends one frame and waits for the reply."""
     div = int(os.environ["DIV"])
     period_ns = 80 if div == 109 else 10
     bit_ps = round(1e12 / 115200) if div == 109 else div * period_ns * 1000
@@ -22,7 +30,6 @@ async def serial_cpu(dut: HierarchyObject) -> None:
     cocotb.start_soon(Clock(dut.clk, period_ns, unit="ns").start())
     await ClockCycles(dut.clk, 6)
     dut.reset.value = 0
-    sequence = 0
 
     async def exchange(packet: bytes) -> bytes:
         for index, byte in enumerate(packet):
@@ -40,6 +47,49 @@ async def serial_cpu(dut: HierarchyObject) -> None:
             assert dut.tx.value == 1
             frame.append(value)
         return bytes(frame)
+
+    return exchange
+
+
+class SimulatedLink:
+    """Stands in for the serial port, so the unchanged PC code talks to the RTL."""
+
+    def __init__(self, exchange: Exchange) -> None:
+        self.exchange = resume(exchange)
+        self.reply = b""
+
+    def write(self, packet: bytes) -> None:
+        self.reply = self.exchange(packet)
+
+    def read(self, size: int) -> bytes:
+        return self.reply
+
+
+@cocotb.test(skip=os.environ["DIV"] == "109")       # 2,000 frames: too slow at the real bit time
+async def draw_a_digit(dut: HierarchyObject) -> None:
+    exchange = await start(dut)
+    model, images, labels = load()
+    ink = np.zeros((280, 280), bool)                # a 7: one bar and one slanted line
+    ink[60:84, 80:200] = True
+    for y in range(60, 230):
+        x = 190 - (y - 60) // 2
+        ink[y, x - 12:x + 12] = True
+
+    def session() -> None:
+        board = Board(SimulatedLink(exchange), model)
+        for image, digit in ((prepare(ink), 7), (images[1], labels[1])):
+            answer, scores, cycles = board.classify(image)      # also checks every value
+            dut._log.info("answer %d, %d cycles, scores %s", answer, cycles, scores)
+            assert answer == digit
+
+    await bridge(session)()
+
+
+@cocotb.test()
+async def serial_cpu(dut: HierarchyObject) -> None:
+    div = int(os.environ["DIV"])
+    exchange = await start(dut)
+    sequence = 0
 
     async def send(op: int, payload: bytes = b"", reject: bool = False) -> int:
         nonlocal sequence

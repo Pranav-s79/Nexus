@@ -68,7 +68,7 @@ export DIV ?= 8
 VERILOG_SOURCES += $(addprefix $(abspath ../rtl/board)/,uart_frame.sv cpu_lab.sv)
 COCOTB_TOPLEVEL = cpu_lab
 SIM_BUILD = $(BUILD_ROOT)/cpu_lab_$(DIV)
-CUSTOM_SIM_DEPS += $(abspath ../fpga/cpu_smoke.py ../fpga/frames.py ../benchmarks/cpu_dot.py)
+CUSTOM_SIM_DEPS += $(abspath ../fpga/cpu_smoke.py ../fpga/frames.py ../benchmarks/cpu_dot.py ../benchmarks/digits.py ../benchmarks/draw_digit.py ../models/digits.py ../models/digits.npz)
 VERILATOR_FLAGS = -GDIV=$(DIV)
 endif
 else ifeq ($(TARGET),backend)

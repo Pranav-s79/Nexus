@@ -8,6 +8,7 @@ import argparse
 import time
 from collections.abc import Callable
 from struct import pack, unpack
+from typing import Any
 
 import numpy as np
 
@@ -166,6 +167,55 @@ def check(model: Model, image: np.ndarray, hidden: bytes, scores: bytes, answer:
         raise ValueError(f"Scores {unpack('<10i', scores)}, answer {answer}; expected {want_scores}")
 
 
+class Board:
+    """The CPU lab with the digit program loaded. link needs write() and read()."""
+
+    def __init__(self, link: Any, model: Model, use_mac: bool = True,
+                 progress: Callable[[float], None] = lambda done: None) -> None:
+        self.link, self.model, self.sequence = link, model, 0
+        code, starts = program(model.shift, use_mac)
+        weights = memory(model)
+        self.send(0x10)
+        for i, word in enumerate(code):
+            self.send(0x11, pack("<II", 4 * i, word))
+        for thread, pc in enumerate(starts):
+            self.send(0x14, pack("<BI", thread, pc))
+        for i in range(0, len(weights), 4):
+            progress(i / len(weights))
+            self.send(0x12, pack("<I", W1 + i) + weights[i:i + 4])
+
+    def send(self, command: int, payload: bytes = b"") -> bytes:
+        self.sequence = (self.sequence + 1) & 255
+        self.link.write(frame(command, self.sequence, payload))
+        reply = self.link.read(18)
+        if not reply:
+            raise TimeoutError("No answer. Is the board on with the CPU bitstream loaded?")
+        return decode(reply, command, self.sequence)
+
+    def read(self, address: int, size: int) -> bytes:
+        return b"".join(self.send(0x13, pack("<I", address + i))[:4] for i in range(0, size, 4))
+
+    def classify(self, image: np.ndarray) -> tuple[int, list[int], int]:
+        """Return the digit, its ten scores and the cycle count. Raises if any value is wrong."""
+        raw = image.tobytes()
+        for i in range(0, PIXELS, 4):
+            self.send(0x12, pack("<I", IMAGE + i) + raw[i:i + 4])
+        self.send(0x12, pack("<II", ANSWER, 99))            # so an old answer cannot pass
+        self.send(0x15, b"\xff")
+        for _ in range(1000):
+            running, _, fault, cycles = unpack("<BBBQ", self.send(0x16)[:11])
+            if not running:
+                break
+        else:
+            raise TimeoutError("CPU still running")
+        if fault:
+            raise ValueError(f"CPU fault mask {fault:#x}")
+        answer = int.from_bytes(self.read(ANSWER, 4), "little")
+        scores = self.read(SCORES, 4 * DIGITS)
+        check(self.model, image, self.read(HID, HIDDEN), scores, answer)
+        return answer, list(unpack("<10i", scores)), cycles
+
+
 def main() -> None:
     import serial  # only the board run needs pyserial
 
@@ -176,50 +226,16 @@ def main() -> None:
     args = parser.parse_args()
     model, images, labels = load()
     images = images[:args.images]
-    code, starts = program(model.shift, not args.software)
-    sequence = 0
     with serial.Serial(args.port, 115200, timeout=1) as link:
         link.reset_input_buffer()
-
-        def send(command: int, payload: bytes = b"") -> bytes:
-            nonlocal sequence
-            sequence = (sequence + 1) & 255
-            link.write(frame(command, sequence, payload))
-            return decode(link.read(18), command, sequence)
-
-        def write(address: int, raw: bytes) -> None:
-            for i in range(0, len(raw), 4):
-                send(0x12, pack("<I", address + i) + raw[i:i + 4])
-
-        def read(address: int, size: int) -> bytes:
-            return b"".join(send(0x13, pack("<I", address + i))[:4] for i in range(0, size, 4))
-
-        send(0x10)
-        for i, word in enumerate(code):
-            send(0x11, pack("<II", 4 * i, word))
-        write(W1, memory(model))
-        for thread, pc in enumerate(starts):
-            send(0x14, pack("<BI", thread, pc))
-        cycles, right, begin = [], 0, time.perf_counter()
-        for image, label in zip(images, labels):
-            write(IMAGE, image.tobytes())
-            write(ANSWER, pack("<I", 99))                   # so an old answer cannot pass
-            send(0x15, b"\xff")
-            for _ in range(1000):
-                running, _, fault, count = unpack("<BBBQ", send(0x16)[:11])
-                if not running:
-                    break
-            else:
-                raise TimeoutError("CPU still running")
-            if fault:
-                raise ValueError(f"CPU fault mask {fault:#x}")
-            answer = int.from_bytes(read(ANSWER, 4), "little")
-            check(model, image, read(HID, HIDDEN), read(SCORES, 4 * DIGITS), answer)
-            right += answer == label
-            cycles.append(count)
+        board = Board(link, model, not args.software)
+        begin = time.perf_counter()
+        results = [board.classify(image) for image in images]
         elapsed = time.perf_counter() - begin
-        retired = int.from_bytes(send(0x17)[:8], "little")
-    total = len(cycles)
+        retired = int.from_bytes(board.send(0x17)[:8], "little")
+    total = len(results)
+    right = sum(answer == label for (answer, _, _), label in zip(results, labels))
+    cycles = [count for _, _, count in results]
     mean = sum(cycles) / total
     print(f"{'Software' if args.software else 'MAC'}: {total} images, every hidden value, score and "
           f"answer equals the reference")
