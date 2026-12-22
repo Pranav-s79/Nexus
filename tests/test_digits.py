@@ -22,7 +22,7 @@ class DigitModel(unittest.TestCase):
         self.assertEqual(pictures.max(), 127)
         ink = np.zeros((280, 280), bool)
         self.assertFalse(prepare(ink).any())
-        ink[100:124, 100:124] = True    # a dot: its cells are smaller than two pixels
+        ink[100:124, 100:124] = True    # a dot: its cells are not a whole number of pixels
         self.assertEqual(prepare(ink).max(), 127)
 
 
