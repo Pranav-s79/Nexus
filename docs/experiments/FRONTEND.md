@@ -1,9 +1,9 @@
 ﻿# Frontend building blocks
 
-[Project guide](project-guide.html#frontend) · [Research branch](https://github.com/Pranav-s79/Nexus/tree/research/frontend-basics)
+[Documents](../README.md) · [Research branch](https://github.com/Pranav-s79/Nexus/tree/research/frontend-basics)
 
 The standalone RTL at 535cda4 and simulation harness at 48b6305 follow
-[specification §3.1](../specs/NEXUS_ARCHITECTURE.md). These blocks have
+[specification §3.1](../SPECIFICATION.md). These blocks have
 no MAC dependency. They do not replace the V1 performance control.
 
 ## Supported instructions

@@ -2,9 +2,9 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Decoder · NEXUS</title>
-<link rel="stylesheet" href="../blocks/guide.css"></head>
+<link rel="stylesheet" href="guide.css"></head>
 <body><header><a href="../architecture.html">NEXUS</a>
-<a href="../architecture.html#system">Block diagram</a><a href="../blocks/results.html">Evidence</a><a href="../project-guide.html">Lab guide ↗</a></header>
+<a href="../architecture.html#system">Block diagram</a><a href="results.html">Evidence</a><a href="https://github.com/Pranav-s79/Nexus/blob/main/docs/README.md">Documents ↗</a></header>
 <main class="layout">
 <aside aria-label="Block index"><a href="cpu.html">CPU tour</a>
 <a href="control.html">Branches</a>
@@ -54,6 +54,6 @@
 <p>OP reads rs2. OP-IMM normally sign-extends 12 bits, even for SLTIU, where the comparison itself is unsigned. Immediate shifts check the upper encoding before using the low five bits. This keeps invalid shift patterns out of execution.</p>
 <p class="note">10,368 instruction words checked. Standalone Vivado synthesis used 41 LUTs. A decoder area count tells us little about the final fetch-to-issue delay.</p>
 <h2>Inspect the evidence</h2>
-<p><a href="../FRONTEND.md">Frontend tests and RTL</a></p>
+<p><a href="https://github.com/Pranav-s79/Nexus/blob/main/docs/experiments/FRONTEND.md">Frontend tests and RTL</a></p>
 </article></main>
 <footer><a href="../architecture.html">← System map</a><a href="registers.html">Register bank →</a></footer></body></html>

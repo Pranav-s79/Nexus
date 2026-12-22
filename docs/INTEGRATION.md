@@ -1,6 +1,6 @@
 # Design note: CPU + MAC in one image
 
-**Status: approved and built, 2026-12-21, on branch `research/cpu-mac`.** The bridge
+**Status: approved and built, 2026-12-21.** The bridge
 runs on the Basys 3. The digit classifier runs on it.
 
 ## Goal
@@ -21,7 +21,7 @@ multipliers stay separate circuits.
 | Part | Choice | Evidence |
 |---|---|---|
 | CPU | `research/fpga-cpu` at `bb6a359` + allocator fix | Passes on the board (2026-12-21) |
-| MAC | Direct8, `research/mac-lvt75` at `2ac4b28` | Board measured: never more cycles than adaptive B5 ([ablation](MAC_ABLATION.md)) |
+| MAC | Direct8, `research/mac-lvt75` at `2ac4b28` | Board measured: never more cycles than adaptive B5 ([ablation](experiments/MAC_ABLATION.md)) |
 | CPU ALUs | Plain 32-bit (`MODE=2`), recommended | Same cycles as packing ALUs, see below |
 
 ## Register interface
@@ -127,8 +127,7 @@ More board checks on the same image:
 - 262,145 steps of (-128) x (-128) wrap every accumulator to `0x00004000`, as 32-bit
   arithmetic requires.
 
-Run them with `python -m benchmarks.cpu_dot COM6` and `python -m fpga.window_check COM6`
-from the `research/cpu-mac` checkout. The synthesized netlist of the MAC path has not
+Run them with `python -m benchmarks.cpu_dot COM6` and `python -m fpga.window_check COM6`. The synthesized netlist of the MAC path has not
 been simulated on its own.
 
 ## Baseline detail: software multiply
@@ -181,11 +180,10 @@ prefixes of the utilization reports, in table order: `3b641dc384d5d136`,
 
 ## The classifier
 
-Layers 196 → 32 → 10 (a 14×14 image in, ten digits out), commit `fcdfda1` on
-`research/cpu-mac`. Same FPGA image as above; only software was added.
+Layers 196 → 32 → 10 (a 14×14 image in, ten digits out), commit `fcdfda1`. Same FPGA image as above; only software was added.
 
-- [`models/digits.py`](https://github.com/Pranav-s79/Nexus/blob/research/cpu-mac/models/digits.py) trains the network, converts it to
-  INT8 and holds the integer reference. [`benchmarks/digits.py`](https://github.com/Pranav-s79/Nexus/blob/research/cpu-mac/benchmarks/digits.py)
+- [`models/digits.py`](../models/digits.py) trains the network, converts it to
+  INT8 and holds the integer reference. [`benchmarks/digits.py`](../benchmarks/digits.py)
   holds the eight-thread program and the board host. Both live on that branch.
 - 6,592 MACs per image. The program is 212 instructions. Weights, biases, image,
   results and flags end at byte 7,420 of the 16 KiB data RAM.
@@ -208,7 +206,10 @@ images; the same network with real-number weights scores 96.36%.
 Two estimates in the first version of this note were wrong. Software was predicted at
 183,000 cycles by scaling the dot-product result; 76% of the pixels are zero and the
 software skips them. It measured 48,933, then 31,425 with a better loop. UART time was predicted at 150 ms per image; it is about 1.2 s,
-because each of about 71 exchanges takes roughly 16 ms.
+because each of about 71 exchanges takes roughly 16 ms. The USB adapter holds short replies for
+up to 16 ms; the wire needs about 3 ms.
+
+To draw a digit yourself, run `python -m benchmarks.draw_digit COM6`.
 
 ## Acceptance
 

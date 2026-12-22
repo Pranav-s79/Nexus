@@ -367,7 +367,7 @@ class Handler(BaseHTTPRequestHandler):
                   if any(item.get("role") == "bitstream" for item in r.get("artifacts") or [])]
         self.send_json({
             "ports": golden.serial_ports(), "link_unavailable": link,
-            "protocol": str(self.app.repo / "docs" / "TRANSPORT.md"), "lab_guide": str(self.app.repo / "docs" / "FIRST_LAB.md"),
+            "protocol": str(self.app.repo / "docs" / "experiments" / "TRANSPORT.md"),
             "images": images,
             "workloads": sorted(path.name for path in (self.app.research / "workloads").glob("*.json"))
             if (self.app.research / "workloads").is_dir() else [],

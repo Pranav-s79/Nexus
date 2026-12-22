@@ -1,4 +1,4 @@
-"""Host side of the MAC lab protocol v1 (docs/TRANSPORT.md).
+"""Host side of the MAC lab protocol v1 (docs/experiments/TRANSPORT.md).
 
 Frame bytes come only from fpga/frames.py; this module adds the session: RESET and build-ID check,
 LOAD/RUN/GET per batch of at most 16 entries, NEXT between batches (accumulators persist), response

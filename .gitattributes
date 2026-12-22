@@ -1,3 +1,6 @@
 sim/regression.sh text eol=lf
 sim/reference.sh text eol=lf
 results/evidence/**/*.json text eol=lf
+dashboard/web/vendor/** linguist-vendored
+docs/** linguist-documentation
+results/** linguist-generated

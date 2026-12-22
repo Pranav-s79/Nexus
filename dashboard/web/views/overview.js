@@ -75,7 +75,7 @@ function gateTable(records) {
     ["Static and composable execution baselines characterized (model)", has((r) => r.mode === "scalar") && has((r) => r.mode === "best_fit"), "Cycle model covers scalar, fixed 8/16/24, first-fit and best-fit."],
     ["Post-route characterization of baselines", has((r) => r.source === "implementation" && r.architecture === "scalar"), "Out-of-context builds for all six modes."],
     ["Timing closure at the target clock", has((r) => r.source === "implementation" && r.timing === "pass"), "No configuration meets 100 MHz; see FPGA implementation."],
-    ["Registered DUT and reusable FPGA test wrapper", has(isBitstream), "basys_mac with the UART frame protocol (docs/TRANSPORT.md); evidence is a routed bitstream."],
+    ["Registered DUT and reusable FPGA test wrapper", has(isBitstream), "basys_mac with the UART frame protocol (docs/experiments/TRANSPORT.md); evidence is a routed bitstream."],
     ["Hands-on board build meets timing", has((r) => isBitstream(r) && r.timing === "pass"), "Routed board image with non-negative WNS and WHS."],
     ["First genuine board measurement", has((r) => r.source === "board" && !r.demo), "A Hardware lab run with a recorded clock."],
   ];

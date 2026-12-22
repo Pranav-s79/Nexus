@@ -2,9 +2,9 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Review log · NEXUS</title>
-<link rel="stylesheet" href="../blocks/guide.css"></head>
+<link rel="stylesheet" href="guide.css"></head>
 <body><header><a href="../architecture.html">NEXUS</a>
-<a href="../architecture.html#system">Block diagram</a><a href="../blocks/results.html">Evidence</a><a href="../project-guide.html">Lab guide ↗</a></header>
+<a href="../architecture.html#system">Block diagram</a><a href="results.html">Evidence</a><a href="https://github.com/Pranav-s79/Nexus/blob/main/docs/README.md">Documents ↗</a></header>
 <main class="layout">
 <aside aria-label="Block index"><a href="cpu.html">CPU tour</a>
 <a href="control.html">Branches</a>
@@ -42,6 +42,9 @@
 </div><figcaption>Example using the same 384 MAC operations on the same 75 MHz Direct8 research build. The host changes their order while keeping each sum’s updates in order.</figcaption></figure>
 <script defer src="lesson.js"></script>
 
+<h2 id="draw">22 December: draw a digit and the board reads it</h2>
+<p>benchmarks/draw_digit.py turns a mouse drawing into the 14 × 14 picture the network expects and sends it to the board. FPGA image unchanged. On the Basys 3 it read scripted drawings of 7, 8 and 3 correctly, about 8,500 cycles each, with every value equal to the reference. A new simulation runs the same PC code against the complete design over its serial port.</p>
+<p>A second agent reviewed 256a4fc: <strong>accept with notes</strong>. Two quick clicks could mix two pictures, and an old answer stayed visible after a cable error. a36027a fixes both: <strong>accept</strong>. With all 10,000 test images enlarged to the canvas size, 95% are read correctly. Very small or thin drawings do worse.</p>
 <h2 id="classifier">21 December: a digit classifier runs on the board</h2>
 <p>Branch research/cpu-mac, commit fcdfda1, same FPGA image as below. A 196 → 32 → 10 integer network classifies MNIST digits with eight threads. Every hidden value, score and answer equals the integer reference.</p>
 <div class="scroll"><table><tr><th>Basys 3, 12.5 MHz</th><th>Images</th><th>Mean cycles</th><th>Correct</th></tr>
@@ -55,7 +58,7 @@
 <div class="scroll"><table><tr><th>Version</th><th>Cycles</th><th>Instructions</th><th>CPU image LUTs</th></tr>
 <tr><td>Software multiply</td><td>14,218</td><td>26,565</td><td>3,545 (no MAC present)</td></tr>
 <tr><td>MAC window</td><td>837</td><td>1,152</td><td>4,921</td></tr></table></div>
-<p>Setup slack +43.08 ns, hold +0.103 ns at 12.5 MHz. Bitstream SHA-256 starts d45bb1aac12a17f7. A second agent reviewed commit 0b78e26: <strong>accept with notes</strong>, no RTL defect. It first showed that a decoder ignoring the high address bits passed every test, and that the MAC benchmark could pass on sums left by the software run. Both now fail as they should, and the board results above were repeated after the fixes. Open note: the MAC path has board evidence but no netlist simulation. See the <a href="../INTEGRATION.md">design note</a>.</p>
+<p>Setup slack +43.08 ns, hold +0.103 ns at 12.5 MHz. Bitstream SHA-256 starts d45bb1aac12a17f7. A second agent reviewed commit 0b78e26: <strong>accept with notes</strong>, no RTL defect. It first showed that a decoder ignoring the high address bits passed every test, and that the MAC benchmark could pass on sums left by the software run. Both now fail as they should, and the board results above were repeated after the fixes. Open note: the MAC path has board evidence but no netlist simulation. See the <a href="https://github.com/Pranav-s79/Nexus/blob/main/docs/INTEGRATION.md">design note</a>.</p>
 <h2 id="allocator-bug">21 December: the packing builds did not work in hardware</h2>
 <p>The CPU passed simulation and returned zero for additions on the Basys 3. Simulating Vivado's synthesized netlist reproduced it: the allocator's per-lane end array, written and read inside one loop, was built as zero, so lanes received no operands. The line dates from the first backend commit (b9c23a9).</p>
 <p><strong>Every synthesis and route of a packing mode before this fix describes a circuit that does not compute additions.</strong> That includes the packed LUT and timing rows below, in the lab guide and in the V1 record. Cycle counts from Verilator and the model are unaffected, as are scalar adder results and all MAC results.</p>
@@ -89,10 +92,10 @@
 <p>Verilator and cocotb passed at ALU widths 1, 4, 8, 16, 32 and 65. Each of six allocator configurations (one to three lanes × two policies) passed 3,125 exhaustive four-request cases with credits and 1,024 seeded cases including invalid tails. The tests exercise the modules independently.</p>
 <p>All four backend tests passed on each routed candidate configuration. The four-entry backend suite never distinguished first-fit from best-fit in a model replay. The standalone tests cover that gap. The interactive example also matched the Python model for all 2,560 combinations of widths, credits and policy.</p>
 <h2>Earlier routing experiments</h2>
-<p>The V1 fit-limit and guarded-adder changes reduced eight-entry setup failure from 26.102 to 16.744 ns and saved 314 LUTs. A separate two-entry experiment routed operands before grants. It gained 0.212 ns of setup margin at a cost of 62 LUTs and still missed setup. Across 14 matched cases, scalar and packed took exactly the same cycles. See the <a href="../project-guide.html">lab guide</a> for the equivalence checks.</p>
+<p>The V1 fit-limit and guarded-adder changes reduced eight-entry setup failure from 26.102 to 16.744 ns and saved 314 LUTs. A separate two-entry experiment routed operands before grants. It gained 0.212 ns of setup margin at a cost of 62 LUTs and still missed setup. Across 14 matched cases, scalar and packed took exactly the same cycles. See the <a href="https://github.com/Pranav-s79/Nexus/blob/main/docs/README.md">documents</a> for the equivalence checks.</p>
 <h2>What remains open?</h2>
 <p>The <a href="cpu.html">CPU build</a> connects the blocks. The <a href="budget.html">budget</a> separates CPU evidence from the MAC results. Wider issue and a matched physical throughput study remain open. The board-tested MAC rates are a separate experiment. ASIC work follows FPGA review.</p>
 <h2>Inspect the evidence</h2>
-<p><a href="../V1_EXPERIMENT.md">V1 measurement record</a> · <a href="../MAC_ABLATION.md">MAC study</a> · <a href="../V1_BACKEND.md">Simulation contract</a></p>
+<p><a href="https://github.com/Pranav-s79/Nexus/blob/main/docs/experiments/V1_EXPERIMENT.md">V1 measurement record</a> · <a href="https://github.com/Pranav-s79/Nexus/blob/main/docs/experiments/MAC_ABLATION.md">MAC study</a> · <a href="https://github.com/Pranav-s79/Nexus/blob/main/docs/experiments/V1_BACKEND.md">Simulation contract</a></p>
 </article></main>
 <footer><a href="../architecture.html">← System map</a><a href="frontend.html">Thread picker →</a></footer></body></html>

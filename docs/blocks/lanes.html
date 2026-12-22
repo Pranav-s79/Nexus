@@ -2,9 +2,9 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arithmetic lanes · NEXUS</title>
-<link rel="stylesheet" href="../blocks/guide.css"></head>
+<link rel="stylesheet" href="guide.css"></head>
 <body><header><a href="../architecture.html">NEXUS</a>
-<a href="../architecture.html#system">Block diagram</a><a href="../blocks/results.html">Evidence</a><a href="../project-guide.html">Lab guide ↗</a></header>
+<a href="../architecture.html#system">Block diagram</a><a href="results.html">Evidence</a><a href="https://github.com/Pranav-s79/Nexus/blob/main/docs/README.md">Documents ↗</a></header>
 <main class="layout">
 <aside aria-label="Block index"><a href="cpu.html">CPU tour</a>
 <a href="control.html">Branches</a>
@@ -55,6 +55,6 @@
 <p>The scalar backend instantiates a 32-bit ALU. Candidate 21f08e8 uses opcode bit zero to invert B. Only ADD and SUB select the sum, so OR and reserved odd opcodes must remain independent of that inversion. Eight-bit synthesis tied at 18 LUTs and three CARRY4s per version.</p>
 <p class="note">Shifts leave the lanes and use a <a href="shifter.html">shared barrel shifter</a>.</p>
 <h2>Inspect the evidence</h2>
-<p><a href="../../rtl/execution/partitionable_lane.sv">Packed RTL</a> · <a href="../../rtl/execution/alu_slice.sv">Scalar RTL</a> · <a href="../v1-walkthrough.html#carry">Carry diagram</a></p>
+<p><a href="../../rtl/execution/partitionable_lane.sv">Packed RTL</a> · <a href="../../rtl/execution/alu_slice.sv">Scalar RTL</a> · <a href="../architecture.html">Carry diagram</a></p>
 </article></main>
 <footer><a href="../architecture.html">← System map</a><a href="shifter.html">Shifter →</a></footer></body></html>

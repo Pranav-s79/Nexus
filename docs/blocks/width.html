@@ -2,9 +2,9 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Width detector · NEXUS</title>
-<link rel="stylesheet" href="../blocks/guide.css"></head>
+<link rel="stylesheet" href="guide.css"></head>
 <body><header><a href="../architecture.html">NEXUS</a>
-<a href="../architecture.html#system">Block diagram</a><a href="../blocks/results.html">Evidence</a><a href="../project-guide.html">Lab guide ↗</a></header>
+<a href="../architecture.html#system">Block diagram</a><a href="results.html">Evidence</a><a href="https://github.com/Pranav-s79/Nexus/blob/main/docs/README.md">Documents ↗</a></header>
 <main class="layout">
 <aside aria-label="Block index"><a href="cpu.html">CPU tour</a>
 <a href="control.html">Branches</a>
@@ -54,6 +54,6 @@
 <p>Scalar mode always allocates a full lane for arithmetic. Fixed mode tries one configured width before falling back to full width. Dynamic mode has more choices, but both comparisons use full width and shifts request the shared shifter through length zero.</p>
 <p class="note">Operand fit alone cannot guarantee the sum fits. Follow the carry into <a href="retire.html">result reconstruction</a>.</p>
 <h2>Inspect the evidence</h2>
-<p><a href="../../rtl/execution/nexus_backend.sv">Backend RTL</a> · <a href="../V1_BACKEND.md">V1 results</a></p>
+<p><a href="../../rtl/execution/nexus_backend.sv">Backend RTL</a> · <a href="https://github.com/Pranav-s79/Nexus/blob/main/docs/experiments/V1_BACKEND.md">V1 results</a></p>
 </article></main>
 <footer><a href="../architecture.html">← System map</a><a href="queues.html">Issue queue →</a></footer></body></html>

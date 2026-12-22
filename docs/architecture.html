@@ -4,7 +4,7 @@
 <title>Architecture · NEXUS</title>
 <link rel="stylesheet" href="blocks/guide.css"></head>
 <body><header><a href="architecture.html">NEXUS</a>
-<a href="architecture.html#system">Block diagram</a><a href="blocks/results.html">Evidence</a><a href="project-guide.html">Lab guide ↗</a></header>
+<a href="architecture.html#system">Block diagram</a><a href="blocks/results.html">Evidence</a><a href="https://github.com/Pranav-s79/Nexus/blob/main/docs/README.md">Documents ↗</a></header>
 <main>
 <small>Architecture study &nbsp; / &nbsp; Basys 3 · Artix-7</small>
 <h1>When does dynamic allocation win?</h1>
@@ -14,7 +14,7 @@
 <div class="scroll"><svg viewBox="0 0 1000 1148" role="group" aria-label="CPU image and separate MAC lab image, with linked hardware blocks">
 <defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z"/></marker></defs>
 <path class="image" d="M16 88H984V492H668V1064H16Z"/><rect class="image" x="684" y="508" width="300" height="624" rx="12"/>
-<text class="sub" x="30" y="114" style="text-anchor:start">CPU IMAGE · research/cpu-mac</text>
+<text class="sub" x="30" y="114" style="text-anchor:start">CPU IMAGE</text>
 <text class="sub" x="30" y="134" style="text-anchor:start">tested on Basys 3</text>
 <g class=""><rect x="350" y="14" width="300" height="52" rx="8"/><text x="500" y="46">Host computer</text></g>
 <a class="" href="blocks/transport.html"><rect x="440" y="100" width="190" height="40" rx="8"/><text x="535" y="126">UART</text></a>
@@ -27,7 +27,7 @@
 <g class="group purple"><rect x="680" y="162" width="292" height="318" rx="12"/><text class="head" x="696" y="189">02  MEMORY &amp; CONTROL</text></g>
 <a class="purple" href="blocks/control.html"><rect x="696" y="204" width="260" height="58" rx="8"/><text x="826" y="230">Thread state</text><text class="detail" x="826" y="250">PC · busy · fault</text></a>
 <a class="purple" href="blocks/lsu.html"><rect x="696" y="292" width="260" height="58" rx="8"/><text x="826" y="318">Load / store</text><text class="detail" x="826" y="338">shared · alternating priority</text></a>
-<a class="green" href="INTEGRATION.md"><rect x="696" y="380" width="124" height="58" rx="8"/><text x="758" y="406">MAC</text><text class="detail" x="758" y="426">4 of 8 × 8 bits</text></a>
+<a class="green" href="https://github.com/Pranav-s79/Nexus/blob/main/docs/INTEGRATION.md"><rect x="696" y="380" width="124" height="58" rx="8"/><text x="758" y="406">MAC</text><text class="detail" x="758" y="426">4 of 8 × 8 bits</text></a>
 <a class="purple" href="blocks/memory.html"><rect x="832" y="380" width="124" height="58" rx="8"/><text x="894" y="406">Data RAM</text><text class="detail" x="894" y="426">16 KiB · 1 port</text></a>
 <g class="group blue"><rect x="28" y="500" width="624" height="548" rx="12"/><text class="head" x="44" y="527">03  DYNAMIC INTEGER BACKEND · V1</text></g>
 <a class="blue" href="blocks/width.html"><rect x="44" y="548" width="256" height="58" rx="8"/><text x="172" y="574">Width detector</text><text class="detail" x="172" y="594">8 / 16 / 24 / 32 bits</text></a>
@@ -100,4 +100,4 @@
 <a href="blocks/budget.html">FPGA budget</a>
 <a href="blocks/frontend.html">Thread picker</a><a href="blocks/decode.html">Decoder</a><a href="blocks/registers.html">Register bank</a><a href="blocks/width.html">Width detector</a><a href="blocks/queues.html">Issue queue</a><a href="blocks/allocator.html">Allocator</a><a href="blocks/lanes.html">Arithmetic lanes</a><a href="blocks/shifter.html">Shifter</a><a href="blocks/retire.html">Result queue</a><a href="blocks/memory.html">Memory</a><a href="blocks/transport.html">UART and buffers</a><a href="blocks/mac.html">MAC scheduler</a><a href="blocks/tiles.html">MAC tiles</a><a href="blocks/accumulators.html">Accumulators</a><a href="blocks/results.html">Review log</a></nav>
 </main>
-<footer><a href="V1_BACKEND.md">Cycle model and workloads</a><a href="v1-walkthrough.html">Detailed V1 diagrams</a><a href="../specs/NEXUS_ARCHITECTURE.md">Research specification</a></footer></body></html>
+<footer><a href="https://github.com/Pranav-s79/Nexus/blob/main/docs/experiments/V1_BACKEND.md">Cycle model and workloads</a><a href="architecture.html">Detailed V1 diagrams</a><a href="https://github.com/Pranav-s79/Nexus/blob/main/docs/SPECIFICATION.md">Research specification</a></footer></body></html>

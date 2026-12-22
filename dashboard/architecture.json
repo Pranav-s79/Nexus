@@ -1,5 +1,5 @@
 {
- "source": "specs/NEXUS_ARCHITECTURE.md rev 0.2; docs/V1_BACKEND.md; docs/MAC.md; docs/TRANSPORT.md",
+ "source": "docs/SPECIFICATION.md rev 0.2; docs/experiments/V1_BACKEND.md; docs/experiments/MAC.md; docs/experiments/TRANSPORT.md",
  "statuses": {
   "verified": "RTL exists and passes its cocotb regression against the Python reference",
   "rtl": "RTL exists; verification incomplete",
@@ -63,7 +63,7 @@
     "rtl/board/uart_frame.sv",
     "rtl/board/mac_lab.sv",
     "rtl/board/basys_mac.sv",
-    "docs/TRANSPORT.md"
+    "docs/experiments/TRANSPORT.md"
    ],
    "blocks": [
     "mac_lab",
@@ -334,7 +334,7 @@
    "files": [
     "rtl/execution/nexus_mac.sv",
     "models/issue.c",
-    "docs/MAC.md"
+    "docs/experiments/MAC.md"
    ],
    "blocks": [
     "nexus_mac",

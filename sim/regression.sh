@@ -56,4 +56,4 @@ run_backend INPUT_PORTS=4 OUTPUT_PORTS=4
 run_backend LANES=3 SLICE_WIDTH=4 THREADS=7 ISSUE_DEPTH=5 RESULT_DEPTH=2 \
     INPUT_PORTS=4 OUTPUT_PORTS=1 TAG_WIDTH=6
 
-make -C bringup/basys3-bringup/sim
+make -C fpga/bringup/sim

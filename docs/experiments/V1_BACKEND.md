@@ -2,7 +2,7 @@
 
 This backend accepts ready, predecoded 32-bit operands for eight in-order contexts. The default fabric has two 32-bit lanes, four 8-bit slices per lane, and one shared barrel shifter. The design runs independently of a processor frontend, register file, LSU, or board interface.
 
-[Open the processor block diagram, V1 backend walkthrough, and performance guide](architecture.html).
+[Open the processor block diagram, V1 backend walkthrough, and performance guide](../architecture.html).
 
 ## Interface and cycle contract
 
@@ -88,7 +88,7 @@ Routing operands from feasible placements before checking credits used 7,794 LUT
 
 ## Cycle-model results
 
-All 84 suite runs retired their 2,048 instructions and agreed on the architectural result digest within each workload. The [V1 manifest](../benchmarks/v1_manifest.json) freezes workload and result digests, with a stability check in the Python regression. The matched 2-in/2-out runs took 1,026 cycles for each workload and mode except the shift-pressure workload, which took 1,241 cycles in every mode. The table shows the separate 8-in/8-out experiment with eight contexts and eight entries in each queue. Entries are cycles through drain.
+All 84 suite runs retired their 2,048 instructions and agreed on the architectural result digest within each workload. The [V1 manifest](../../benchmarks/v1_manifest.json) freezes workload and result digests, with a stability check in the Python regression. The matched 2-in/2-out runs took 1,026 cycles for each workload and mode except the shift-pressure workload, which took 1,241 cycles in every mode. The table shows the separate 8-in/8-out experiment with eight contexts and eight entries in each queue. Entries are cycles through drain.
 
 | Workload | Scalar | Fixed 8 | Fixed 16 | Fixed 24 | First-fit | Best-fit |
 |---|---:|---:|---:|---:|---:|---:|

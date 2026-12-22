@@ -1,6 +1,6 @@
 import { h, clear, api, pane, table, num, fmt, kv, statusTag, timingTag, recordLink, fileLink, selectBox, labeled, button, message, toast, guard } from "../lib.js";
 
-// The FIRST_LAB single-operation example; the spec §4 MAC example is the second preset.
+// A single-operation example; the spec §4 MAC example is the second preset.
 const EXAMPLES = {
   "First lab (one MAC)": { schema_version: 1, name: "first-lab", signedness: "unsigned", mode: "autonomous",
     operations: [{ tag: 1, op: "mac", thread: 0, acc: 0, a: 19, b: 35 }] },
@@ -96,8 +96,7 @@ export async function render(view) {
             labeled("Expected build ID", buildId, "Optional; RESET returns it and the run stops on a mismatch."),
             labeled("Core clock", clock), labeled("Clock basis", basis, "How the clock was established. Required.")),
           h("div", { class: "toolbar" }, button("Run on board", run, { primary: true, disabled: Boolean(status.link_unavailable) }))),
-        pane("Protocol", {}, h("ul", { class: "tight" }, h("li", {}, fileLink(status.protocol, "TRANSPORT.md (frame format and commands)")),
-          h("li", {}, fileLink(status.lab_guide, "FIRST_LAB.md (hands-on procedure)"))),
+        pane("Protocol", {}, h("ul", { class: "tight" }, h("li", {}, fileLink(status.protocol, "TRANSPORT.md (frame format and commands)"))),
           h("p", { class: "small muted" }, "18-byte frames: A5 01 0C cmd seq payload[12] xor. RESET 0, LOAD 1, RUN 2, GET 3, NEXT 4; FF rejects. One frame outstanding.")),
         pane("Bitstream images", {}, table([{ key: "campaign", label: "Build", render: (r) => recordLink(r.id, r.campaign) },
           { key: "timing", label: "Timing", render: timingTag }, num("wns_ns", "WNS", "ns"), num("whs_ns", "WHS", "ns")], status.images,

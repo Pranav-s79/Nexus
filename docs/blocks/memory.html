@@ -2,9 +2,9 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Memory · NEXUS</title>
-<link rel="stylesheet" href="../blocks/guide.css"></head>
+<link rel="stylesheet" href="guide.css"></head>
 <body><header><a href="../architecture.html">NEXUS</a>
-<a href="../architecture.html#system">Block diagram</a><a href="../blocks/results.html">Evidence</a><a href="../project-guide.html">Lab guide ↗</a></header>
+<a href="../architecture.html#system">Block diagram</a><a href="results.html">Evidence</a><a href="https://github.com/Pranav-s79/Nexus/blob/main/docs/README.md">Documents ↗</a></header>
 <main class="layout">
 <aside aria-label="Block index"><a href="cpu.html">CPU tour</a>
 <a href="control.html">Branches</a>
@@ -63,6 +63,6 @@
 <p>Four independent 32-bit reads in one cycle need 128 bits of useful bandwidth. Four single-read banks can supply that if addresses land in different banks. With bank = word index modulo four, words 0, 4, 8 and 12 collide. Replication helps reads but makes writes more expensive. See the <a href="accumulators.html">latest-writer design</a>.</p>
 <p class="note"><a href="https://docs.amd.com/r/en-US/ug901-vivado-synthesis/Choosing-Between-Distributed-RAM-and-Dedicated-Block-RAM">AMD’s inference guide</a> explains why read timing matters. Both CPU memories now infer block RAM. A banked scratchpad remains future work. An ASIC would need SRAM macros with compatible ports and latency. FPGA timing and resource counts cannot predict that layout.</p>
 <h2>Inspect the evidence</h2>
-<p><a href="../../specs/NEXUS_ARCHITECTURE.md">Part budget</a> · <a href="../../rtl/board/mac_lab.sv">Board buffers</a> · <a href="../MAC_ABLATION.md">Accumulator study</a></p>
+<p><a href="https://github.com/Pranav-s79/Nexus/blob/main/docs/SPECIFICATION.md">Part budget</a> · <a href="../../rtl/board/mac_lab.sv">Board buffers</a> · <a href="https://github.com/Pranav-s79/Nexus/blob/main/docs/experiments/MAC_ABLATION.md">Accumulator study</a></p>
 </article></main>
 <footer><a href="../architecture.html">← System map</a><a href="transport.html">UART and buffers →</a></footer></body></html>

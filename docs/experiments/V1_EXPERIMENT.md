@@ -1,10 +1,10 @@
 # V1 queue and logic experiments · 20 December 2026
 > **Correction, 2026-12-21.** Packing-mode synthesis and routes before the allocator
 > fix built lanes with no operands. Treat their LUT and timing figures as invalid.
-> See the [review log](blocks/results.html#allocator-bug). Cycle counts are unaffected.
+> See the [review log](../blocks/results.html#allocator-bug). Cycle counts are unaffected.
 
 
-[Project guide](project-guide.html) · [V1 control](V1_BACKEND.md)
+[Documents](../README.md) · [V1 control](V1_BACKEND.md)
 
 Source 55c7e699d4cded7beca07f8c975cb76d90f6717d. No change to the default
 architecture, MAC sources or verified release. The independent experiments
@@ -19,7 +19,7 @@ below should not be added together.
 | research/backend-queues d845989 | An unissued entry only moves toward the head and by at most the number of result slots. Only visible results release busy bits. | Whole backend estimated logic cells 8,024 → 8,200. Reject for area. |
 | research/v1-combined 3c8a1c5 | All three changes together | Whole backend 8,326 estimated logic cells. Reject for area. |
 
-The initial screen preceded the [ALU and allocator routes](blocks/results.html).
+The initial screen preceded the [ALU and allocator routes](../blocks/results.html).
 ALU lint, cocotb and combinational equivalence
 passed for widths 1, 4, 8, 16, 32 and 65. The isolated Yosys 0.9 synth_xilinx
 comparison required equivalent syntax conversion on both inputs after parser
@@ -40,12 +40,23 @@ Fewer possible RTL connections did not translate into fewer mapped cells.
 ## Queue capacity on unmodified RTL
 
 Best-fit, eight threads, two inputs and two outputs, one shifter.
-Use the [manifest](../benchmarks/v1_manifest.json) seed 0x4E45585553 and
+Use the [manifest](../../benchmarks/v1_manifest.json) seed 0x4E45585553 and
 2,048 operations per workload. For each of its seven names run
 `python -m benchmarks.backend --workload NAME --issue-depth D --result-depth D --stall-every S`
 for D in {8,4,2} and S in {0,3}. The experiment called workload(), workload_sha256()
 and run() directly, checking both hashes and retired count. All 42 passed.
-See [cycle and stall table](project-guide.html#measure). Depth two passed
+Each cell shows drained cycles / ingress stall cycles. "Periodic" deasserts ready every third
+cycle. Six workloads (narrow8, narrow16, full32, mixed, fragmentation, dependent) gave the
+same pair.
+
+| Traffic | Depth 8 | Depth 4 | Depth 2 |
+|---|---:|---:|---:|
+| Six, ready | 1026 / 0 | 1026 / 0 | 1026 / 0 |
+| Shift, ready | 1241 / 0 | 1256 / 456 | 1357 / 662 |
+| Six, periodic | 1538 / 0 | 1538 / 0 | 1538 / 511 |
+| Shift, periodic | 1543 / 0 | 1555 / 382 | 1697 / 1025 |
+
+Depth two passed
 Verilator lint and 4/4 cocotb tests with the commands in the guide.
 
 Vivado 2026.1 in a fresh directory under fpga/build, four threads, xc7a35tcpg236-1,
@@ -120,7 +131,7 @@ experiment. No achieved throughput follows from failing routes.
 
 COM6, 115200 8N1. The first python -m fpga.test_board timed out at RESET
 with 0/18 bytes. Checked Nexus.runs/impl_1/basys_mac.bit against the
-[B5 manifest](../results/evidence/b5-20261219/manifest.json) and reloaded
+[B5 manifest](../../results/evidence/b5-20261219/manifest.json) and reloaded
 that exact image through JTAG into volatile configuration. DONE=1. No
 flash write. The original timeout cause remains unknown. The same test
 then passed (build 1, 19 × 35 = 665, four parallel products, NEXT and RESET).
@@ -183,7 +194,7 @@ Local SHA-256 under fpga/build/v1-q2-place-f43fa1e
 
 ## Independent ALU and allocator review · 21 December 2026
 
-[Matched route table and decisions](blocks/results.html) · [Interactive allocator](blocks/allocator.html)
+[Matched route table and decisions](../blocks/results.html) · [Interactive allocator](../blocks/allocator.html)
 
 Vivado 2026.1, xc7a35tcpg236-1, four threads, standalone nexus_backend,
 default counters, 10 ns clock and zero input/output delays. Use a fresh

@@ -1,7 +1,7 @@
 """INT8 dot products on the NEXUS CPU: shift-and-add software, then the MAC window.
 
-Both versions use the same operands and must return the same sums. The MAC
-version needs the CPU image from research/cpu-mac. See docs/INTEGRATION.md.
+Both versions use the same operands and must return the same sums.
+See docs/INTEGRATION.md.
 
     python -m benchmarks.cpu_dot COM6
 """

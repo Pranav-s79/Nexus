@@ -2,9 +2,9 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CPU tour · NEXUS</title>
-<link rel="stylesheet" href="../blocks/guide.css"></head>
+<link rel="stylesheet" href="guide.css"></head>
 <body><header><a href="../architecture.html">NEXUS</a>
-<a href="../architecture.html#system">Block diagram</a><a href="../blocks/results.html">Evidence</a><a href="../project-guide.html">Lab guide ↗</a></header>
+<a href="../architecture.html#system">Block diagram</a><a href="results.html">Evidence</a><a href="https://github.com/Pranav-s79/Nexus/blob/main/docs/README.md">Documents ↗</a></header>
 <main class="layout">
 <aside aria-label="Block index"><a aria-current="page" href="cpu.html">CPU tour</a>
 <a href="control.html">Branches</a>
@@ -56,9 +56,9 @@
 <p>One picker handles threads 0–3, the other 4–7. Each can fetch one instruction per clock. Each thread waits for its previous instruction to finish. A second thread can use that time. There are eight sets of registers and program counters, but only two fetch paths.</p>
 <p>Two arithmetic lanes can theoretically hold eight single-byte operations. Two fetch paths can supply at most two new instructions each tick. The first CPU uses two-entry queues to keep timing manageable. Packing gains need a wider supply of ready operations to show up over long runs.</p>
 <h2>Which instructions are supported?</h2>
-<p>This RV32I subset covers register and immediate arithmetic, upper constants (LUI and AUIPC), <a href="control.html">branches and jumps</a>, and <a href="lsu.html">loads and stores</a>. EBREAK stops its thread. Unsupported words, bad addresses and misaligned accesses set a fault for that thread. There is no operating system or general trap handler. Loads and stores to addresses 0x4000 to 0x401F reach the CPU’s <a href="../INTEGRATION.md">multiply-accumulate unit</a>. The <a href="mac.html">MAC experiment</a> compares designs in a separate image.</p>
+<p>This RV32I subset covers register and immediate arithmetic, upper constants (LUI and AUIPC), <a href="control.html">branches and jumps</a>, and <a href="lsu.html">loads and stores</a>. EBREAK stops its thread. Unsupported words, bad addresses and misaligned accesses set a fault for that thread. There is no operating system or general trap handler. Loads and stores to addresses 0x4000 to 0x401F reach the CPU’s <a href="https://github.com/Pranav-s79/Nexus/blob/main/docs/INTEGRATION.md">multiply-accumulate unit</a>. The <a href="mac.html">MAC experiment</a> compares designs in a separate image.</p>
 <p class="note">See <a href="budget.html">FPGA fit and timing</a> for the difference between simulation, a generated image and a physical test.</p>
 <h2>Inspect the evidence</h2>
-<p><a href="https://github.com/Pranav-s79/Nexus/tree/research/fpga-cpu/rtl/cpu">CPU RTL</a> · <a href="https://github.com/Pranav-s79/Nexus/blob/research/fpga-cpu/fpga/cpu_smoke.py">Eight-thread host test</a> · <a href="https://docs.riscv.org/reference/isa/v20240411/unpriv/rv32.html">RV32I reference</a></p>
+<p><a href="https://github.com/Pranav-s79/Nexus/tree/main/rtl/cpu">CPU RTL</a> · <a href="https://github.com/Pranav-s79/Nexus/blob/main/fpga/cpu_smoke.py">Eight-thread host test</a> · <a href="https://docs.riscv.org/reference/isa/v20240411/unpriv/rv32.html">RV32I reference</a></p>
 </article></main>
 <footer><a href="../architecture.html">← System map</a><a href="results.html">Review log →</a></footer></body></html>

@@ -2,7 +2,7 @@
 
 ## Start with the measurement boundary
 
-The [baseline manifest](../results/evidence/b5-20261219/manifest.json) identifies
+The [baseline manifest](../../results/evidence/b5-20261219/manifest.json) identifies
 the exact bitstream by SHA-256, the checked-in project at tag
 `basys-b5-verified-20261219`, tool build and local report hashes. The GUI
 build did not embed a unique revision. The tag captures the sources present
@@ -12,7 +12,7 @@ See [UART recovery](UART_DEBUG.md) for what was observed after reconnecting.
 The programmed project used 7,987 placed LUTs, 2,671 registers, zero DSPs
 and zero BRAM tiles. Overall routed setup/hold slacks were +8.161/+0.101 ns.
 The 100 MHz input drives a divide-by-eight counter. The MAC runs at a
-configured 12.5 MHz. The earlier standalone board flow in [First lab](FIRST_LAB.md)
+configured 12.5 MHz. The earlier standalone board flow in [First lab](../DEVELOPMENT.md)
 has different utilization and slack. Keep those reports separate.
 
 ```text
@@ -43,11 +43,11 @@ the C response and RTL, including per-batch cycles, order and flags.
 
 | Basys 3 capture | Work | Core cycles | Work/cycle | What to check |
 |---|---:|---:|---:|---|
-| [Independent INT4](../results/evidence/b5-20261219/narrow.json) | 32 | 10 | 3.200 | Four issue edges and one drain per batch |
-| [Dependent INT4](../results/evidence/b5-20261219/chain.json) | 32 | 34 | 0.941 | Same operands, one context |
-| [INT8](../results/evidence/b5-20261219/wide.json) | 32 | 34 | 0.941 | Four tiles per product |
-| [Mixed](../results/evidence/b5-20261219/mixed.json) | 32 | 29 | 1.103 | 20 wide and 12 narrow |
-| [Signed bounds](../results/evidence/b5-20261219/signed.json) | 6 requests | 6 | n/a | Error returns zero and preserves previous state |
+| [Independent INT4](../../results/evidence/b5-20261219/narrow.json) | 32 | 10 | 3.200 | Four issue edges and one drain per batch |
+| [Dependent INT4](../../results/evidence/b5-20261219/chain.json) | 32 | 34 | 0.941 | Same operands, one context |
+| [INT8](../../results/evidence/b5-20261219/wide.json) | 32 | 34 | 0.941 | Four tiles per product |
+| [Mixed](../../results/evidence/b5-20261219/mixed.json) | 32 | 29 | 1.103 | 20 wide and 12 narrow |
+| [Signed bounds](../../results/evidence/b5-20261219/signed.json) | 6 requests | 6 | n/a | Error returns zero and preserves previous state |
 
 The first four use the first 32 operations of benchmarks.mac.trace at
 100%, 100%, 0% and 50% narrow respectively, with burst false and dependency
@@ -74,8 +74,8 @@ ikj   0123 0123 0123 0123    advance all four outputs together
 
 | Physical workload | ijk cycles | ikj cycles | Reduction | Core throughput ratio |
 |---|---:|---:|---:|---:|
-| Signed INT4 | [56](../results/evidence/b5-20261219/matmul4-int4-ijk.json) | [20](../results/evidence/b5-20261219/matmul4-int4-ikj.json) | 36 (64.3%) | 2.80x |
-| Signed mixed | [68](../results/evidence/b5-20261219/matmul4-mixed-ijk.json) | [32](../results/evidence/b5-20261219/matmul4-mixed-ikj.json) | 36 (52.9%) | 2.125x |
+| Signed INT4 | [56](../../results/evidence/b5-20261219/matmul4-int4-ijk.json) | [20](../../results/evidence/b5-20261219/matmul4-int4-ikj.json) | 36 (64.3%) | 2.80x |
+| Signed mixed | [68](../../results/evidence/b5-20261219/matmul4-mixed-ijk.json) | [32](../../results/evidence/b5-20261219/matmul4-mixed-ikj.json) | 36 (52.9%) | 2.125x |
 
 Predict the counts by hand. With narrow operands the three transitions
 between columns in ijk allow two adjacent operations to issue together.
@@ -218,7 +218,7 @@ python3 -m venv /tmp/nexus-r02-tools
 /tmp/nexus-r02-tools/bin/yowasp-yosys -Q -p 'read_slang -j 1 --top b5_route_proof rtl/execution/mac_tiles.sv rtl/execution/nexus_mac.sv tests/execution/b5_route_proof.sv; prep -top b5_route_proof; sat -seq 1 -verify -prove mismatch 0'
 ```
 
-The [proof](../tests/execution/b5_route_proof.sv) leaves output occupancy,
+The [proof](../../tests/execution/b5_route_proof.sv) leaves output occupancy,
 inputs and unused ports unconstrained. It checks accepted prefix, enable
 bits, unique tile assignments and operands for accepted MACs, conditional
 on the decoder's bad and wide bits. B5, R01 and R02 passed. Inverting the
@@ -311,11 +311,11 @@ two columns are for the worst register-to-register setup path only.
 
 | Run and routed record | Mode | LUTs | WNS | WHS | Internal data | Internal routing |
 |---|---:|---:|---:|---:|---:|---:|
-| [r01-b3](../results/records/vivado-route-8fa78d38d2c76081.json) | 3 | 3991 | -5.119 | -0.502 | 14.992 | 10.215 |
-| [r01-b3b](../results/records/vivado-route-26650ed30f31423b.json) | 6 | 4588 | -6.149 | -0.502 | 16.097 | 11.213 |
-| [r01-b5](../results/records/vivado-route-04161e7b4165b1ca.json) | 5 | 4432 | -12.092 | -0.441 | 22.087 | 14.665 |
-| [r01-direct](../results/records/vivado-route-43e9c03bf4bfcba5.json) | 5 | 4601 | -13.056 | -0.330 | 22.722 | 15.284 |
-| [r02-early](../results/records/vivado-route-fb6e710c9b016ab7.json) | 5 | 5237 | -9.070 | -0.441 | 15.077 | 13.629 |
+| [r01-b3](../../results/records/vivado-route-8fa78d38d2c76081.json) | 3 | 3991 | -5.119 | -0.502 | 14.992 | 10.215 |
+| [r01-b3b](../../results/records/vivado-route-26650ed30f31423b.json) | 6 | 4588 | -6.149 | -0.502 | 16.097 | 11.213 |
+| [r01-b5](../../results/records/vivado-route-04161e7b4165b1ca.json) | 5 | 4432 | -12.092 | -0.441 | 22.087 | 14.665 |
+| [r01-direct](../../results/records/vivado-route-43e9c03bf4bfcba5.json) | 5 | 4601 | -13.056 | -0.330 | 22.722 | 15.284 |
+| [r02-early](../../results/records/vivado-route-fb6e710c9b016ab7.json) | 5 | 5237 | -9.070 | -0.441 | 15.077 | 13.629 |
 
 **R01 rejected for adoption.** Versus B5, LUTs rose by 169 (+3.81%).
 Setup slack worsened by 0.964 ns. The worst path now starts at input

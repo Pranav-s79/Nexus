@@ -2,9 +2,9 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Register bank · NEXUS</title>
-<link rel="stylesheet" href="../blocks/guide.css"></head>
+<link rel="stylesheet" href="guide.css"></head>
 <body><header><a href="../architecture.html">NEXUS</a>
-<a href="../architecture.html#system">Block diagram</a><a href="../blocks/results.html">Evidence</a><a href="../project-guide.html">Lab guide ↗</a></header>
+<a href="../architecture.html#system">Block diagram</a><a href="results.html">Evidence</a><a href="https://github.com/Pranav-s79/Nexus/blob/main/docs/README.md">Documents ↗</a></header>
 <main class="layout">
 <aside aria-label="Block index"><a href="cpu.html">CPU tour</a>
 <a href="control.html">Branches</a>
@@ -54,6 +54,6 @@
 <p>Two immediate reads suit distributed RAM. The standalone bank mapped to 113 LUTs including 48 memory LUTs. Synchronous block RAM would change when operands arrive and could require replication. Eight logical banks would store 1 KiB before replication.</p>
 <p class="note">The four-thread harness stalls a dependent read on the retirement edge. Forwarding could remove that wait at the cost of another selection path. All address pairs were tested.</p>
 <h2>Inspect the evidence</h2>
-<p><a href="../FRONTEND.md">Frontend tests and RTL</a></p>
+<p><a href="https://github.com/Pranav-s79/Nexus/blob/main/docs/experiments/FRONTEND.md">Frontend tests and RTL</a></p>
 </article></main>
 <footer><a href="../architecture.html">← System map</a><a href="width.html">Width detector →</a></footer></body></html>

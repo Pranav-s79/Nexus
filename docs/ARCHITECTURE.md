@@ -1,10 +1,10 @@
 # NEXUS V1 — Architecture and engineering context
 
-The [revision 0.2 research specification](../specs/NEXUS_ARCHITECTURE.md)
-adds the [standalone MAC experiment](MAC.md). Start with the
-[hands-on lab](FIRST_LAB.md). The backend described below remains the V1 control.
+The [revision 0.2 research specification](SPECIFICATION.md)
+adds the [standalone MAC experiment](experiments/MAC.md). The
+[development guide](DEVELOPMENT.md) has the build and test commands. The backend described below remains the V1 control.
 
-**Status:** The V1 execution backend, cycle model, and experiment flow are implemented. The [V1 backend record](V1_BACKEND.md) defines the predecoded interface, measurement contract, and validation status. This document consolidates the broader design decisions. Existing approved architecture records in the repository take precedence over conflicting or missing details here.
+**Status:** The V1 execution backend, cycle model, and experiment flow are implemented. The processor described below as eventual integration is built and runs on the board: see [CPU](CPU.md) and [the CPU-to-MAC design note](INTEGRATION.md). The [V1 backend record](experiments/V1_BACKEND.md) defines the predecoded interface, measurement contract, and validation status. This document consolidates the broader design decisions. Existing approved architecture records in the repository take precedence over conflicting or missing details here.
 
 ## Purpose
 
@@ -29,8 +29,6 @@ Implement and evaluate the execution backend independently before integrating a 
 | FPGA target | Digilent Basys 3, Artix-7 |
 
 ### Execution backend
-
-[Study the project guide, optimization evidence and interview questions](project-guide.html).
 
 [Open the processor block diagram, V1 backend walkthrough, and performance guide](architecture.html).
 

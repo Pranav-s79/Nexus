@@ -2,9 +2,9 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Result queue · NEXUS</title>
-<link rel="stylesheet" href="../blocks/guide.css"></head>
+<link rel="stylesheet" href="guide.css"></head>
 <body><header><a href="../architecture.html">NEXUS</a>
-<a href="../architecture.html#system">Block diagram</a><a href="../blocks/results.html">Evidence</a><a href="../project-guide.html">Lab guide ↗</a></header>
+<a href="../architecture.html#system">Block diagram</a><a href="results.html">Evidence</a><a href="https://github.com/Pranav-s79/Nexus/blob/main/docs/README.md">Documents ↗</a></header>
 <main class="layout">
 <aside aria-label="Block index"><a href="cpu.html">CPU tour</a>
 <a href="control.html">Branches</a>
@@ -48,6 +48,6 @@
 <p>Each grant needs a free entry, including slots retiring on this edge. A result retains its thread, tag and error flag. One shared ready signal consumes the visible valid prefix. Stalling the consumer eventually removes all issue credits.</p>
 <p class="note">With no stalls, admission at edge N can lead to execution at N+1 and retirement at N+2. Count through the final retirement when comparing throughput.</p>
 <h2>Inspect the evidence</h2>
-<p><a href="../../rtl/execution/nexus_backend.sv">Backend RTL</a> · <a href="../V1_BACKEND.md">V1 results</a></p>
+<p><a href="../../rtl/execution/nexus_backend.sv">Backend RTL</a> · <a href="https://github.com/Pranav-s79/Nexus/blob/main/docs/experiments/V1_BACKEND.md">V1 results</a></p>
 </article></main>
 <footer><a href="../architecture.html">← System map</a><a href="memory.html">Memory →</a></footer></body></html>

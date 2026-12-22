@@ -2,9 +2,9 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FPGA budget · NEXUS</title>
-<link rel="stylesheet" href="../blocks/guide.css"></head>
+<link rel="stylesheet" href="guide.css"></head>
 <body><header><a href="../architecture.html">NEXUS</a>
-<a href="../architecture.html#system">Block diagram</a><a href="../blocks/results.html">Evidence</a><a href="../project-guide.html">Lab guide ↗</a></header>
+<a href="../architecture.html#system">Block diagram</a><a href="results.html">Evidence</a><a href="https://github.com/Pranav-s79/Nexus/blob/main/docs/README.md">Documents ↗</a></header>
 <main class="layout">
 <aside aria-label="Block index"><a href="cpu.html">CPU tour</a>
 <a href="control.html">Branches</a>
@@ -94,6 +94,6 @@
 <h2>How much work gets done?</h2>
 <p>Divide completed instructions by core ticks to get IPC. Multiply IPC by the actual core clock to estimate instructions per second for that workload. Divide again by LUT count for throughput per LUT. A multiply-accumulate is a different unit of work. The scheduled Direct8 benchmark achieved 200 million MACs per second on resident data, about 36,004 MACs per second per LUT. UART traffic can dominate the full application.</p>
 <p>Area on a fixed FPGA means the resources occupied. The device stays the same physical size. Free LUTs alone cannot predict how much more logic will route.</p>
-<h2>Inspect the evidence</h2><p><a href="../../results/evidence/b5-20261219/manifest.json">B5 manifest</a> · <a href="../MAC_ABLATION.md">Direct8 report</a> · <a href="results.html">Review decisions</a></p>
+<h2>Inspect the evidence</h2><p><a href="../../results/evidence/b5-20261219/manifest.json">B5 manifest</a> · <a href="https://github.com/Pranav-s79/Nexus/blob/main/docs/experiments/MAC_ABLATION.md">Direct8 report</a> · <a href="results.html">Review decisions</a></p>
 </article></main>
 <footer><a href="../architecture.html">← System map</a><a href="results.html">Review log →</a></footer></body></html>

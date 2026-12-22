@@ -2,9 +2,9 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MAC tiles · NEXUS</title>
-<link rel="stylesheet" href="../blocks/guide.css"></head>
+<link rel="stylesheet" href="guide.css"></head>
 <body><header><a href="../architecture.html">NEXUS</a>
-<a href="../architecture.html#system">Block diagram</a><a href="../blocks/results.html">Evidence</a><a href="../project-guide.html">Lab guide ↗</a></header>
+<a href="../architecture.html#system">Block diagram</a><a href="results.html">Evidence</a><a href="https://github.com/Pranav-s79/Nexus/blob/main/docs/README.md">Documents ↗</a></header>
 <main class="layout">
 <aside aria-label="Block index"><a href="cpu.html">CPU tour</a>
 <a href="control.html">Branches</a>
@@ -50,6 +50,6 @@
 <p>For a signed byte, only its upper nibble carries the sign. For example, 0xFF is (−1 × 16) + 15. Treating the lower 15 as −1 would give −17. The RTL corrects unsigned partial products before reconstruction.</p>
 <p class="note">The B5 reconstruction cut used 446 LUTs. Four direct byte multipliers used 348 in the same synthesis study. Reusing small multipliers adds selection and addition logic. See the <a href="mac.html">whole-board comparison</a> before choosing.</p>
 <h2>Inspect the evidence</h2>
-<p><a href="../../rtl/execution/mac_tiles.sv">Tile RTL</a> · <a href="../MAC_ABLATION.md">Synthesis study</a></p>
+<p><a href="../../rtl/execution/mac_tiles.sv">Tile RTL</a> · <a href="https://github.com/Pranav-s79/Nexus/blob/main/docs/experiments/MAC_ABLATION.md">Synthesis study</a></p>
 </article></main>
 <footer><a href="../architecture.html">← System map</a><a href="accumulators.html">Accumulators →</a></footer></body></html>
