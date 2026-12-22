@@ -98,9 +98,9 @@ accept). No open finding needs a code change.
 - The CPU-to-MAC netlist has not been simulated on its own. It has board evidence only.
 - No clock above 12.5 MHz was routed for the CPU image.
 - Power was not measured. The RISC-V compliance tests were not run.
-- The full `sim/regression.sh` was not run end to end on `research/cpu-mac`. The CPU, board
-  lab, MAC, tile and memory targets were run separately. The `alu`, `lane` and `backend`
-  targets last ran before the branch split; their RTL has not changed since `63729eb`.
+- `sim/regression.sh` was not run end to end on `research/cpu-mac`. Every target in it was run
+  on its own at the default size and passes. The extra ALU, lane, memory and backend sizes
+  that the script also covers were not all repeated.
 
 ## Possible next steps
 
