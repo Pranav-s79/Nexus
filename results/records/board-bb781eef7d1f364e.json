@@ -1,0 +1,69 @@
+{
+  "architecture": "Direct8-P2-LUT",
+  "artifacts": [
+    {
+      "path": "results/evidence/d2/67036d19/chain.json",
+      "role": "UART transcript",
+      "sha256": "542f0cf04eb8ca2c010c4f281dcc8f3d0f92d06c9f65eddeb0f2193c11825f75"
+    },
+    {
+      "path": "fpga/build/d2-pipe/mac.bit",
+      "role": "programmed bitstream",
+      "sha256": "fca16265da8d9c013b94d5e88ad16e912ea8e2c40f9ba2af4b0f560732057bf4"
+    }
+  ],
+  "batches": [
+    {
+      "completions": 16,
+      "cycles": 18,
+      "entries": 16,
+      "first": 0
+    },
+    {
+      "completions": 16,
+      "cycles": 18,
+      "entries": 16,
+      "first": 16
+    }
+  ],
+  "block": "basys_mac",
+  "bram": 0.0,
+  "build_id": "0x67036d19",
+  "campaign": "MAC exploration D2",
+  "clock_basis": "100 MHz MMCM x9 /12",
+  "clock_mhz": 75.0,
+  "clock_policy": "75 MHz configured board clock",
+  "commit": "67036d14fa9b315c544ead24c3ad33de0cc489f8",
+  "comparison_group": "board-mac|36bd67ef7c94",
+  "config": {
+    "contexts": 32,
+    "depth": 2,
+    "mac_mode": 9,
+    "storage": "LVT",
+    "variant": "P2-LUT"
+  },
+  "cycles": 36,
+  "demo": false,
+  "dsp": 0.0,
+  "evidence": "measured",
+  "ff": 1988.0,
+  "id": "board-bb781eef7d1f364e",
+  "kind": "board",
+  "linked_implementation": "vivado-route-64890fec82d0f32a",
+  "lut": 4991.0,
+  "measured_at": "2026-12-19T23:33:32+00:00",
+  "mismatches": 0,
+  "notes": "Cycles are counted on chip from first presentation to final completion; serial time excluded.",
+  "schema_version": 1,
+  "scope": "board (MAC lab)",
+  "source": "board",
+  "status": "pass",
+  "target_mhz": null,
+  "tests": 32,
+  "timing": "pass",
+  "unit": "MAC",
+  "work": 32,
+  "workload": "b5-lab-chain",
+  "workload_id": "36bd67ef7c94",
+  "workload_sha256": "36bd67ef7c94165d054a6ee6bba0e565e88c76d174230bf43b0bc878e249599b"
+}

@@ -4,6 +4,7 @@ from dataclasses import asdict, dataclass
 from itertools import product
 import json
 from pathlib import Path
+from random import Random
 from typing import Iterable, NamedTuple
 
 
@@ -99,6 +100,18 @@ def run(ops: list[Op], d: Design) -> tuple[int, int]:
             cycles += 1
         cycles += d.depth
     return cycles, bound
+
+
+def bank_stress() -> dict[str, dict[int, int]]:
+    """Distinguish suite locality from modulo mapping on less regular inputs."""
+    rng = Random(0xD2)
+    patterns = {
+        "uniform": [Op(rng.randrange(32), True) for _ in range(4096)],
+        "stride4": [Op(4*(i % 8), True) for i in range(4096)],
+        "contiguous": [Op(i % 32, True) for i in range(4096)],
+    }
+    return {name: {banks: run(ops, Design(banks=banks))[0] for banks in (0, 2, 4, 8)}
+            for name, ops in patterns.items()}
 
 
 def sweep() -> Iterable[Design]:
