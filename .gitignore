@@ -26,3 +26,6 @@ dashboard/config.local.json
 [Ii]nterview*
 [Pp]ortfolio*
 /local-backups/
+# Personal study guide. The committed copy is refs/private/guide-12-21, which a normal push skips.
+/docs/guide.html
+/docs/img/vivado/

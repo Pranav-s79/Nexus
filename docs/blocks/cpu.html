@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CPU tour · NEXUS</title>
+<link rel="stylesheet" href="../blocks/guide.css"></head>
+<body><header><a href="../architecture.html">NEXUS</a>
+<a href="../architecture.html#system">Block diagram</a><a href="../blocks/results.html">Evidence</a><a href="../project-guide.html">Lab guide ↗</a></header>
+<main class="layout">
+<aside aria-label="Block index"><a aria-current="page" href="cpu.html">CPU tour</a>
+<a href="control.html">Branches</a>
+<a href="lsu.html">Load and store</a>
+<a href="budget.html">FPGA budget</a>
+<a href="frontend.html">01 &nbsp;Thread picker</a>
+<a href="decode.html">02 &nbsp;Decoder</a>
+<a href="registers.html">03 &nbsp;Register bank</a>
+<a href="width.html">04 &nbsp;Width detector</a>
+<a href="queues.html">05 &nbsp;Issue queue</a>
+<a href="allocator.html">06 &nbsp;Allocator</a>
+<a href="lanes.html">07 &nbsp;Arithmetic lanes</a>
+<a href="shifter.html">08 &nbsp;Shifter</a>
+<a href="retire.html">09 &nbsp;Result queue</a>
+<a href="memory.html">10 &nbsp;Memory</a>
+<a href="transport.html">11 &nbsp;UART and buffers</a>
+<a href="mac.html">12 &nbsp;MAC scheduler</a>
+<a href="tiles.html">13 &nbsp;MAC tiles</a>
+<a href="accumulators.html">14 &nbsp;Accumulators</a>
+<a href="results.html">15 &nbsp;Review log</a>
+</aside>
+<article><small>Start here · first processor build</small>
+<h1>Is the CPU the ALU?</h1>
+<p class="lead">The CPU runs the program. The ALU is its calculator. It knows how to add two numbers, but it needs other parts of the CPU to find the numbers, tell it to add and save the answer.</p>
+<figure>
+<svg viewBox="0 0 550 495" role="group" aria-label="CPU instruction cycle with separate memory and arithmetic paths">
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#345f8c"/></marker></defs>
+<g fill="none" stroke="#345f8c" stroke-width="2" marker-end="url(#tip)">
+<path d="M248 77V110"/><path d="M248 174V203"/><path d="M248 267V284H130V310"/><path d="M248 267V284H375V310"/>
+<path d="M130 374V394H248V415"/><path d="M375 374V394H248V415"/><path d="M440 446H513V44H440"/></g>
+<a href="frontend.html"><rect x="56" y="12" width="384" height="65" rx="8"/><text x="248" y="39">1 · Pick a ready thread</text><text class="detail" x="248" y="60">Its program counter points to the next step</text></a>
+<a href="decode.html"><rect x="56" y="110" width="384" height="64" rx="8"/><text x="248" y="137">2 · Fetch and decode</text><text class="detail" x="248" y="157">Read the instruction and identify the job</text></a>
+<a href="registers.html"><rect x="56" y="203" width="384" height="64" rx="8"/><text x="248" y="230">3 · Read the registers</text><text class="detail" x="248" y="250">Only this thread’s numbers</text></a>
+<a class="trial" href="lanes.html"><rect x="14" y="310" width="232" height="64" rx="8"/><text x="130" y="337">4a · ALU</text><text class="detail" x="130" y="357">Calculate or compare</text></a>
+<a class="lab" href="lsu.html"><rect x="259" y="310" width="232" height="64" rx="8"/><text x="375" y="337">4b · Memory</text><text class="detail" x="375" y="357">Load or store data</text></a>
+<a href="retire.html"><rect x="56" y="415" width="384" height="64" rx="8"/><text x="248" y="442">5 · Finish the instruction</text><text class="detail" x="248" y="463">Save the result and release this thread</text></a>
+</svg><figcaption>Click a box to inspect it. This picture follows one instruction logically. Several threads can be at different steps at the same time. A store changes memory instead of writing a register.</figcaption></figure>
+<h2>Follow one actual test program</h2>
+<p>Thread 0 starts with 1 in memory. The host supplies these six instructions. The “x” numbers name registers, like numbered boxes. The program counter, or PC, counts bytes. Here it advances by four because each instruction occupies four bytes.</p>
+<div class="scroll"><table><tr><th>PC</th><th>Instruction</th><th>What changes</th></tr>
+<tr><td>0</td><td>ADDI x1, x0, 0</td><td>Set x1 to address 0</td></tr>
+<tr><td>4</td><td>LW x2, 0(x1)</td><td>Read 1 into x2</td></tr>
+<tr><td>8</td><td>ADDI x3, x2, 5</td><td>1 + 5 gives 6</td></tr>
+<tr><td>12</td><td>ADD x4, x3, x3</td><td>6 + 6 gives 12</td></tr>
+<tr><td>16</td><td>SW x4, 0(x1)</td><td>Write 12 to data memory</td></tr>
+<tr><td>20</td><td>EBREAK</td><td>Stop thread 0</td></tr></table></div>
+<p>Eight threads run copies of this program. Each starts at a different instruction address and uses a different data word. The expected answers are 12, 14, 16, 18, 20, 22, 24 and 26. Only five instructions per thread count as completed work. EBREAK is the stop signal.</p>
+<h2>Eight threads, two doors</h2>
+<p>One picker handles threads 0–3, the other 4–7. Each can fetch one instruction per clock. Each thread waits for its previous instruction to finish. A second thread can use that time. There are eight sets of registers and program counters, but only two fetch paths.</p>
+<p>Two arithmetic lanes can theoretically hold eight single-byte operations. Two fetch paths can supply at most two new instructions each tick. The first CPU uses two-entry queues to keep timing manageable. Packing gains need a wider supply of ready operations to show up over long runs.</p>
+<h2>Which instructions are supported?</h2>
+<p>This RV32I subset covers register and immediate arithmetic, upper constants (LUI and AUIPC), <a href="control.html">branches and jumps</a>, and <a href="lsu.html">loads and stores</a>. EBREAK stops its thread. Unsupported words, bad addresses and misaligned accesses set a fault for that thread. There is no operating system or general trap handler. Loads and stores to addresses 0x4000 to 0x401F reach the CPU’s <a href="../INTEGRATION.md">multiply-accumulate unit</a>. The <a href="mac.html">MAC experiment</a> compares designs in a separate image.</p>
+<p class="note">See <a href="budget.html">FPGA fit and timing</a> for the difference between simulation, a generated image and a physical test.</p>
+<h2>Inspect the evidence</h2>
+<p><a href="https://github.com/Pranav-s79/Nexus/tree/research/fpga-cpu/rtl/cpu">CPU RTL</a> · <a href="https://github.com/Pranav-s79/Nexus/blob/research/fpga-cpu/fpga/cpu_smoke.py">Eight-thread host test</a> · <a href="https://docs.riscv.org/reference/isa/v20240411/unpriv/rv32.html">RV32I reference</a></p>
+</article></main>
+<footer><a href="../architecture.html">← System map</a><a href="results.html">Review log →</a></footer></body></html>

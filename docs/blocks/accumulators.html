@@ -6,7 +6,11 @@
 <body><header><a href="../architecture.html">NEXUS</a>
 <a href="../architecture.html#system">Block diagram</a><a href="../blocks/results.html">Evidence</a><a href="../project-guide.html">Lab guide ↗</a></header>
 <main class="layout">
-<aside aria-label="Block index"><a href="frontend.html">01 &nbsp;Thread picker</a>
+<aside aria-label="Block index"><a href="cpu.html">CPU tour</a>
+<a href="control.html">Branches</a>
+<a href="lsu.html">Load and store</a>
+<a href="budget.html">FPGA budget</a>
+<a href="frontend.html">01 &nbsp;Thread picker</a>
 <a href="decode.html">02 &nbsp;Decoder</a>
 <a href="registers.html">03 &nbsp;Register bank</a>
 <a href="width.html">04 &nbsp;Width detector</a>
@@ -15,7 +19,7 @@
 <a href="lanes.html">07 &nbsp;Arithmetic lanes</a>
 <a href="shifter.html">08 &nbsp;Shifter</a>
 <a href="retire.html">09 &nbsp;Result queue</a>
-<a href="memory.html">10 &nbsp;Memory plan</a>
+<a href="memory.html">10 &nbsp;Memory</a>
 <a href="transport.html">11 &nbsp;UART and buffers</a>
 <a href="mac.html">12 &nbsp;MAC scheduler</a>
 <a href="tiles.html">13 &nbsp;MAC tiles</a>
@@ -24,7 +28,19 @@
 </aside>
 <article><small>14 &nbsp; / &nbsp; MAC lab · research candidate</small>
 <h1>How do four writers share 128 bytes?</h1>
-<p class="lead">Eight threads each own four 32-bit accumulator slots. The difficulty is serving four simultaneous accesses while preserving the newest value.</p>
+<p class="lead">An accumulator remembers a running total. Four ports want to change different totals at the same time. Instead of connecting every writer to every storage cell, the experimental design gives each writer a private copy and records which copy is current.</p>
+<figure class="lesson"><div class="scene">
+<section class="stage"><h3>Port 2 adds seven</h3>
+<div class="trace"><div class="rack"><div class="cell source">Start<b>0</b></div></div><em aria-hidden="true">→</em><div class="rack"><div class="cell active">Writer 2<b>0 + 7</b></div></div><em aria-hidden="true">→</em><div class="rack"><div class="cell result">Copy 2<b>7</b></div><div class="cell result">Owner<b>2</b></div></div></div>
+<p>Port 2 stores 7 in its own memory at address 6. The small ownership table now points to writer 2.</p></section>
+<section class="stage"><h3>Port 0 needs the newest total</h3>
+<div class="trace"><div class="rack"><div class="cell source">Owner<b>2</b></div></div><em aria-hidden="true">→</em><div class="rack"><div class="cell source">Read copy 2<b>7</b></div></div><em aria-hidden="true">→</em><div class="rack"><div class="cell active">Add 5<b>12</b></div></div></div>
+<p>Port 0 checks the pointer first. Its own local value may be stale. Reading writer 2 gives the correct starting point.</p></section>
+<section class="stage"><h3>Move the pointer</h3>
+<div class="trace"><div class="rack"><div class="cell result">Copy 0<b>12</b></div><div class="cell ">Old copy 2<b>7</b></div></div><em aria-hidden="true">→</em><div class="rack"><div class="cell result">Owner<b>0</b></div></div></div>
+<p>The next reader follows the pointer to copy 0. The old 7 can stay in memory. On reset the hardware marks the pointers invalid so old sums cannot leak into a new run.</p></section>
+</div><figcaption>Follow context 6. The owner is a two-bit number pointing to the writer that has the latest value. An invalid entry reads as zero.</figcaption></figure>
+<script defer src="lesson.js"></script>
 
 <h2>Start with the simple bank</h2>
 <p>The verified B5 array resets every word to zero. With four possible writers, each word needs selection logic. The independent 32-context accumulator cut used 3,892 LUTs and 1,247 flip-flops including completion registers.</p>

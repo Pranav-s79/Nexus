@@ -1,12 +1,16 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Memory plan · NEXUS</title>
+<title>Memory · NEXUS</title>
 <link rel="stylesheet" href="../blocks/guide.css"></head>
 <body><header><a href="../architecture.html">NEXUS</a>
 <a href="../architecture.html#system">Block diagram</a><a href="../blocks/results.html">Evidence</a><a href="../project-guide.html">Lab guide ↗</a></header>
 <main class="layout">
-<aside aria-label="Block index"><a href="frontend.html">01 &nbsp;Thread picker</a>
+<aside aria-label="Block index"><a href="cpu.html">CPU tour</a>
+<a href="control.html">Branches</a>
+<a href="lsu.html">Load and store</a>
+<a href="budget.html">FPGA budget</a>
+<a href="frontend.html">01 &nbsp;Thread picker</a>
 <a href="decode.html">02 &nbsp;Decoder</a>
 <a href="registers.html">03 &nbsp;Register bank</a>
 <a href="width.html">04 &nbsp;Width detector</a>
@@ -15,16 +19,31 @@
 <a href="lanes.html">07 &nbsp;Arithmetic lanes</a>
 <a href="shifter.html">08 &nbsp;Shifter</a>
 <a href="retire.html">09 &nbsp;Result queue</a>
-<a aria-current="page" href="memory.html">10 &nbsp;Memory plan</a>
+<a aria-current="page" href="memory.html">10 &nbsp;Memory</a>
 <a href="transport.html">11 &nbsp;UART and buffers</a>
 <a href="mac.html">12 &nbsp;MAC scheduler</a>
 <a href="tiles.html">13 &nbsp;MAC tiles</a>
 <a href="accumulators.html">14 &nbsp;Accumulators</a>
 <a href="results.html">15 &nbsp;Review log</a>
 </aside>
-<article><small>10 &nbsp; / &nbsp; FPGA resources · integration planned</small>
+<article><small>10 &nbsp; / &nbsp; CPU · synchronous memory</small>
 <h1>Where do the bits live?</h1>
-<p class="lead">SRAM describes the storage technology. On this FPGA, distributed RAM uses memory-capable LUTs and block RAM uses dedicated tiles. Flip-flops are useful for small state with many simultaneous accesses.</p>
+<p class="lead">Think of memory as a numbered shelf. Instruction memory holds the steps of a program. Data memory holds the numbers the program works on. One shelf can supply two instructions at once. The other can change a single byte without disturbing its neighbors.</p>
+<figure class="lesson"><div class="scene">
+<section class="stage"><h3>Find byte address 6</h3>
+<div class="trace"><div class="rack"><div class="cell source">Byte address<b>6</b></div></div><em aria-hidden="true">→</em><div class="rack"><div class="cell active">Divide by 4<b>1 left 2</b></div></div><em aria-hidden="true">→</em><div class="rack"><div class="cell result">Word<b>1</b></div><div class="cell result">Byte<b>2</b></div></div></div>
+<p>Word 0 covers byte addresses 0 through 3. Word 1 covers addresses 4 through 7. Address 6 is therefore byte position 2 inside word 1. A future load/store unit must translate and validate addresses.</p></section>
+<section class="stage"><h3>Replace only the chosen byte</h3>
+<div class="trace"><div class="rack"><div class="cell ">Byte 3<b>11</b></div><div class="cell active">Byte 2<b>22</b></div><div class="cell ">Byte 1<b>33</b></div><div class="cell ">Byte 0<b>44</b></div></div><em aria-hidden="true">→</em><div class="rack"><div class="cell source">Write mask<b>0100</b></div></div></div>
+<p>The four switches are called byte enables. Only switch 2 is on. Put AA in position 2 of the write data. The other three positions will be ignored.</p></section>
+<section class="stage"><h3>Observe two clock edges</h3>
+<div class="trace"><div class="rack"><div class="cell source">Write edge returns<b>11223344</b></div></div><em aria-hidden="true">→</em><div class="rack"><div class="cell result">Next read returns<b>11AA3344</b></div></div></div>
+<p>This memory returns the old word at the instant of the write. On the next enabled read you see the updated word. With the enable off, the output keeps its previous value.</p></section>
+<section class="stage"><h3>Fetch two instructions</h3>
+<div class="trace"><div class="rack"><div class="cell source">Port A<b>word 3</b></div><div class="cell source">Port B<b>word 9</b></div></div><em aria-hidden="true">→</em><div class="rack"><div class="cell result">One edge<b>two words</b></div></div></div>
+<p>Both ports read the same instruction store. A host write on port A holds the previous output on B. A controller must allow host writes only when execution has stopped.</p></section>
+</div><figcaption>A word contains four bytes. Hexadecimal uses two characters per byte. In this picture the byte at the lowest address appears on the right.</figcaption></figure>
+<script defer src="lesson.js"></script>
 
 <h2>Budget ports before bytes</h2>
 <p>Write down depth, width, reads and writes per cycle, read latency, reset behavior and what happens on an address collision. Then describe those semantics as an RTL array. Vivado infers compatible hardware. Inspect utilization and timing after routing to see what it actually built.</p>
@@ -37,12 +56,12 @@
 <tr><td>B5 accumulators</td><td>32 × 32 bits</td><td>Resettable registers</td></tr>
 <tr><td>LVT candidate</td><td>32 × 32 logical bits</td><td>Replicated distributed RAM</td></tr></table></div>
 <p>The B5 board report counts 240 distributed RAM LUTs and zero block RAM tiles across the design. The Direct8 LVT board at 75 MHz uses 496 memory LUTs and zero block RAM tiles. These totals describe separate builds.</p>
-<h2>How would we allocate instruction RAM?</h2>
-<p>The Basys 3 has 50 tiles of 36 Kibit, or 225 KiB of nominal storage including parity bits. As a sizing example, 1,024 instructions × 32 bits need 4 KiB of payload. A 1,024 × 36 configuration fits one tile with four unused bits per word. For aligned byte addresses, bits 11 through 2 select the word. A separate range check must prevent aliasing.</p>
-<p>Fetch would present an address before a clock edge and consume the synchronous read afterward. A second client such as a loader needs a port or arbitration. A load/store path must define write enables and collision behavior. No address map or tile reservation has been approved.</p>
+<h2>How much space did Vivado allocate?</h2>
+<p>The Basys 3 has 50 tiles of 36 Kibit, or 225 KiB of nominal storage including parity bits. The CPU uses 1,024 instructions × 32 bits, or 4 KiB of payload. A 1,024 × 36 configuration fits one tile with four unused bits per word. For aligned byte addresses, bits 11 through 2 select the word. The CPU checks the full address before selecting a word. Otherwise an address beyond the end could wrap to the beginning.</p>
+<p>Both fetch paths read at a clock edge. The loader borrows port A while halted. Instruction addresses 0–4,095 and data addresses 0–16,383 select separate stores. In standalone Vivado routes the instruction memory used one BRAM tile and the data memory four. Increasing instruction storage to 16 KiB used four tiles. All three standalone runs had +5.565 ns setup and −0.489 ns hold at 10 ns with incomplete I/O routing. Only a full system route can validate the connected paths.</p>
 <h2>When do more banks help?</h2>
 <p>Four independent 32-bit reads in one cycle need 128 bits of useful bandwidth. Four single-read banks can supply that if addresses land in different banks. With bank = word index modulo four, words 0, 4, 8 and 12 collide. Replication helps reads but makes writes more expensive. See the <a href="accumulators.html">latest-writer design</a>.</p>
-<p class="note"><a href="https://docs.amd.com/r/en-US/ug901-vivado-synthesis/Choosing-Between-Distributed-RAM-and-Dedicated-Block-RAM">AMD’s inference guide</a> explains why read timing matters. Instruction and data BRAM, an LSU and a banked scratchpad remain future work. An ASIC would need SRAM macros with compatible ports and latency. FPGA timing and resource counts cannot predict that layout.</p>
+<p class="note"><a href="https://docs.amd.com/r/en-US/ug901-vivado-synthesis/Choosing-Between-Distributed-RAM-and-Dedicated-Block-RAM">AMD’s inference guide</a> explains why read timing matters. Both CPU memories now infer block RAM. A banked scratchpad remains future work. An ASIC would need SRAM macros with compatible ports and latency. FPGA timing and resource counts cannot predict that layout.</p>
 <h2>Inspect the evidence</h2>
 <p><a href="../../specs/NEXUS_ARCHITECTURE.md">Part budget</a> · <a href="../../rtl/board/mac_lab.sv">Board buffers</a> · <a href="../MAC_ABLATION.md">Accumulator study</a></p>
 </article></main>

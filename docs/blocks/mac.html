@@ -6,7 +6,11 @@
 <body><header><a href="../architecture.html">NEXUS</a>
 <a href="../architecture.html#system">Block diagram</a><a href="../blocks/results.html">Evidence</a><a href="../project-guide.html">Lab guide ↗</a></header>
 <main class="layout">
-<aside aria-label="Block index"><a href="frontend.html">01 &nbsp;Thread picker</a>
+<aside aria-label="Block index"><a href="cpu.html">CPU tour</a>
+<a href="control.html">Branches</a>
+<a href="lsu.html">Load and store</a>
+<a href="budget.html">FPGA budget</a>
+<a href="frontend.html">01 &nbsp;Thread picker</a>
 <a href="decode.html">02 &nbsp;Decoder</a>
 <a href="registers.html">03 &nbsp;Register bank</a>
 <a href="width.html">04 &nbsp;Width detector</a>
@@ -15,7 +19,7 @@
 <a href="lanes.html">07 &nbsp;Arithmetic lanes</a>
 <a href="shifter.html">08 &nbsp;Shifter</a>
 <a href="retire.html">09 &nbsp;Result queue</a>
-<a href="memory.html">10 &nbsp;Memory plan</a>
+<a href="memory.html">10 &nbsp;Memory</a>
 <a href="transport.html">11 &nbsp;UART and buffers</a>
 <a aria-current="page" href="mac.html">12 &nbsp;MAC scheduler</a>
 <a href="tiles.html">13 &nbsp;MAC tiles</a>
@@ -24,7 +28,19 @@
 </aside>
 <article><small>12 &nbsp; / &nbsp; Basys 3 · separate experiment</small>
 <h1>When do four fixed multipliers win?</h1>
-<p class="lead">The MAC lab asks whether combining small multipliers for wider work is worth the routing and scheduling it needs.</p>
+<p class="lead">A multiply-accumulate operation multiplies two numbers and adds the product to a running total. A scheduler groups requests so the chip can update several independent totals at once without losing an update.</p>
+<figure class="lesson"><div class="scene">
+<section class="stage"><h3>Start with four requests</h3>
+<div class="trace"><div class="rack"><div class="cell source">A<b>sum 0</b></div><div class="cell source">B<b>sum 1</b></div><div class="cell active">C<b>sum 0</b></div><div class="cell source">D<b>sum 2</b></div></div></div>
+<p>A and C both change sum 0. If both read its old value and write back independently, one change could disappear.</p></section>
+<section class="stage"><h3>Accept only the safe beginning</h3>
+<div class="trace"><div class="rack"><div class="cell result">A<b>go</b></div><div class="cell result">B<b>go</b></div><div class="cell blocked">C<b>retry</b></div><div class="cell blocked">D<b>retry</b></div></div></div>
+<p>A and B update different sums. The scheduler stops at C and keeps D behind it. The sender advances by two requests.</p></section>
+<section class="stage"><h3>Try the rest again</h3>
+<div class="trace"><div class="rack"><div class="cell source">C<b>sum 0</b></div><div class="cell source">D<b>sum 2</b></div></div><em aria-hidden="true">→</em><div class="rack"><div class="cell result">C + D<b>go</b></div></div></div>
+<p>C can now see the new sum left by A. The next two requests use different totals. This simple rule preserves order but sometimes leaves a multiplier idle.</p></section>
+</div><figcaption>An accepted prefix is the unbroken group at the front of the line. The MAC lab stops at the first conflict even if a later request could run.</figcaption></figure>
+<script defer src="lesson.js"></script>
 
 <h2>Choose what a tile can do</h2>
 <p>Dynamic B5 can use four nibble tiles independently or combine them for one byte product. Hybrid gives port zero a byte multiplier and keeps three nibble multipliers. Direct8 gives all four ports a byte multiplier. It can run narrow inputs too.</p>

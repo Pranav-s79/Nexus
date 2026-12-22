@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FPGA budget · NEXUS</title>
+<link rel="stylesheet" href="../blocks/guide.css"></head>
+<body><header><a href="../architecture.html">NEXUS</a>
+<a href="../architecture.html#system">Block diagram</a><a href="../blocks/results.html">Evidence</a><a href="../project-guide.html">Lab guide ↗</a></header>
+<main class="layout">
+<aside aria-label="Block index"><a href="cpu.html">CPU tour</a>
+<a href="control.html">Branches</a>
+<a href="lsu.html">Load and store</a>
+<a aria-current="page" href="budget.html">FPGA budget</a>
+<a href="frontend.html">01 &nbsp;Thread picker</a>
+<a href="decode.html">02 &nbsp;Decoder</a>
+<a href="registers.html">03 &nbsp;Register bank</a>
+<a href="width.html">04 &nbsp;Width detector</a>
+<a href="queues.html">05 &nbsp;Issue queue</a>
+<a href="allocator.html">06 &nbsp;Allocator</a>
+<a href="lanes.html">07 &nbsp;Arithmetic lanes</a>
+<a href="shifter.html">08 &nbsp;Shifter</a>
+<a href="retire.html">09 &nbsp;Result queue</a>
+<a href="memory.html">10 &nbsp;Memory</a>
+<a href="transport.html">11 &nbsp;UART and buffers</a>
+<a href="mac.html">12 &nbsp;MAC scheduler</a>
+<a href="tiles.html">13 &nbsp;MAC tiles</a>
+<a href="accumulators.html">14 &nbsp;Accumulators</a>
+<a href="results.html">15 &nbsp;Review log</a>
+</aside>
+<article><small>Basys 3 · XC7A35T-1CPG236</small>
+<h1>Will it fit? Will it run fast enough?</h1>
+<p class="lead">Think of the FPGA as a fixed supply of parts and wires. A design must fit the available parts. Its signals must also reach the next storage location in time. These are two different tests.</p>
+<p class="note">The CPU and MAC labs are separate FPGA images. Their costs do not add together. Each number below belongs to the named build.</p>
+<h2>Experimental CPU · eight threads</h2>
+<p>All eight programs passed the simulated serial test in 32 cycles. There were 40 completed instructions, or 1.25 per cycle. The load and unload time is separate. On 21 December the same test passed three times on the Basys 3, after the <a href="results.html#allocator-bug">allocator fix</a>. With its own MAC the image uses 4,921 LUTs, 1,900 flip-flops and 5 BRAMs.</p>
+<h2>Verified B5 MAC image · 12.5 MHz</h2><div class="budget"><div><div class="meter-label"><strong>LUTs</strong><span>7,987 / 20,800</span></div>
+<div class="scale"><div style="width:38.399%"></div></div>
+<p>38.40% used · 12,813 left</p><p>Small logic tables implement decisions and math.</p></div>
+<div><div class="meter-label"><strong>Flip-flops</strong><span>2,671 / 41,600</span></div>
+<div class="scale"><div style="width:6.421%"></div></div>
+<p>6.42% used · 38,929 left</p><p>Each holds one bit between clock ticks.</p></div>
+<div><div class="meter-label"><strong>Memory LUTs</strong><span>240 / 9,600</span></div>
+<div class="scale"><div style="width:2.500%"></div></div>
+<p>2.50% used · 9,360 left</p><p>A subset of LUTs. Do not count them twice.</p></div>
+<div><div class="meter-label"><strong>BRAM tiles</strong><span>0 / 50</span></div>
+<div class="scale"><div style="width:0.000%"></div></div>
+<p>0.00% used · 50 left</p><p>Dedicated storage for larger arrays.</p></div>
+<div><div class="meter-label"><strong>DSP slices</strong><span>0 / 90</span></div>
+<div class="scale"><div style="width:0.000%"></div></div>
+<p>0.00% used · 90 left</p><p>Dedicated math circuits. Multiplication can also use LUTs.</p></div>
+<div><div class="meter-label"><strong>I/O blocks</strong><span>4 / 106</span></div>
+<div class="scale"><div style="width:3.774%"></div></div>
+<p>3.77% used · 102 left</p><p>Package I/O resources, including the clock and UART pins.</p></div>
+<div><div class="meter-label"><strong>Global clocks</strong><span>2 / 32</span></div>
+<div class="scale"><div style="width:6.250%"></div></div>
+<p>6.25% used · 30 left</p><p>Buffers distribute clock signals across the chip.</p></div>
+<div><div class="meter-label"><strong>Clock managers</strong><span>0 / 5</span></div>
+<div class="scale"><div style="width:0.000%"></div></div>
+<p>0.00% used · 5 left</p><p>MMCMs generate clocks at different frequencies.</p></div>
+</div>
+<p>At placement, the design occupied 2,234 slices and used 171 CARRY4 arithmetic blocks. The routed report has +8.161 ns setup and +0.101 ns hold slack. Vivado estimated 76 mW on the chip, including 72 mW static and 4 mW switching power, with medium confidence. This is a software estimate. No wall power measurement was made.</p>
+<h2>Direct8 research image · 75 MHz</h2><div class="budget"><div><div class="meter-label"><strong>LUTs</strong><span>5,555 / 20,800</span></div>
+<div class="scale"><div style="width:26.707%"></div></div>
+<p>26.71% used · 15,245 left</p><p>Small logic tables implement decisions and math.</p></div>
+<div><div class="meter-label"><strong>Flip-flops</strong><span>1,749 / 41,600</span></div>
+<div class="scale"><div style="width:4.204%"></div></div>
+<p>4.20% used · 39,851 left</p><p>Each holds one bit between clock ticks.</p></div>
+<div><div class="meter-label"><strong>Memory LUTs</strong><span>496 / 9,600</span></div>
+<div class="scale"><div style="width:5.167%"></div></div>
+<p>5.17% used · 9,104 left</p><p>A subset of LUTs. Do not count them twice.</p></div>
+<div><div class="meter-label"><strong>BRAM tiles</strong><span>0 / 50</span></div>
+<div class="scale"><div style="width:0.000%"></div></div>
+<p>0.00% used · 50 left</p><p>Dedicated storage for larger arrays.</p></div>
+<div><div class="meter-label"><strong>DSP slices</strong><span>0 / 90</span></div>
+<div class="scale"><div style="width:0.000%"></div></div>
+<p>0.00% used · 90 left</p><p>Dedicated math circuits. Multiplication can also use LUTs.</p></div>
+<div><div class="meter-label"><strong>I/O blocks</strong><span>4 / 106</span></div>
+<div class="scale"><div style="width:3.774%"></div></div>
+<p>3.77% used · 102 left</p><p>Package I/O resources, including the clock and UART pins.</p></div>
+<div><div class="meter-label"><strong>Global clocks</strong><span>1 / 32</span></div>
+<div class="scale"><div style="width:3.125%"></div></div>
+<p>3.12% used · 31 left</p><p>Buffers distribute clock signals across the chip.</p></div>
+<div><div class="meter-label"><strong>Clock managers</strong><span>1 / 5</span></div>
+<div class="scale"><div style="width:20.000%"></div></div>
+<p>20.00% used · 4 left</p><p>MMCMs generate clocks at different frequencies.</p></div>
+</div>
+<p>At route, Direct8 occupied 1,584 slices and used 149 CARRY4 blocks. Its 75 MHz build has +0.347 ns setup and +0.040 ns hold slack. A separate 100 MHz build missed setup by 2.528 ns. The highest passing frequency tested here is 75 MHz. The maximum possible frequency is unknown.</p>
+<h2>Read the clock report</h2>
+<div class="scroll"><table><tr><th>Clock</th><th>Time per tick</th><th>Use</th></tr>
+<tr><td>100 MHz</td><td>10 ns</td><td>Board oscillator</td></tr>
+<tr><td>75 MHz</td><td>13.33 ns</td><td>Direct8 experiment</td></tr>
+<tr><td>12.5 MHz</td><td>80 ns</td><td>Divide board clock by eight</td></tr></table></div>
+<p><strong>Setup slack</strong> measures how early a signal arrives before it must be sampled. <strong>Hold slack</strong> measures whether it stays stable long enough afterward. A negative number flags a failure. Slowing down the clock can help setup but does not generally fix hold.</p>
+<p><strong>WNS and WHS</strong> are the worst setup and hold margins. <strong>TNS and THS</strong> add the negative margins across failing endpoints. Both totals are zero on the passing MAC builds. A clean route also needs design rule checks and correct constraints.</p>
+<h2>How much work gets done?</h2>
+<p>Divide completed instructions by core ticks to get IPC. Multiply IPC by the actual core clock to estimate instructions per second for that workload. Divide again by LUT count for throughput per LUT. A multiply-accumulate is a different unit of work. The scheduled Direct8 benchmark achieved 200 million MACs per second on resident data, about 36,004 MACs per second per LUT. UART traffic can dominate the full application.</p>
+<p>Area on a fixed FPGA means the resources occupied. The device stays the same physical size. Free LUTs alone cannot predict how much more logic will route.</p>
+<h2>Inspect the evidence</h2><p><a href="../../results/evidence/b5-20261219/manifest.json">B5 manifest</a> · <a href="../MAC_ABLATION.md">Direct8 report</a> · <a href="results.html">Review decisions</a></p>
+</article></main>
+<footer><a href="../architecture.html">← System map</a><a href="results.html">Review log →</a></footer></body></html>
