@@ -1,4 +1,8 @@
-﻿# V1 queue and logic experiments · 20 December 2026
+# V1 queue and logic experiments · 20 December 2026
+> **Correction, 2026-12-21.** Packing-mode synthesis and routes before the allocator
+> fix built lanes with no operands. Treat their LUT and timing figures as invalid.
+> See the [review log](blocks/results.html#allocator-bug). Cycle counts are unaffected.
+
 
 [Project guide](project-guide.html) · [V1 control](V1_BACKEND.md)
 
