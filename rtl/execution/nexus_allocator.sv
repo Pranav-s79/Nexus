@@ -37,7 +37,6 @@ module nexus_allocator #(
     always_comb begin
         logic shift_used;
         length_t occupied [LANES];
-        length_t next_end [LANES];
         logic found;
         lane_t destination;
         length_t offset;
@@ -50,7 +49,6 @@ module nexus_allocator #(
         start = '0;
         end_slice = '0;
         occupied = '{default: '0};
-        next_end = '{default: '0};
         shift_used = 0;
         found = 0;
         destination = '0;
@@ -67,17 +65,17 @@ module nexus_allocator #(
             end else begin
                 found = 0;
                 offset = '0;
-                chosen_end = '0;
                 for (int slot = 0; slot < LANES; ++slot) begin
-                    next_end[slot] = occupied[slot] + length[i];
                     if (length_in_range[i] && (occupied[slot] <= latest_start[i]) &&
                         (!found || (BEST_FIT && (occupied[slot] > offset)))) begin
                         found = 1;
                         destination = lane_t'(slot);
                         offset = occupied[slot];
-                        chosen_end = next_end[slot];
                     end
                 end
+                // Add once, here. Vivado 2026.1 built a per-lane sum array, written and
+                // read back inside this loop, as zero.
+                chosen_end = found ? offset + length[i] : '0;
                 eligible[i] = found;
                 lane_blocked[i] = !found;
                 lane[i] = destination;
@@ -85,7 +83,7 @@ module nexus_allocator #(
                 end_slice[i] = chosen_end;
                 for (int slot = 0; slot < LANES; ++slot) begin
                     if (found && destination == lane_t'(slot)) begin
-                        occupied[slot] = next_end[slot];
+                        occupied[slot] = chosen_end;
                     end
                 end
             end
