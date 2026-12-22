@@ -25,9 +25,9 @@ def add(rd: int, rs1: int, rs2: int, sub: bool = False) -> int:
     return sub << 30 | rs2 << 20 | rs1 << 15 | rd << 7 | 0x33
 
 
-def store(src: int, base: int, offset: int) -> int:
+def store(src: int, base: int, offset: int, fn: int = 2) -> int:
     return ((offset & 0xFE0) << 20 | src << 20 | base << 15 |
-            2 << 12 | (offset & 31) << 7 | 0x23)
+            fn << 12 | (offset & 31) << 7 | 0x23)
 
 
 def branch(fn: int, a: int, b: int, delta: int) -> int:

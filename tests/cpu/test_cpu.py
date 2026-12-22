@@ -4,6 +4,9 @@ import cocotb
 from cocotb.handle import HierarchyObject
 from cocotb.triggers import Timer
 
+from benchmarks import digits
+from models.digits import load
+
 STOP = 0x00100073
 MASK = 0xFFFFFFFF
 
@@ -327,3 +330,54 @@ async def mac_faults(dut: HierarchyObject) -> None:
                 await access(0x4000, word, legal)
     for address, value in pattern.items():
         assert await cpu.host(address) == value
+
+
+@cocotb.test()
+async def classify_digits(dut: HierarchyObject) -> None:
+    """The digit program must equal the integer reference: hidden values, scores, answer."""
+    cpu = Core(dut)
+    model, images, _ = load()
+
+    async def write(address: int, raw: bytes) -> None:
+        for i in range(0, len(raw), 4):
+            await cpu.host(address + i, int.from_bytes(raw[i:i + 4], "little"))
+
+    async def read(address: int, size: int) -> bytes:
+        return b"".join([(await cpu.host(address + i)).to_bytes(4, "little")
+                         for i in range(0, size, 4)])
+
+    # One reset per program. Later images reuse the memory the program left behind.
+    # Threads run at nearly equal speed, which hides a missing barrier. So one thread
+    # starts late and is held again before layer 2. In the ninth image none is late.
+    delay = [imm(5, 0, 600), imm(5, 5, -1), branch(1, 5, 0, -4)]
+    for use_mac, count in ((True, 9), (False, 1)):
+        await cpu.reset()
+        code, starts = digits.program(model.shift, use_mac)
+        await cpu.program(0, code)
+        await write(digits.W1, digits.memory(model))
+        late, held = 4 * len(code), 4 * len(code) + 16
+        second = imm(21, 22, 0)                     # first instruction of layer 2
+        assert code.count(second) == 1
+        split = 4 * code.index(second)
+        await cpu.program(split, [digits.jump(held - split)])
+        for slow, image in enumerate(images[:count]):
+            pcs = dict(enumerate(starts))
+            if slow in pcs:
+                await cpu.program(late, delay + [digits.jump(pcs[slow] - late - 12)])
+                pcs[slow] = late
+            await cpu.program(held, [second, imm(5, 0, slow), branch(1, 5, 31, 16), *delay,
+                                     digits.jump(split + 4 - held - 24)])
+            await write(digits.IMAGE, image.tobytes())
+            await write(digits.ANSWER, b"cccc")
+            await cpu.launch(pcs)
+            while int(dut.running.value):
+                assert int(dut.cycles.value) < 400_000
+                await cpu.tick()
+            assert int(dut.fault.value) == 0
+            answer = int.from_bytes(await read(digits.ANSWER, 4), "little")
+            digits.check(model, image, await read(digits.HID, 32),
+                         await read(digits.SCORES, 40), answer)
+            assert await read(digits.FLAGS1, 64) == bytes(64)
+            dut._log.info("digit %d, mac %d, held thread %s: %d cycles, %d retired",
+                          answer, use_mac, slow if slow < 8 else "none",
+                          int(dut.cycles.value), int(dut.retired.value))
