@@ -39,7 +39,7 @@ def main(port: str | None) -> None:
     root = tk.Tk()
     root.title("NEXUS digit recognizer")
     root.resizable(False, False)
-    titles = ("1. Draw a digit 0-9", "2. What the FPGA receives", "3. Ten scores, largest wins")
+    titles = ("1. Draw one large digit", "2. Shrunk to 14x14 pixels", "3. Ten scores, largest wins")
     paper, seen, bars = (tk.Canvas(root, width=SIZE, height=SIZE, bg="white",
                                    highlightthickness=1, highlightbackground="#7491be")
                          for _ in titles)
@@ -58,6 +58,7 @@ def main(port: str | None) -> None:
         for canvas in (paper, seen, bars):
             canvas.delete("all")
         answer["text"] = " "
+        status["text"] = "Draw one large digit, then press Recognize."
 
     def draw(event: tk.Event) -> None:
         nonlocal last
@@ -78,12 +79,13 @@ def main(port: str | None) -> None:
             return
         seen.delete("all")
         bars.delete("all")
+        answer["text"] = " "                        # no old answer beside a new picture
         for i, value in enumerate(image):
             x, y, grey = i % 14 * 20, i // 14 * 20, 255 - 2 * int(value)
             seen.create_rectangle(x, y, x + 20, y + 20, outline="#dde5ee",
                                   fill=f"#{grey:02x}{grey:02x}{grey:02x}")
         status["text"] = "Working..."
-        root.update()
+        root.update_idletasks()                     # update() would start a second, waiting click
         if board:
             digit, scores, cycles = board.classify(image)
             status["text"] = (f"FPGA: {cycles:,} cycles, {cycles / 12500:.2f} ms of computing. "
@@ -129,8 +131,9 @@ def main(port: str | None) -> None:
         link.reset_input_buffer()
         board = Board(link, model, progress=progress)
         status["text"] = "Ready. Draw a digit and press Recognize."
-    root.report_callback_exception = lambda kind, error, trace: status.config(text=f"Error: {error}")
-    buttons.grid(row=2, column=0, columnspan=2)     # only now, so nothing runs while loading
+    root.report_callback_exception = lambda kind, error, trace: status.config(
+        text=f"Error: {error}\nClose this window, check the board and start again.")
+    buttons.grid(row=2, column=0, columnspan=2)     # only now, so no picture is sent while loading
     root.mainloop()
 
 

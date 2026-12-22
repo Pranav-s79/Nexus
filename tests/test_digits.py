@@ -20,7 +20,10 @@ class DigitModel(unittest.TestCase):
             pictures = np.stack([prepare(ink) for ink in drawings])
             self.assertGreaterEqual(accuracy(model, pictures, labels), 0.88)
         self.assertEqual(pictures.max(), 127)
-        self.assertFalse(prepare(np.zeros((280, 280), bool)).any())
+        ink = np.zeros((280, 280), bool)
+        self.assertFalse(prepare(ink).any())
+        ink[100:124, 100:124] = True    # a dot: its cells are smaller than two pixels
+        self.assertEqual(prepare(ink).max(), 127)
 
 
 if __name__ == "__main__":
