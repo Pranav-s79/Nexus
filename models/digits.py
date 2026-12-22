@@ -87,7 +87,9 @@ def train(folder: Path, epochs: int = 30) -> None:
     with torch.no_grad():
         floating = float((net(torch.tensor(test / 127, dtype=torch.float32)).argmax(1).numpy()
                           == answers).mean())
-    print(f"shift {model.shift}; 10,000 test images: float {floating:.2%}, "
+    print(f"shift {model.shift}; 5,000 held-out images: "
+          f"integer {accuracy(model, images[held:], labels[held:]):.2%}")
+    print(f"10,000 test images: float {floating:.2%}, "
           f"integer {accuracy(model, test, answers):.2%}, "
           f"first 1,000: {accuracy(model, test[:1000], answers[:1000]):.2%}")
     np.savez_compressed(FILE, **model._asdict(), images=test[:1000], labels=answers[:1000])

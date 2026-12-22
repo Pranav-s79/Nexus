@@ -1,11 +1,12 @@
 from random import Random
 
 import cocotb
+import numpy as np
 from cocotb.handle import HierarchyObject
 from cocotb.triggers import Timer
 
 from benchmarks import digits
-from models.digits import load
+from models.digits import Model, infer, load
 
 STOP = 0x00100073
 MASK = 0xFFFFFFFF
@@ -337,6 +338,15 @@ async def classify_digits(dut: HierarchyObject) -> None:
     """The digit program must equal the integer reference: hidden values, scores, answer."""
     cpu = Core(dut)
     model, images, _ = load()
+    # Real images never reach the upper clamp or a tied score, so force both.
+    random = np.random.default_rng(1)
+    w2 = random.integers(-128, 0, (10, 32)).astype(np.int8)
+    w2[[3, 7]] = 127
+    extreme = Model(random.integers(-128, 128, (32, 196)).astype(np.int8),
+                    np.zeros(32, np.int32), 5, w2, np.zeros(10, np.int32))
+    hidden, scores = infer(extreme, images[0])
+    assert (hidden == 127).any() and (hidden == 0).any()
+    assert scores[3] == scores[7] == scores.max() > 0
 
     async def write(address: int, raw: bytes) -> None:
         for i in range(0, len(raw), 4):
@@ -350,7 +360,8 @@ async def classify_digits(dut: HierarchyObject) -> None:
     # Threads run at nearly equal speed, which hides a missing barrier. So one thread
     # starts late and is held again before layer 2. In the ninth image none is late.
     delay = [imm(5, 0, 600), imm(5, 5, -1), branch(1, 5, 0, -4)]
-    for use_mac, count in ((True, 9), (False, 1)):
+    for use_mac, model, count in ((True, model, 9), (False, model, 2),
+                                  (True, extreme, 1), (False, extreme, 1)):
         await cpu.reset()
         code, starts = digits.program(model.shift, use_mac)
         await cpu.program(0, code)

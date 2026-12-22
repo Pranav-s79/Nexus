@@ -129,13 +129,19 @@ def program(shift: int, use_mac: bool) -> tuple[list[int], list[int]]:
                   lw(12, 15, 16), lw(5, 15, 20), lw(6, 15, 24), lw(7, 15, 28),
                   add(12, 12, 5), add(6, 6, 7), add(12, 12, 6)]
     else:
-        # Shift and add over the bits of x10[i], which is 0..127 and often zero.
-        items += [i_type(12, 0, 0), "steps",
-                  i_type(6, 10, 0, 4, 0x03), br(BEQ, 6, 0, "next"),         # lbu
-                  i_type(5, 11, 0, 0, 0x03),                                # lb
-                  "bit", i_type(7, 6, 1, 7), br(BEQ, 7, 0, "zero"), add(12, 12, 5), "zero",
-                  i_type(5, 5, 1, 1), i_type(6, 6, 1, 5), br(BNE, 6, 0, "bit"),
-                  "next", i_type(10, 10, 1), i_type(11, 11, 1), br(BNE, 10, 13, "steps")]
+        # x10[i] is 0..127 and often zero: skip four zeros at once, then single zeros,
+        # then shift and add its seven bits.
+        items += [i_type(12, 0, 0), "steps", lw(6, 10), br(BEQ, 6, 0, "skip")]
+        for i in range(4):
+            items += [i_type(6, 10, i, 4, 0x03), br(BEQ, 6, 0, f"next{i}"),     # lbu
+                      i_type(5, 11, i, 0, 0x03)]                                # lb
+            for bit in range(7):
+                items += [i_type(7, 6, 1 << bit, 7), br(BEQ, 7, 0, f"zero{i}{bit}"),
+                          add(12, 12, 5), f"zero{i}{bit}"]
+                if bit < 6:
+                    items.append(i_type(5, 5, 1, 1))
+            items.append(f"next{i}")
+        items += ["skip", i_type(10, 10, 4), i_type(11, 11, 4), br(BNE, 10, 13, "steps")]
     items.append(i_type(0, 1, 0, 0, 0x67))                  # return
     code = assemble(items)
     assert len(code) <= 1024, len(code)
