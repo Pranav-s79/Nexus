@@ -1,0 +1,81 @@
+{
+  "architecture": "Direct8-P2-DSP",
+  "artifacts": [
+    {
+      "path": "results/evidence/d2/21901d49/matmul4-int4-ikj.json",
+      "role": "UART transcript",
+      "sha256": "091057c56be8dbe8064b55acf2461dabff4a65704c5c6c913a45e8bf70c7666a"
+    },
+    {
+      "path": "fpga/build/d2-pipedsp/mac.bit",
+      "role": "programmed bitstream",
+      "sha256": "d1a0a4e978a84e3a81d38e4ee4bd377b6e33abdc2fb523ffef04260c89fd4c05"
+    }
+  ],
+  "batches": [
+    {
+      "completions": 16,
+      "cycles": 6,
+      "entries": 16,
+      "first": 0
+    },
+    {
+      "completions": 16,
+      "cycles": 6,
+      "entries": 16,
+      "first": 16
+    },
+    {
+      "completions": 16,
+      "cycles": 6,
+      "entries": 16,
+      "first": 32
+    },
+    {
+      "completions": 16,
+      "cycles": 6,
+      "entries": 16,
+      "first": 48
+    }
+  ],
+  "block": "basys_mac",
+  "bram": 0.0,
+  "build_id": "0x21901d49",
+  "campaign": "MAC exploration D2",
+  "clock_basis": "100 MHz MMCM x9 /12",
+  "clock_mhz": 75.0,
+  "clock_policy": "75 MHz configured board clock",
+  "commit": "21901d4bfb90880876afa9a8553c22ebac4ef4fe",
+  "comparison_group": "board-mac|20281f2eeb77",
+  "config": {
+    "contexts": 32,
+    "depth": 2,
+    "mac_mode": 9,
+    "storage": "LVT",
+    "variant": "P2-DSP"
+  },
+  "cycles": 24,
+  "demo": false,
+  "dsp": 4.0,
+  "evidence": "measured",
+  "ff": 1916.0,
+  "id": "board-69548ddc66676bd7",
+  "kind": "board",
+  "linked_implementation": "vivado-route-3ea27f459478e68c",
+  "lut": 4635.0,
+  "measured_at": "2026-12-19T23:34:05+00:00",
+  "mismatches": 0,
+  "notes": "Cycles are counted on chip from first presentation to final completion; serial time excluded.",
+  "schema_version": 1,
+  "scope": "board (MAC lab)",
+  "source": "board",
+  "status": "pass",
+  "target_mhz": null,
+  "tests": 64,
+  "timing": "pass",
+  "unit": "MAC",
+  "work": 64,
+  "workload": "matmul4-int4-ikj",
+  "workload_id": "20281f2eeb77",
+  "workload_sha256": "20281f2eeb771600d5a3e680b792b6ec9b1d20385e751137ab5e0de0e383beff"
+}

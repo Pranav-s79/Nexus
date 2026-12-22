@@ -6,7 +6,11 @@
 <body><header><a href="../architecture.html">NEXUS</a>
 <a href="../architecture.html#system">Block diagram</a><a href="../blocks/results.html">Evidence</a><a href="../project-guide.html">Lab guide ↗</a></header>
 <main class="layout">
-<aside aria-label="Block index"><a href="frontend.html">01 &nbsp;Thread picker</a>
+<aside aria-label="Block index"><a href="cpu.html">CPU tour</a>
+<a href="control.html">Branches</a>
+<a href="lsu.html">Load and store</a>
+<a href="budget.html">FPGA budget</a>
+<a href="frontend.html">01 &nbsp;Thread picker</a>
 <a href="decode.html">02 &nbsp;Decoder</a>
 <a href="registers.html">03 &nbsp;Register bank</a>
 <a href="width.html">04 &nbsp;Width detector</a>
@@ -15,7 +19,7 @@
 <a href="lanes.html">07 &nbsp;Arithmetic lanes</a>
 <a href="shifter.html">08 &nbsp;Shifter</a>
 <a href="retire.html">09 &nbsp;Result queue</a>
-<a href="memory.html">10 &nbsp;Memory plan</a>
+<a href="memory.html">10 &nbsp;Memory</a>
 <a href="transport.html">11 &nbsp;UART and buffers</a>
 <a href="mac.html">12 &nbsp;MAC scheduler</a>
 <a href="tiles.html">13 &nbsp;MAC tiles</a>
@@ -24,8 +28,49 @@
 </aside>
 <article><small>15 &nbsp; / &nbsp; 21 December 2026 · FPGA</small>
 <h1>Which changes earned their cost?</h1>
-<p class="lead">Compare the same useful work first. Use post-route setup and hold to judge the clock, then compare area. A positive setup number alone cannot establish throughput.</p>
+<p class="lead">How can a smaller circuit lose? It may need more clock ticks, or its signals may take longer to arrive. Test the answers first, then compare work per second, timing margin and how much of the FPGA each design occupies.</p>
+<figure class="lesson"><div class="scene">
+<section class="stage"><h3>Count completed work</h3>
+<div class="trace"><div class="rack"><div class="cell source">Original<b>216 ticks</b></div><div class="cell result">Reordered<b>144 ticks</b></div></div></div>
+<p>Both runs complete 384 useful updates. A shorter run wins here because the amount of work and clock speed are the same.</p></section>
+<section class="stage"><h3>Turn ticks into time</h3>
+<div class="trace"><div class="rack"><div class="cell source">75 MHz<b>13.33 ns per tick</b></div></div><em aria-hidden="true">→</em><div class="rack"><div class="cell ">Original<b>2.88 µs</b></div><div class="cell result">Reordered<b>1.92 µs</b></div></div></div>
+<p>MHz means millions of ticks per second. Divide the tick count by 75 million to get elapsed seconds. One microsecond is one millionth of a second.</p></section>
+<section class="stage"><h3>Divide work by time</h3>
+<div class="trace"><div class="rack"><div class="cell source">384 ÷ 2.88<b>133.33</b></div><div class="cell result">384 ÷ 1.92<b>200</b></div></div></div>
+<p>The units are millions of multiply-accumulates per second. The second order does 50% more work per second. The UART transfer time is outside both measurements.</p></section>
+</div><figcaption>Example using the same 384 MAC operations on the same 75 MHz Direct8 research build. The host changes their order while keeping each sum’s updates in order.</figcaption></figure>
+<script defer src="lesson.js"></script>
 
+<h2 id="classifier">21 December: a digit classifier runs on the board</h2>
+<p>Branch research/cpu-mac, commit fcdfda1, same FPGA image as below. A 196 → 32 → 10 integer network classifies MNIST digits with eight threads. Every hidden value, score and answer equals the integer reference.</p>
+<div class="scroll"><table><tr><th>Basys 3, 12.5 MHz</th><th>Images</th><th>Mean cycles</th><th>Correct</th></tr>
+<tr><td>MAC window</td><td>1,000</td><td>8,451</td><td>96.1%</td></tr>
+<tr><td>MAC window</td><td>first 100</td><td>8,455</td><td>98%</td></tr>
+<tr><td>Software, unrolled, skips zeros</td><td>first 100</td><td>31,425</td><td>98%</td></tr>
+<tr><td>Software, first version</td><td>first 100</td><td>48,933</td><td>98%</td></tr></table></div>
+<p>3.7 times fewer cycles with the MAC. A second agent reviewed c9ca433: <strong>accept with notes</strong>, no bug or race found, with an independent instruction model over all 1,000 images and 31 hostile thread schedules. Its notes: the first software loop was handicapped, and no test reached the upper clamp or a tied score. fcdfda1 fixes both. The same agent then reviewed fcdfda1: <strong>accept</strong>. All five earlier findings are closed.</p>
+<h2 id="cpu-mac">21 December: the MAC joins the CPU</h2>
+<p>Branch research/cpu-mac. Eight threads compute 512 INT8 multiply-accumulates on the Basys 3, three runs each, all sums correct and cycle counts equal to simulation.</p>
+<div class="scroll"><table><tr><th>Version</th><th>Cycles</th><th>Instructions</th><th>CPU image LUTs</th></tr>
+<tr><td>Software multiply</td><td>14,218</td><td>26,565</td><td>3,545 (no MAC present)</td></tr>
+<tr><td>MAC window</td><td>837</td><td>1,152</td><td>4,921</td></tr></table></div>
+<p>Setup slack +43.08 ns, hold +0.103 ns at 12.5 MHz. Bitstream SHA-256 starts d45bb1aac12a17f7. A second agent reviewed commit 0b78e26: <strong>accept with notes</strong>, no RTL defect. It first showed that a decoder ignoring the high address bits passed every test, and that the MAC benchmark could pass on sums left by the software run. Both now fail as they should, and the board results above were repeated after the fixes. Open note: the MAC path has board evidence but no netlist simulation. See the <a href="../INTEGRATION.md">design note</a>.</p>
+<h2 id="allocator-bug">21 December: the packing builds did not work in hardware</h2>
+<p>The CPU passed simulation and returned zero for additions on the Basys 3. Simulating Vivado's synthesized netlist reproduced it: the allocator's per-lane end array, written and read inside one loop, was built as zero, so lanes received no operands. The line dates from the first backend commit (b9c23a9).</p>
+<p><strong>Every synthesis and route of a packing mode before this fix describes a circuit that does not compute additions.</strong> That includes the packed LUT and timing rows below, in the lab guide and in the V1 record. Cycle counts from Verilator and the model are unaffected, as are scalar adder results and all MAC results.</p>
+<div class="scroll"><table><tr><th>Backend netlist, 6,000 random operations</th><th>Wrong before</th><th>Wrong after</th><th>Synthesis LUTs before → after</th></tr>
+<tr><td>Depth 2</td><td>1,746</td><td>0</td><td>1,386 → 1,473</td></tr>
+<tr><td>Depth 8</td><td>1,746</td><td>0</td><td>7,406 → 7,602</td></tr></table></div>
+<p>Rule from now on: a candidate's synthesized netlist or board image must reproduce its answers before its area or timing counts. <code>fpga/gate_check.tcl</code> runs that check for the backend. The same review compared the old and new allocator in about 1.6 million cases in eight configurations and found no difference in intended behavior.</p>
+<h2 id="cpu-board">21 December: first CPU board runs, four adder setups</h2>
+<p>Basys 3, 12.5 MHz core, CPU bb6a359 plus the allocator fix (63729eb). Each image passed the eight-thread smoke test once and the 512-MAC software dot program three times with identical counts.</p>
+<div class="scroll"><table><tr><th>Adders</th><th>Dot cycles</th><th>Smoke cycles</th><th>LUTs</th><th>FFs</th></tr>
+<tr><td>2 plain</td><td>14,218</td><td>32</td><td>3,545</td><td>1,514</td></tr>
+<tr><td>2 packing</td><td>14,218</td><td>32</td><td>3,939</td><td>1,520</td></tr>
+<tr><td>1 packing</td><td>14,807</td><td>32</td><td>3,837</td><td>1,521</td></tr>
+<tr><td>1 plain</td><td>21,620</td><td>36</td><td>3,459</td><td>1,514</td></tr></table></div>
+<p><strong>Decision (owner approved)</strong> · Use two plain adders in the application image. Keep packing as a documented experiment. One route per setup; LUTs are for the whole CPU image.</p>
 <h2>Two independent RTL candidates</h2>
 <p>Vivado 2026.1, xc7a35tcpg236-1, four threads, 10 ns clock, counters on. Each pair has matching issue and result depths, two input and output ports, eight threads and two lanes. Slack is in nanoseconds. Each route used zero BRAM and DSP blocks.</p>
 <div class="scroll"><table>
@@ -46,7 +91,7 @@
 <h2>Earlier routing experiments</h2>
 <p>The V1 fit-limit and guarded-adder changes reduced eight-entry setup failure from 26.102 to 16.744 ns and saved 314 LUTs. A separate two-entry experiment routed operands before grants. It gained 0.212 ns of setup margin at a cost of 62 LUTs and still missed setup. Across 14 matched cases, scalar and packed took exactly the same cycles. See the <a href="../project-guide.html">lab guide</a> for the equivalence checks.</p>
 <h2>What remains open?</h2>
-<p>Full processor integration, realistic interface timing, memory bandwidth and a matched physical clock for wide issue remain open. The board-tested MAC rates are a separate experiment. ASIC work follows FPGA review.</p>
+<p>The <a href="cpu.html">CPU build</a> connects the blocks. The <a href="budget.html">budget</a> separates CPU evidence from the MAC results. Wider issue and a matched physical throughput study remain open. The board-tested MAC rates are a separate experiment. ASIC work follows FPGA review.</p>
 <h2>Inspect the evidence</h2>
 <p><a href="../V1_EXPERIMENT.md">V1 measurement record</a> · <a href="../MAC_ABLATION.md">MAC study</a> · <a href="../V1_BACKEND.md">Simulation contract</a></p>
 </article></main>

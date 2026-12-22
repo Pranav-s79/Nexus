@@ -6,7 +6,11 @@
 <body><header><a href="../architecture.html">NEXUS</a>
 <a href="../architecture.html#system">Block diagram</a><a href="../blocks/results.html">Evidence</a><a href="../project-guide.html">Lab guide ↗</a></header>
 <main class="layout">
-<aside aria-label="Block index"><a aria-current="page" href="frontend.html">01 &nbsp;Thread picker</a>
+<aside aria-label="Block index"><a href="cpu.html">CPU tour</a>
+<a href="control.html">Branches</a>
+<a href="lsu.html">Load and store</a>
+<a href="budget.html">FPGA budget</a>
+<a aria-current="page" href="frontend.html">01 &nbsp;Thread picker</a>
 <a href="decode.html">02 &nbsp;Decoder</a>
 <a href="registers.html">03 &nbsp;Register bank</a>
 <a href="width.html">04 &nbsp;Width detector</a>
@@ -15,22 +19,34 @@
 <a href="lanes.html">07 &nbsp;Arithmetic lanes</a>
 <a href="shifter.html">08 &nbsp;Shifter</a>
 <a href="retire.html">09 &nbsp;Result queue</a>
-<a href="memory.html">10 &nbsp;Memory plan</a>
+<a href="memory.html">10 &nbsp;Memory</a>
 <a href="transport.html">11 &nbsp;UART and buffers</a>
 <a href="mac.html">12 &nbsp;MAC scheduler</a>
 <a href="tiles.html">13 &nbsp;MAC tiles</a>
 <a href="accumulators.html">14 &nbsp;Accumulators</a>
 <a href="results.html">15 &nbsp;Review log</a>
 </aside>
-<article><small>01 &nbsp; / &nbsp; Frontend branch · simulated</small>
+<article><small>01 &nbsp; / &nbsp; Frontend · arithmetic path</small>
 <h1>Who gets the next turn?</h1>
-<p class="lead">A rotating priority pointer lets a ready thread use the slot while another thread waits for a result.</p>
+<p class="lead">The picker decides which thread can offer its next instruction. It looks for someone ready to work, starting just after the last winner. That keeps a busy thread from making everyone else wait.</p>
+<figure class="lesson"><div class="scene">
+<section class="stage"><h3>Start at thread 0</h3>
+<div class="trace"><div class="rack"><div class="cell blocked">T0<b>busy</b></div><div class="cell active">T1<b>ready</b></div><div class="cell blocked">T2<b>busy</b></div><div class="cell source">T3<b>ready</b></div></div><em aria-hidden="true">→</em><div class="rack"><div class="cell result">Selected<b>T1</b></div></div></div>
+<p>Read the row from left to right. Thread 0 still needs an answer. Thread 1 is the first ready choice. Thread 3 is also ready and waits its turn.</p></section>
+<section class="stage"><h3>The next block has no room</h3>
+<div class="trace"><div class="rack"><div class="cell source">Offer<b>T1</b></div></div><em aria-hidden="true">→</em><div class="rack"><div class="cell blocked">Accepted<b>no</b></div></div><em aria-hidden="true">→</em><div class="rack"><div class="cell active">Start remains<b>0</b></div></div></div>
+<p>A choice is only a proposal. Until the next block accepts it, the priority pointer stays put. With an unchanged ready list T1 gets another chance.</p></section>
+<section class="stage"><h3>Now the request gets through</h3>
+<div class="trace"><div class="rack"><div class="cell result">Accepted<b>T1</b></div></div><em aria-hidden="true">→</em><div class="rack"><div class="cell active">Start at<b>T2</b></div></div><em aria-hidden="true">→</em><div class="rack"><div class="cell result">Next ready<b>T3</b></div></div></div>
+<p>After 1 comes 2. Thread 2 is busy, so 3 wins the next search. After 3 the search wraps back to 0.</p></section>
+</div><figcaption>One picker serves four contexts in the test harness. A second picker is part of the eight-thread plan. The numbers below identify threads.</figcaption></figure>
+<script defer src="lesson.js"></script>
 
 <h2>Advance only on acceptance</h2>
 <p>Suppose threads 1 and 3 are eligible and priority starts at 0. Thread 1 wins. Accepting that choice moves priority to 2 so thread 3 gets the next chance. A stall leaves priority unchanged. Reset restores priority 0.</p>
 <h2>What can go wrong?</h2>
 <p>The picker looks at the live mask each cycle. If eligibility changes during a stall, the winner can change too. A consumer that requires a stable request needs a buffer or a stable mask. Moving priority on every clock would let a stalled thread lose its turn.</p>
-<p class="note">The four-context simulation harness supplies instructions directly. It checks every eligibility mask at each priority. Fetch, branch recovery and an integrated processor remain open.</p>
+<p class="note">The original four-context tests checked every eligibility mask at each priority. The experimental CPU uses two copies. Each picks one of four threads.</p>
 <h2>Inspect the evidence</h2>
 <p><a href="../FRONTEND.md">Frontend tests and RTL</a></p>
 </article></main>

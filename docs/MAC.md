@@ -35,3 +35,5 @@ comparisons and shifts. This simple prefix policy can waste slots behind a
 conflict. Compare useful accepted work through drain under identical output credit.
 
 See the [MAC ablation study and decision log](MAC_ABLATION.md) for board measurements.
+
+See [D2 design-space exploration](MAC_DSE.md) for throughput bounds, physical scheduling and Pareto comparisons.

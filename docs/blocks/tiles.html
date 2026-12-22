@@ -6,7 +6,11 @@
 <body><header><a href="../architecture.html">NEXUS</a>
 <a href="../architecture.html#system">Block diagram</a><a href="../blocks/results.html">Evidence</a><a href="../project-guide.html">Lab guide ↗</a></header>
 <main class="layout">
-<aside aria-label="Block index"><a href="frontend.html">01 &nbsp;Thread picker</a>
+<aside aria-label="Block index"><a href="cpu.html">CPU tour</a>
+<a href="control.html">Branches</a>
+<a href="lsu.html">Load and store</a>
+<a href="budget.html">FPGA budget</a>
+<a href="frontend.html">01 &nbsp;Thread picker</a>
 <a href="decode.html">02 &nbsp;Decoder</a>
 <a href="registers.html">03 &nbsp;Register bank</a>
 <a href="width.html">04 &nbsp;Width detector</a>
@@ -15,7 +19,7 @@
 <a href="lanes.html">07 &nbsp;Arithmetic lanes</a>
 <a href="shifter.html">08 &nbsp;Shifter</a>
 <a href="retire.html">09 &nbsp;Result queue</a>
-<a href="memory.html">10 &nbsp;Memory plan</a>
+<a href="memory.html">10 &nbsp;Memory</a>
 <a href="transport.html">11 &nbsp;UART and buffers</a>
 <a href="mac.html">12 &nbsp;MAC scheduler</a>
 <a aria-current="page" href="tiles.html">13 &nbsp;MAC tiles</a>
@@ -24,7 +28,19 @@
 </aside>
 <article><small>13 &nbsp; / &nbsp; B5 · board tested</small>
 <h1>How do four small multipliers form one large product?</h1>
-<p class="lead">One tile multiplies two four-bit values. In narrow mode the four tiles work independently. In wide mode they compute four pieces of a single byte multiplication.</p>
+<p class="lead">A multiplier tile is a small circuit that multiplies two four-bit numbers. Four tiles can handle four small jobs or team up on one larger multiplication. The cost of teaming up is extra wiring and addition.</p>
+<figure class="lesson"><div class="scene">
+<section class="stage"><h3>Break up the numbers</h3>
+<div class="trace"><div class="rack"><div class="cell source">35<b>2 × 16 + 3</b></div><div class="cell source">20<b>1 × 16 + 4</b></div></div></div>
+<p>Each number has a high part and a low part. Every part of 35 must be multiplied by every part of 20. That gives four small products.</p></section>
+<section class="stage"><h3>Use four tiles together</h3>
+<div class="trace"><div class="rack"><div class="cell source">3 × 4<b>12</b></div><div class="cell active">3 × 1<b>3</b></div><div class="cell active">2 × 4<b>8</b></div><div class="cell result">2 × 1<b>2</b></div></div></div>
+<p>The first product counts ones. The middle two count groups of 16. The last counts groups of 256 because both digits came from the high position.</p></section>
+<section class="stage"><h3>Put the pieces back</h3>
+<div class="trace"><div class="rack"><div class="cell source">Ones<b>12</b></div><div class="cell active">Sixteens<b>176</b></div><div class="cell result">Groups of 256<b>512</b></div></div><em aria-hidden="true">→</em><div class="rack"><div class="cell result">Total<b>700</b></div></div></div>
+<p>12 + 176 + 512 = 700. In this mode all four tiles made just one answer. Four independent byte multipliers can produce four byte answers in the same issue group.</p></section>
+</div><figcaption>A hexadecimal digit stands for four bits. The high digit counts groups of 16. This is the same idea as multiplying tens and ones separately in decimal.</figcaption></figure>
+<script defer src="lesson.js"></script>
 
 <h2>Split each byte in two</h2>
 <p>Write A as 16 × H + L and B as 16 × J + K. Multiplying gives four terms. The low term L × K stays in place. Shift the cross terms L × J and H × K left four bits, and shift H × J left eight bits. Sum all four into product zero.</p>

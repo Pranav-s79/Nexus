@@ -6,7 +6,11 @@
 <body><header><a href="../architecture.html">NEXUS</a>
 <a href="../architecture.html#system">Block diagram</a><a href="../blocks/results.html">Evidence</a><a href="../project-guide.html">Lab guide ↗</a></header>
 <main class="layout">
-<aside aria-label="Block index"><a href="frontend.html">01 &nbsp;Thread picker</a>
+<aside aria-label="Block index"><a href="cpu.html">CPU tour</a>
+<a href="control.html">Branches</a>
+<a href="lsu.html">Load and store</a>
+<a href="budget.html">FPGA budget</a>
+<a href="frontend.html">01 &nbsp;Thread picker</a>
 <a href="decode.html">02 &nbsp;Decoder</a>
 <a href="registers.html">03 &nbsp;Register bank</a>
 <a href="width.html">04 &nbsp;Width detector</a>
@@ -15,7 +19,7 @@
 <a aria-current="page" href="lanes.html">07 &nbsp;Arithmetic lanes</a>
 <a href="shifter.html">08 &nbsp;Shifter</a>
 <a href="retire.html">09 &nbsp;Result queue</a>
-<a href="memory.html">10 &nbsp;Memory plan</a>
+<a href="memory.html">10 &nbsp;Memory</a>
 <a href="transport.html">11 &nbsp;UART and buffers</a>
 <a href="mac.html">12 &nbsp;MAC scheduler</a>
 <a href="tiles.html">13 &nbsp;MAC tiles</a>
@@ -24,7 +28,19 @@
 </aside>
 <article><small>07 &nbsp; / &nbsp; V1 · implemented</small>
 <h1>How can adjacent sums stay independent?</h1>
-<p class="lead">Each packed lane has four byte slices. Guard bits control which byte boundaries pass a carry, letting the FPGA infer one wide adder.</p>
+<p class="lead">A lane is a row of arithmetic hardware 32 bits across. Four eight-bit sections can work together on one large number or separately on smaller ones. The tricky part is deciding whether a carry should cross each dividing line.</p>
+<figure class="lesson"><div class="scene">
+<section class="stage"><h3>Add one to a full byte</h3>
+<div class="trace"><div class="rack"><div class="cell source">Upper byte<b>00000000</b></div><div class="cell source">Lower byte<b>11111111</b></div></div><em aria-hidden="true">→</em><div class="rack"><div class="cell active">Add<b>1</b></div></div></div>
+<p>The low byte contains eight ones. Adding one turns them all into zeros and sends a carry toward the upper byte.</p></section>
+<section class="stage"><h3>If the bytes belong to one job</h3>
+<div class="trace"><div class="rack"><div class="cell result">High byte<b>00000001</b></div><div class="cell result">Low byte<b>00000000</b></div></div><em aria-hidden="true">→</em><div class="rack"><div class="cell result">Together<b>256</b></div></div></div>
+<p>The boundary allows the carry through. The high byte represents groups of 256, so a one on the left and zeros on the right give the expected answer.</p></section>
+<section class="stage"><h3>If the bytes belong to different jobs</h3>
+<div class="trace"><div class="rack"><div class="cell source">Upper job<b>4 + 2</b></div><div class="cell source">Lower job<b>255 + 1</b></div></div><em aria-hidden="true">→</em><div class="rack"><div class="cell result">Upper byte<b>6</b></div><div class="cell active">Lower byte<b>0</b></div></div></div>
+<p>The boundary blocks the carry. Otherwise the upper answer would become 7. The low job still has its own carry signal. This is an example at the byte adder, before the backend reconstructs full answers.</p></section>
+</div><figcaption>A carry works like the extra 1 you move to the next column when adding 9 + 1. In binary an eight-bit section rolls over after 255. This example shows two adjacent sections.</figcaption></figure>
+<script defer src="lesson.js"></script>
 
 <h2>Try 0xff + 1 in the low byte</h2>
 <p>The low byte becomes zero. For a separate operation above it, the next byte must ignore that carry. For a joined 16-bit operation, the upper byte must receive it. Guard operands select the behavior at each boundary.</p>

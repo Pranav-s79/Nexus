@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Load and store · NEXUS</title>
+<link rel="stylesheet" href="../blocks/guide.css"></head>
+<body><header><a href="../architecture.html">NEXUS</a>
+<a href="../architecture.html#system">Block diagram</a><a href="../blocks/results.html">Evidence</a><a href="../project-guide.html">Lab guide ↗</a></header>
+<main class="layout">
+<aside aria-label="Block index"><a href="cpu.html">CPU tour</a>
+<a href="control.html">Branches</a>
+<a aria-current="page" href="lsu.html">Load and store</a>
+<a href="budget.html">FPGA budget</a>
+<a href="frontend.html">01 &nbsp;Thread picker</a>
+<a href="decode.html">02 &nbsp;Decoder</a>
+<a href="registers.html">03 &nbsp;Register bank</a>
+<a href="width.html">04 &nbsp;Width detector</a>
+<a href="queues.html">05 &nbsp;Issue queue</a>
+<a href="allocator.html">06 &nbsp;Allocator</a>
+<a href="lanes.html">07 &nbsp;Arithmetic lanes</a>
+<a href="shifter.html">08 &nbsp;Shifter</a>
+<a href="retire.html">09 &nbsp;Result queue</a>
+<a href="memory.html">10 &nbsp;Memory</a>
+<a href="transport.html">11 &nbsp;UART and buffers</a>
+<a href="mac.html">12 &nbsp;MAC scheduler</a>
+<a href="tiles.html">13 &nbsp;MAC tiles</a>
+<a href="accumulators.html">14 &nbsp;Accumulators</a>
+<a href="results.html">15 &nbsp;Review log</a>
+</aside>
+<article><small>CPU · shared data path</small><h1>Who gets to use memory?</h1><p class="lead">The load/store unit, or LSU, carries numbers between registers and the shared data memory. A load brings a number in. A store sends one out. Eight threads share one memory port, so the unit must remember whose turn it is.</p>
+<figure class="lesson"><div class="scene">
+<section class="stage"><h3>Two requests arrive together</h3>
+<div class="trace"><div class="rack"><div class="cell source">Thread 0<b>load 4</b></div><div class="cell source">Thread 4<b>store 8</b></div></div><em aria-hidden="true">→</em><div class="rack"><div class="cell active">One port<b>T0 first</b></div></div></div>
+<p>The numbers 4 and 8 are byte addresses. Thread 0 gets this turn. Thread 4 keeps its request instead of dropping it.</p></section>
+<section class="stage"><h3>On the next tick</h3>
+<div class="trace"><div class="rack"><div class="cell result">T0 reads<b>42</b></div><div class="cell active">T4 writes<b>17</b></div></div></div>
+<p>Thread 0 receives the answer from its earlier read while the RAM accepts the next request. Thread 4 writes 17 to address 8.</p></section>
+<section class="stage"><h3>Why check the address?</h3>
+<div class="trace"><div class="rack"><div class="cell source">Word address<b>6</b></div></div><em aria-hidden="true">→</em><div class="rack"><div class="cell blocked">Remainder<b>2</b></div></div><em aria-hidden="true">→</em><div class="rack"><div class="cell result">Action<b>fault</b></div></div></div>
+<p>A four-byte word has to start at 0, 4, 8 and so on. A word starting at 6 would straddle two memory rows. The CPU refuses that request before changing either row. A one-byte request at 6 is legal.</p></section>
+</div><figcaption>In this example both sides need memory at once. Each load keeps the destination thread and register with it.</figcaption></figure>
+<script defer src="lesson.js"></script>
+<h2>Take turns at the port</h2><p>When both sides ask for memory, one wins and the other keeps its request. Priority moves to the other side after service. A load saves the thread number, destination register and byte position until the RAM returns data. A store finishes at its write edge.</p>
+<h2>How big is the number?</h2><p>LB reads one byte, LH reads two and LW reads four. LBU and LHU fill the missing upper bits with zeros. LB and LH repeat the sign bit. SB, SH and SW turn on just the byte positions to write. Try the <a href="memory.html">byte switch example</a>.</p>
+<p class="note">An address outside 0–16,383, an odd halfword address or a word address that is not a multiple of four stops the offending thread. The check happens before a write.</p>
+</article></main>
+<footer><a href="../architecture.html">← System map</a><a href="results.html">Review log →</a></footer></body></html>

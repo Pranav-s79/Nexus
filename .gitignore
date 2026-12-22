@@ -20,9 +20,12 @@ fpga/build/
 # Dashboard: raw job outputs and machine-specific settings (records stay tracked)
 results/jobs/
 dashboard/config.local.json
-# Private career notes and exported application materials
+# Local notes, never published
 /career/
+/local-backups/
+/docs/guide.html
+/docs/guide/
+/docs/img/vivado/
 [Rr]esume*
 [Ii]nterview*
 [Pp]ortfolio*
-/local-backups/

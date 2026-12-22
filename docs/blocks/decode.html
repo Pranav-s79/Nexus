@@ -6,7 +6,11 @@
 <body><header><a href="../architecture.html">NEXUS</a>
 <a href="../architecture.html#system">Block diagram</a><a href="../blocks/results.html">Evidence</a><a href="../project-guide.html">Lab guide ↗</a></header>
 <main class="layout">
-<aside aria-label="Block index"><a href="frontend.html">01 &nbsp;Thread picker</a>
+<aside aria-label="Block index"><a href="cpu.html">CPU tour</a>
+<a href="control.html">Branches</a>
+<a href="lsu.html">Load and store</a>
+<a href="budget.html">FPGA budget</a>
+<a href="frontend.html">01 &nbsp;Thread picker</a>
 <a aria-current="page" href="decode.html">02 &nbsp;Decoder</a>
 <a href="registers.html">03 &nbsp;Register bank</a>
 <a href="width.html">04 &nbsp;Width detector</a>
@@ -15,19 +19,37 @@
 <a href="lanes.html">07 &nbsp;Arithmetic lanes</a>
 <a href="shifter.html">08 &nbsp;Shifter</a>
 <a href="retire.html">09 &nbsp;Result queue</a>
-<a href="memory.html">10 &nbsp;Memory plan</a>
+<a href="memory.html">10 &nbsp;Memory</a>
 <a href="transport.html">11 &nbsp;UART and buffers</a>
 <a href="mac.html">12 &nbsp;MAC scheduler</a>
 <a href="tiles.html">13 &nbsp;MAC tiles</a>
 <a href="accumulators.html">14 &nbsp;Accumulators</a>
 <a href="results.html">15 &nbsp;Review log</a>
 </aside>
-<article><small>02 &nbsp; / &nbsp; Frontend branch · simulated</small>
+<article><small>02 &nbsp; / &nbsp; Frontend · arithmetic path</small>
 <h1>Which instructions can enter?</h1>
-<p class="lead">The decoder turns a subset of RV32I into the same operation codes used by the predecoded backend.</p>
+<p class="lead">Imagine you want the chip to add 7 and 5. The chip sees a row of 32 switches, each either 0 or 1. The decoder reads groups of those switches to find the operation, the two places to look for numbers and the place to put the answer.</p>
+<figure class="lesson"><div class="scene">
+<section class="stage"><h3>Read the instruction from right to left</h3>
+<div class="trace"><div class="rack"><div class="cell source field">31–25<b>0000000</b></div><div class="cell source field">24–20<b>00011</b></div><div class="cell source field">19–15<b>00010</b></div><div class="cell active field">14–12<b>000</b></div><div class="cell result field">11–7<b>00101</b></div><div class="cell active field">6–0<b>0110011</b></div></div></div>
+<p>This is the word 0x003102B3. The seven bits on the far right identify an arithmetic instruction that reads two registers. The groups above are wires tapped from the same word, so the chip can inspect them all at once.</p></section>
+<section class="stage"><h3>Find the three register numbers</h3>
+<div class="trace"><div class="rack"><div class="cell source">Bits 19–15<b>2</b></div><div class="cell source">Bits 24–20<b>3</b></div></div><em aria-hidden="true">→</em><div class="rack"><div class="cell result">Bits 11–7<b>5</b></div></div></div>
+<p>Binary 00010 means register 2. Binary 00011 means register 3. The answer goes to register 5. These numbers identify locations. Adding the two register numbers would give the wrong answer.</p></section>
+<section class="stage"><h3>Choose the operation</h3>
+<div class="trace"><div class="rack"><div class="cell active">Bits 14–12<b>000</b></div><div class="cell active">Bits 31–25<b>0000000</b></div></div><em aria-hidden="true">→</em><div class="rack"><div class="cell result">Operation<b>ADD</b></div><div class="cell result">Allowed<b>yes</b></div></div></div>
+<p>For this instruction family, the middle three bits narrow the choice to ADD or SUB. Changing the top group to 0100000 selects SUB. Other unrecognized top patterns must be rejected.</p></section>
+<section class="stage"><h3>Send the request downstream</h3>
+<div class="trace"><div class="rack"><div class="cell source">x2<b>7</b></div><div class="cell source">x3<b>5</b></div></div><em aria-hidden="true">→</em><div class="rack"><div class="cell active">ALU<b>7 + 5</b></div></div><em aria-hidden="true">→</em><div class="rack"><div class="cell result">x5<b>12</b></div></div></div>
+<p>The register bank supplies the values. The arithmetic unit adds them. The destination number travels with the request so the answer finds x5 later, even if another thread runs first.</p></section>
+<section class="stage"><h3>What if one number is written into the instruction?</h3>
+<div class="trace"><div class="rack"><div class="cell source">Source<b>x2</b></div><div class="cell active">12-bit value<b>111111111111</b></div></div><em aria-hidden="true">→</em><div class="rack"><div class="cell active">ADDI<b>7 + (−1)</b></div></div><em aria-hidden="true">→</em><div class="rack"><div class="cell result">x5<b>6</b></div></div></div>
+<p>ADDI x5, x2, −1 uses a number inside the instruction. Twelve ones mean −1 in signed binary. Copying that leading one into the extra high bits preserves −1 at 32 bits. The second register read is unnecessary.</p></section>
+</div><figcaption>Trace ADD x5, x2, x3. The x means a numbered register. The values 7 and 5 are example contents you could write before this instruction.</figcaption></figure>
+<script defer src="lesson.js"></script>
 
 <h2>Separate legality from the opcode</h2>
-<p>An unsupported word clears the output fields. Zero is also the code for ADD. Gating admission with <code>supported</code> prevents an illegal instruction from silently performing arithmetic. Trap handling belongs to future processor integration.</p>
+<p>An unsupported word clears the output fields. Zero is also the code for ADD. Gating admission with <code>supported</code> prevents an illegal instruction from silently performing arithmetic. In the CPU, separate logic recognizes branches, jumps, upper immediates, memory instructions and EBREAK. An unrecognized instruction faults only its thread.</p>
 <h2>Choose the second operand</h2>
 <p>OP reads rs2. OP-IMM normally sign-extends 12 bits, even for SLTIU, where the comparison itself is unsigned. Immediate shifts check the upper encoding before using the low five bits. This keeps invalid shift patterns out of execution.</p>
 <p class="note">10,368 instruction words checked. Standalone Vivado synthesis used 41 LUTs. A decoder area count tells us little about the final fetch-to-issue delay.</p>

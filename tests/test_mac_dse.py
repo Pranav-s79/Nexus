@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import unittest
 
-from benchmarks.mac_dse import Design, Op, frontier, run, sweep, traces
+from benchmarks.mac_dse import Design, Op, bank_stress, frontier, run, sweep, traces
 from benchmarks.mac_lab import reorder
 
 
@@ -51,6 +51,13 @@ class Exploration(unittest.TestCase):
                         def chain(rows: list[dict]) -> list[dict]:
                             return [op for op in rows[i:i+16] if op["thread"]*4 + op["acc"] == ctx]
                         self.assertEqual(chain(before), chain(after))
+
+    def test_banking(self) -> None:
+        stress = bank_stress()
+        self.assertEqual(stress["stride4"][4], 256 * 17)
+        self.assertEqual(stress["contiguous"][4], 256 * 5)
+        self.assertLess(stress["uniform"][0], stress["uniform"][8])
+        self.assertLess(stress["uniform"][8], stress["uniform"][4])
 
     def test_frontier(self) -> None:
         self.assertEqual(frontier({"a": (1,2), "b": (2,1), "c": (2,2), "d": (1,2)}), ["a","b","d"])

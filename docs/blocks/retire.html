@@ -6,7 +6,11 @@
 <body><header><a href="../architecture.html">NEXUS</a>
 <a href="../architecture.html#system">Block diagram</a><a href="../blocks/results.html">Evidence</a><a href="../project-guide.html">Lab guide ↗</a></header>
 <main class="layout">
-<aside aria-label="Block index"><a href="frontend.html">01 &nbsp;Thread picker</a>
+<aside aria-label="Block index"><a href="cpu.html">CPU tour</a>
+<a href="control.html">Branches</a>
+<a href="lsu.html">Load and store</a>
+<a href="budget.html">FPGA budget</a>
+<a href="frontend.html">01 &nbsp;Thread picker</a>
 <a href="decode.html">02 &nbsp;Decoder</a>
 <a href="registers.html">03 &nbsp;Register bank</a>
 <a href="width.html">04 &nbsp;Width detector</a>
@@ -15,7 +19,7 @@
 <a href="lanes.html">07 &nbsp;Arithmetic lanes</a>
 <a href="shifter.html">08 &nbsp;Shifter</a>
 <a aria-current="page" href="retire.html">09 &nbsp;Result queue</a>
-<a href="memory.html">10 &nbsp;Memory plan</a>
+<a href="memory.html">10 &nbsp;Memory</a>
 <a href="transport.html">11 &nbsp;UART and buffers</a>
 <a href="mac.html">12 &nbsp;MAC scheduler</a>
 <a href="tiles.html">13 &nbsp;MAC tiles</a>
@@ -24,7 +28,19 @@
 </aside>
 <article><small>09 &nbsp; / &nbsp; V1 · implemented</small>
 <h1>How does a byte become a 32-bit answer?</h1>
-<p class="lead">The result path selects the granted slice interval and restores the bits that narrower operands allowed us to omit.</p>
+<p class="lead">Retirement means an answer has been accepted at the end of the backend. Before that happens the hardware must rebuild all 32 bits and remember who asked for the work. Otherwise the right answer could land in the wrong register.</p>
+<figure class="lesson"><div class="scene">
+<section class="stage"><h3>Watch a signed byte overflow</h3>
+<div class="trace"><div class="rack"><div class="cell source">127<b>01111111</b></div><div class="cell source">1<b>00000001</b></div></div><em aria-hidden="true">→</em><div class="rack"><div class="cell active">Low byte<b>10000000</b></div></div></div>
+<p>Both inputs fit in a signed byte. The sum is +128, which lies just outside the signed byte range. The top bit of this short result can mislead us.</p></section>
+<section class="stage"><h3>Rebuild the missing high bits</h3>
+<div class="trace"><div class="rack"><div class="cell blocked">Copy top bit<b>FFFFFF80</b></div><div class="cell result">Use input signs and carry<b>00000080</b></div></div></div>
+<p>The left answer would be −128. Both inputs are positive and there was no carry out of the byte, so the correct high bits are zeros. Hexadecimal 80 means 128 when those zeros are restored.</p></section>
+<section class="stage"><h3>Hold the answer until collected</h3>
+<div class="trace"><div class="rack"><div class="cell source">Tag<b>T0 · x5</b></div><div class="cell source">Value<b>128</b></div></div><em aria-hidden="true">→</em><div class="rack"><div class="cell active">Ready?<b>yes</b></div></div><em aria-hidden="true">→</em><div class="rack"><div class="cell result">Retire<b>T0 · x5</b></div></div></div>
+<p>If the receiver pauses, this entry stays put. When it accepts the answer, the slot becomes available for another operation. This promise of space is called a credit.</p></section>
+</div><figcaption>A tag is a small return label attached to the answer. In the frontend experiment the destination register number serves as that label.</figcaption></figure>
+<script defer src="lesson.js"></script>
 
 <h2>Recover the missing sign</h2>
 <p>For a narrow addition the next omitted bit is the XOR of the two operand signs and the carry out. Subtraction also flips the second sign. For 127 + 1 the low byte is 0x80, the input signs are zero and carry out is zero. The high bits must be zero, giving 0x00000080.</p>
@@ -34,4 +50,4 @@
 <h2>Inspect the evidence</h2>
 <p><a href="../../rtl/execution/nexus_backend.sv">Backend RTL</a> · <a href="../V1_BACKEND.md">V1 results</a></p>
 </article></main>
-<footer><a href="../architecture.html">← System map</a><a href="memory.html">Memory plan →</a></footer></body></html>
+<footer><a href="../architecture.html">← System map</a><a href="memory.html">Memory →</a></footer></body></html>
