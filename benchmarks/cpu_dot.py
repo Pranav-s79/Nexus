@@ -112,6 +112,9 @@ def run_program(use_mac: bool, lanes: bool = False) -> Generator[bytes, bytes, t
         raw = pack(f"<{len(values)}b", *values)
         for offset in range(0, len(raw), 4):
             yield from transfer(0x12, pack("<I", base + offset) + raw[offset:offset + 4])
+    # Data RAM survives a reset, so overwrite sums left by an earlier run.
+    for offset in range(0, 128, 4):
+        yield from transfer(0x12, pack("<II", OUT + offset, 0xDEADBEEF))
     for thread in range(8):
         yield from transfer(0x14, pack("<BI", thread, thread * 12))
     yield from transfer(0x15, bytes([255]))
