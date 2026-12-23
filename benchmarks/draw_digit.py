@@ -89,7 +89,8 @@ def main(port: str | None) -> None:
         if board:
             digit, scores, cycles = board.classify(image)
             status["text"] = (f"FPGA: {cycles:,} cycles, {cycles / 12500:.2f} ms of computing. "
-                              "Every value matches the PC reference.")
+                              "Every value matches the PC reference.\n"
+                              "The display on the board shows the digit too.")
         else:
             scores = infer(model, image)[1].tolist()
             digit = int(np.argmax(scores))

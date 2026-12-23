@@ -16,6 +16,7 @@ foreach src {
 }
 # Both labs use the same pins, divider and external synchronizers.
 read_xdc [file join $root fpga mac_board.xdc]
+read_xdc [file join $root fpga display.xdc]
 synth_design -top basys_cpu -part xc7a35tcpg236-1
 report_utilization -file $dir/synth.rpt
 opt_design

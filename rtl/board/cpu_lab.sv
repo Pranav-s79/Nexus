@@ -1,7 +1,9 @@
 // Two plain ALUs (mode 2) run the CPU's workloads in the same cycles as packing with less area.
 module cpu_lab #(parameter int DIV = 109, parameter int MODE = 2) (
     input logic clk, reset, rx,
-    output logic tx
+    output logic tx,
+    output logic [6:0] seg,     // active low, segment a is bit 0
+    output logic [3:0] an       // active low, the rightmost digit is bit 0
 );
     localparam logic [7:0] CLEAR = 8'h10, WRITE_I = 8'h11, WRITE_D = 8'h12,
         READ_D = 8'h13, SET_PC = 8'h14, RUN = 8'h15, STATUS = 8'h16, RETIRED = 8'h17;
@@ -15,6 +17,7 @@ module cpu_lab #(parameter int DIV = 109, parameter int MODE = 2) (
     logic running;
     logic [7:0] active, fault;
     logic [63:0] cycles, retired;
+    logic [4:0] digit;
 
     uart_frame #(.DIV(DIV)) uart(.clk, .reset, .rx, .send, .reply, .tx, .valid, .request);
     assign command = request[7:0];
@@ -46,8 +49,25 @@ module cpu_lab #(parameter int DIV = 109, parameter int MODE = 2) (
         .host_en(accept && (command == WRITE_I || command == WRITE_D || command == READ_D)),
         .host_imem(command == WRITE_I), .host_write(command == WRITE_I || command == WRITE_D),
         .host_addr(address[13:2]), .host_wdata(payload[63:32]), .host_rdata,
-        .running, .active, .fault, .cycles, .retired
+        .running, .active, .fault, .digit, .cycles, .retired
     );
+
+    assign an = {3'b111, !digit[4]};
+    always_comb begin
+        case (digit[3:0])
+            0: seg = 7'b1000000;
+            1: seg = 7'b1111001;
+            2: seg = 7'b0100100;
+            3: seg = 7'b0110000;
+            4: seg = 7'b0011001;
+            5: seg = 7'b0010010;
+            6: seg = 7'b0000010;
+            7: seg = 7'b1111000;
+            8: seg = 7'b0000000;
+            9: seg = 7'b0010000;
+            default: seg = 7'b0111111;      // a dash
+        endcase
+    end
 
     always_ff @(posedge clk) begin
         if (reset || (accept && command == CLEAR)) start_pcs <= '0;

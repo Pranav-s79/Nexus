@@ -1,4 +1,4 @@
-"""Board check of the CPU's MAC window: aliased addresses fault, sums wrap at 32 bits.
+"""Board check of the CPU's MAC window and display: aliased addresses fault, sums wrap at 32 bits.
 
     python -m fpga.window_check COM6
 """
@@ -28,7 +28,7 @@ def run(send: Send, code: list[int]) -> tuple[int, int]:
 
 
 def check(send: Send) -> None:
-    accesses = ([store(0, 30, offset) for offset in (0, 4, 8)] +
+    accesses = ([store(0, 30, offset) for offset in (0, 4, 8, 32)] +
                 [i_type(3, 30, offset, 2, 3) for offset in (16, 20, 24, 28)])
     for base in [0x4000] + [0x4000 | 1 << bit for bit in range(15, 32)]:
         for word in accesses:

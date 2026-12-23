@@ -18,6 +18,15 @@ from fpga.cpu_smoke import run_program
 from models.digits import load
 
 Exchange = Callable[[bytes], Awaitable[bytes]]
+# The lit segments of each digit. a is the top bar, then clockwise, g is the middle bar.
+SEGMENTS = "abcdef bc abdeg abcdg bcfg acdfg acdefg abc abcdefg abcdfg".split()
+
+
+def shown(dut: HierarchyObject) -> str:
+    """The segments a person sees on the rightmost digit. The other three must stay dark."""
+    an, seg = int(dut.an.value), int(dut.seg.value)
+    assert an in (0b1111, 0b1110)
+    return "" if an & 1 else "".join(c for i, c in enumerate("abcdefg") if not seg >> i & 1)
 
 
 async def start(dut: HierarchyObject) -> Exchange:
@@ -75,14 +84,12 @@ async def draw_a_digit(dut: HierarchyObject) -> None:
         x = 190 - (y - 60) // 2
         ink[y, x - 12:x + 12] = True
 
-    def session() -> None:
-        board = Board(SimulatedLink(exchange), model)
-        for image, digit in ((prepare(ink), 7), (images[1], labels[1])):
-            answer, scores, cycles = board.classify(image)      # also checks every value
-            dut._log.info("answer %d, %d cycles, scores %s", answer, cycles, scores)
-            assert answer == digit
-
-    await bridge(session)()
+    board = await bridge(Board)(SimulatedLink(exchange), model)
+    assert shown(dut) == ""
+    for image, digit in ((prepare(ink), 7), (images[1], labels[1])):
+        answer, scores, cycles = await bridge(board.classify)(image)    # also checks every value
+        dut._log.info("answer %d, %d cycles, scores %s", answer, cycles, scores)
+        assert answer == digit and shown(dut) == SEGMENTS[digit]
 
 
 @cocotb.test()
@@ -137,6 +144,19 @@ async def serial_cpu(dut: HierarchyObject) -> None:
     assert await send(0x17) == 0
 
     if div != 109:
+        # LUI x15,4; ADDI x1,x0,value; SW x1,32(x15); EBREAK
+        for i, word in enumerate((0x47B7, 0, 0x0217A023, 0x100073)):
+            await send(0x11, pack("<II", 4 * i, word))
+        assert shown(dut) == ""
+        for value in range(16):
+            await send(0x11, pack("<II", 4, value << 20 | 0x93))
+            await send(0x15, b"\x01")
+            assert (await send(0x16)) & 0xFFFFFF == 0
+            assert shown(dut) == (SEGMENTS[value] if value < 10 else "g")
+        await send(0x15)                                # a run without a store keeps the digit
+        assert shown(dut) == "g"
+        await send(0x10)
+        assert shown(dut) == ""
         for name, test, expected in (
                 ("smoke", run_program(), 40), ("software dot", dot(False), 26565),
                 ("MAC dot", dot(True), 1152), ("MAC lanes", dot(True, lanes=True), 1144)):

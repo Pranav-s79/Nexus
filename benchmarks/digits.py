@@ -117,7 +117,7 @@ def program(shift: int, use_mac: bool) -> tuple[list[int], list[int]]:
         "pick", i_type(10, 10, 4), lw(5, 10), br(BGE, 12, 5, "keep"),
         i_type(12, 5, 0), i_type(13, 20, 0), "keep",
         i_type(20, 20, 1), i_type(6, 0, DIGITS), br(BNE, 20, 6, "pick"),
-        *li(5, ANSWER), store(13, 5, 0),
+        *li(5, ANSWER), store(13, 5, 0), store(13, 15, 32),     # 0x4020: the board display
         *li(9, FLAGS1), *(store(0, 9, 4 * i) for i in range(16)), EBREAK,
         # x12 = sum of x10[i] * x11[i] while x10 < x13. x1 holds the return address.
         "dot",
@@ -209,7 +209,7 @@ class Board:
         else:
             raise TimeoutError("CPU still running")
         if fault:
-            raise ValueError(f"CPU fault mask {fault:#x}")
+            raise ValueError(f"CPU fault mask {fault:#x}. Is the latest bitstream loaded?")
         answer = int.from_bytes(self.read(ANSWER, 4), "little")
         scores = self.read(SCORES, 4 * DIGITS)
         check(self.model, image, self.read(HID, HIDDEN), scores, answer)

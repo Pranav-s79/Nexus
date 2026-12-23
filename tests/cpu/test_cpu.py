@@ -318,19 +318,72 @@ async def mac_faults(dut: HierarchyObject) -> None:
 
     # Offsets that are legal at 0x4000 must fault when any higher address bit is set.
     for bit in range(15, 32):
-        for word in ([store(3, 30, o) for o in (0, 4, 8)] +
+        for word in ([store(3, 30, o) for o in (0, 4, 8, 32)] +
                      [imm(3, 30, o, 2, 3) for o in (16, 20, 24, 28)]):
             await access(0x4000 | 1 << bit, word, False)
+    assert int(dut.digit.value) == 0                # no fault may light the display
+    shown = False
     for offset in range(-4, 40):
         for is_store in (False, True):
             for fn in ((0, 1, 2) if is_store else (0, 1, 2, 4, 5)):
                 word = store(0, 30, offset, fn) if is_store else imm(3, 30, offset, fn, 3)
                 size = 1 << (fn & 3)
                 ram = offset < 0 and offset % size == 0
-                legal = ram or (fn == 2 and offset in ((0, 4, 8) if is_store else (16, 20, 24, 28)))
+                legal = ram or (fn == 2 and offset in ((0, 4, 8, 32) if is_store else (16, 20, 24, 28)))
                 await access(0x4000, word, legal)
+                shown |= is_store and legal and offset == 32
+                assert int(dut.digit.value) == 16 * shown
     for address, value in pattern.items():
         assert await cpu.host(address) == value
+
+
+@cocotb.test()
+async def display_contention(dut: HierarchyObject) -> None:
+    """One thread counts 1 to 9 on the display while seven others compete for the port."""
+    cpu = Core(dut)
+    rng = Random(1)
+    for shower in (1, 5) * 10:                      # once on each fetch path
+        await cpu.reset()
+        pcs = {t: 512 * t for t in range(8)}
+        count = 0
+        for t, pc in pcs.items():
+            base = 256 * t
+            # x30 = 0x4020, so ADDI x5,x30,0 computes the display address without a store.
+            code = [0x4F37, imm(30, 30, 32), imm(4, 0, 0x7E), imm(31, 0, base)]
+            for i in range(1, 10):
+                if t == shower:
+                    code += [imm(1, 0, 0x50 + i), store(1, 30, 0), store(1, 31, 4 * i)]
+                else:
+                    code += [rng.choice((store(4, 31, 4 * i), imm(5, 30, 0), imm(5, 31, 4, 2, 3)))
+                             for _ in range(3)]
+            count += len(code)
+            if t in (2, 6):                         # a byte store and a load from the display fault
+                code.append(store(4, 30, 0, 0) if t == 2 else imm(5, 30, 0, 2, 3))
+            await cpu.program(pc, code + [STOP])
+        await cpu.launch(pcs)
+        seen: list[int] = []
+        while int(dut.running.value):
+            await cpu.tick()
+            digit = int(dut.digit.value)
+            if digit and seen[-1:] != [digit]:
+                seen.append(digit)
+        assert seen == [16 + i for i in range(1, 10)], (shower, seen)
+        assert int(dut.fault.value) == 0x44
+        assert int(dut.retired.value) == count
+        for i in range(1, 10):
+            assert await cpu.host(256 * shower + 4 * i) == 0x50 + i
+
+
+@cocotb.test()
+async def display_leaves_mac(dut: HierarchyObject) -> None:
+    """A display store between DOT_A and DOT_B changes neither the held bytes nor the sums."""
+    cpu = Core(dut)
+    await cpu.reset()
+    await cpu.program(0, [0x4F37, imm(1, 0, 3), imm(2, 0, 9), store(0, 30, 8), store(1, 30, 0),
+                          store(2, 30, 32), store(1, 30, 4), imm(4, 30, 16, 2, 3),
+                          store(4, 0, 0), STOP])
+    await cpu.run({6: 0}, 9)
+    assert await cpu.host(0) == 9 and int(dut.digit.value) == 16 + 9
 
 
 @cocotb.test()
@@ -386,6 +439,7 @@ async def classify_digits(dut: HierarchyObject) -> None:
                 await cpu.tick()
             assert int(dut.fault.value) == 0
             answer = int.from_bytes(await read(digits.ANSWER, 4), "little")
+            assert int(dut.digit.value) == 16 + answer
             digits.check(model, image, await read(digits.HID, 32),
                          await read(digits.SCORES, 40), answer)
             assert await read(digits.FLAGS1, 64) == bytes(64)

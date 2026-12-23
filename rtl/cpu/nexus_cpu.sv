@@ -11,6 +11,7 @@ module nexus_cpu #(
     output logic [31:0] host_rdata,
     output logic running,
     output logic [7:0] active, fault,
+    output logic [4:0] digit,      // {lit, value} for the board display
     output logic [63:0] cycles, retired
 );
     import nexus_ops::*;
@@ -40,7 +41,7 @@ module nexus_cpu #(
     logic [1:0][2:0] result_tid;
     logic [1:0][31:0] result;
 
-    logic [1:0] lsu_req, store, mac_access;
+    logic [1:0] lsu_req, store, mac_access, digit_access;
     logic [1:0][13:0] address;
     logic [1:0][31:0] source;
     logic turn, winner, transfer, load_pending, load_mac;
@@ -125,10 +126,12 @@ module nexus_cpu #(
         assign address[p] = target[13:0];
         assign next_pc[p] = jump ? target : here + 4;
         // 0x4000-0x401f is the MAC window, words only. Writes: 0x00, 0x04, 0x08.
-        // Reads: 0x10 to 0x1c.
+        // Reads: 0x10 to 0x1c. The word at 0x4020 is the display, write only.
         assign mac_access[p] = target[31:5] == 27'h200;
+        assign digit_access[p] = target == 32'h4020;
         assign bad_access = mac_access[p]
             ? f != 2 || |target[1:0] || (is_store ? target[4] || &target[3:2] : !target[4])
+            : digit_access[p] ? f != 2 || !is_store
             : |target[31:14] || (f[1:0] == 1 && target[0]) || (f[1:0] == 2 && |target[1:0]);
         assign illegal[p] = invalid_fetch ||
             !(supported || branch || jump || upper || is_load || is_store || insn == 32'h00100073) ||
@@ -197,7 +200,7 @@ module nexus_cpu #(
         store_data = source[winner] << {address[winner][1:0], 3'b000};
     end
     nexus_dmem dmem (
-        .clk, .en(data_access || (transfer && !mac_access[winner])),
+        .clk, .en(data_access || (transfer && !mac_access[winner] && !digit_access[winner])),
         .addr(data_access ? host_addr : address[winner][13:2]),
         .wstrb(data_access ? {4{host_write}} : (store[winner] ? strobes : 4'b0)),
         .wdata(data_access ? host_wdata : store_data), .rdata(host_rdata)
@@ -207,6 +210,11 @@ module nexus_cpu #(
         .write(store[winner]), .thread_id(tid[winner]), .index(address[winner][3:2]),
         .wdata(source[winner]), .rdata(mac_rdata)
     );
+    // The digit stays on between runs. Only a reset turns the display off.
+    always_ff @(posedge clk) begin
+        if (reset) digit <= '0;
+        else if (transfer && digit_access[winner]) digit <= {1'b1, source[winner][3:0]};
+    end
     always_ff @(posedge clk) begin
         if (reset || launch) begin
             turn <= 0;

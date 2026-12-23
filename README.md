@@ -8,14 +8,14 @@ scratch in SystemVerilog. It runs on a Basys 3 FPGA board and reads handwritten 
 ![A drawn 3, the 14 by 14 picture sent to the FPGA, ten score bars with 3 the longest, and the answer 3](assets/digit-demo.png)
 
 *Draw a digit on the PC. The FPGA receives 196 pixels, runs a small neural network on eight
-threads, and sends back ten scores. Screenshot taken with the board connected.*
+threads, shows the answer on its own display and sends back ten scores. Screenshot taken with the board connected.*
 
 | Result | Value |
 |---|---|
 | **Digits recognized** | 96% of 1,000 test images, run on the board |
 | **Time per digit** | 0.68 ms of computing at 12.5 MHz |
 | **Gain from the MAC unit** | 3.7x fewer cycles than the same CPU in software |
-| **Size** | 4,921 LUTs (24% of the chip), 1,900 flip-flops, 5 block RAMs, 0 DSPs |
+| **Size** | 4,934 LUTs (24% of the chip), 1,905 flip-flops, 5 block RAMs, 0 DSPs |
 | **Checks** | Every hidden value, score and answer from the board matches a Python reference |
 
 ## Why it exists
@@ -41,10 +41,11 @@ it cuts a mixed workload from 958 to 676 cycles.
   instructions stop only the thread that issued them.
 - **MAC unit in the memory map.** Programs reach four 8-bit multipliers with ordinary loads and
   stores. Each thread has its own four running sums.
+- **Display.** The CPU picks the largest score and shows that digit on the board.
 - **Serial link.** The PC loads the program and data and reads results in 18-byte checked frames
   at 115,200 baud.
 
-A program drives the MAC unit through these word addresses:
+A program reaches the MAC unit and the display through these word addresses:
 
 | Address | Access | Effect |
 |---|---|---|
@@ -52,6 +53,7 @@ A program drives the MAC unit through these word addresses:
 | `0x4004` | write | Take four signed bytes `B[0..3]` and add `A[i] * B[i]` to `SUM[i]` |
 | `0x4008` | write | Clear this thread's four sums |
 | `0x4010` to `0x401C` | read | `SUM[0]` to `SUM[3]` |
+| `0x4020` | write | Show the low four bits as a digit on the seven-segment display |
 
 ## Results
 
@@ -60,7 +62,7 @@ finishing.
 
 | Program | Software multiply | MAC unit | Fewer cycles |
 |---|---:|---:|---:|
-| Digit classifier, mean of 100 images | 31,425 | 8,455 | 3.7x |
+| Digit classifier, mean of 100 images | 31,427 | 8,457 | 3.7x |
 | Dot products, 512 multiply-adds | 14,218 | 837 | 17x |
 
 The classifier gains less because loading data, not multiplying, now takes most of the time.
@@ -130,7 +132,6 @@ history at [`023ab62`](https://github.com/Pranav-s79/Nexus/tree/023ab62).
 
 1. Give the MAC its own memory port, since loads are now the main limit.
 2. Add a register between the CPU and the MAC, then route a faster clock.
-3. Show the digit on the board's own display.
 
 ## License
 
